@@ -1,0 +1,893 @@
+[
+  {
+    "slug": "a1-lesson1-directions",
+    "path": "a1-lesson1-directions/",
+    "title": "Find Your Way: Directions & Time",
+    "titleAr": "اعرف طريقك: الاتجاهات والوقت",
+    "unit": "A1 · Lesson 1",
+    "levels": [
+      "A1"
+    ],
+    "type": "course",
+    "skills": [
+      "listening",
+      "speaking",
+      "vocabulary"
+    ],
+    "summary": "Ten games with hosts Kareem & Noor: read maps, give directions, tell the time and even drive a car through a map quest while answering questions on the road.",
+    "summaryAr": "عشر ألعاب مع كريم ونور: اقرأ الخرائط، صِف الطريق، قُل الوقت، وقُد السيارة في رحلة الخريطة وأنت تجيب عن الأسئلة.",
+    "highlights": [
+      "10 games",
+      "Map quest with a steering wheel",
+      "Listening challenge",
+      "Class tools"
+    ],
+    "extras": [
+      {
+        "label": "Listening pack",
+        "labelAr": "حزمة الاستماع",
+        "path": "a1-lesson1-directions/audio.html"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "slug": "a1-lesson2-lets-go-out",
+    "path": "a1-lesson2-lets-go-out/",
+    "title": "Mike & Tom: Let's Go Out!",
+    "titleAr": "مايك وتوم: لنخرج!",
+    "unit": "A1 · Lesson 2",
+    "levels": [
+      "A1"
+    ],
+    "type": "course",
+    "skills": [
+      "listening",
+      "speaking",
+      "reading",
+      "vocabulary"
+    ],
+    "summary": "A café and restaurant story with animated scenes. Five stops follow the class book: read, listen, learn words, speak with feeling and describe your favourite place.",
+    "summaryAr": "قصة في مقهى ومطعم بمشاهد متحركة. خمس محطات تتبع كتاب الصف: اقرأ، استمع، تعلّم الكلمات، وتكلّم عن مكانك المفضل.",
+    "highlights": [
+      "Animated scenes",
+      "Native UK/US voices",
+      "Speaking checks"
+    ]
+  },
+  {
+    "slug": "a1-lesson3-important-date",
+    "path": "a1-lesson3-important-date/",
+    "title": "The Most Important Date of My Life",
+    "titleAr": "أهم تاريخ في حياتي",
+    "unit": "A1 · Lesson 3",
+    "levels": [
+      "A1"
+    ],
+    "type": "course",
+    "skills": [
+      "reading",
+      "listening",
+      "speaking",
+      "writing"
+    ],
+    "summary": "Adnan's birthday secret with Ahmed, Lina and Max. Read line by line, listen for clues, practise dates and -ed sounds, then write and record your own date story.",
+    "summaryAr": "سرّ عيد ميلاد عدنان مع أحمد ولينا وماكس. اقرأ سطرًا بسطر، استمع للأدلة، تدرّب على التواريخ ونطق ‎-ed، ثم اكتب قصتك وسجّلها.",
+    "highlights": [
+      "Tap any word for Arabic",
+      "Dates & -ed sounds",
+      "Write your own story"
+    ]
+  },
+  {
+    "slug": "l1-lesson4-losing-and-finding-things",
+    "path": "l1-lesson4-losing-and-finding-things/",
+    "title": "Losing & Finding Things",
+    "titleAr": "فقدان الأشياء وإيجادها",
+    "unit": "A1 · Lesson 4",
+    "levels": [
+      "A1"
+    ],
+    "type": "course",
+    "skills": [
+      "listening",
+      "speaking",
+      "vocabulary",
+      "grammar",
+      "writing"
+    ],
+    "summary": "Mateo and Ross on a park bench: the class dialogue line by line, board words, prepositions of place and movement, How-questions and -ever words, and a 10-minute speaking simulation.",
+    "summaryAr": "ماتيو وروس على مقعد الحديقة: حوار الصف سطرًا بسطر، كلمات السبورة، حروف الجر، أسئلة How، ومحاكاة محادثة لعشر دقائق.",
+    "highlights": [
+      "Prepositions with animated scenes",
+      "Teams & projector mode",
+      "Writing mission"
+    ],
+    "extras": [
+      {
+        "label": "Classic edition (class audio)",
+        "labelAr": "النسخة الأولى (صوت الصف)",
+        "path": "a1-lesson4-lost-and-found/"
+      }
+    ]
+  },
+  {
+    "slug": "a1-lesson6-school-habits-now",
+    "path": "a1-lesson6-school-habits-now/",
+    "title": "School, Habits, and Now",
+    "titleAr": "المدرسة والعادات والآن",
+    "unit": "A1 · Lesson 6",
+    "levels": [
+      "A1"
+    ],
+    "type": "course",
+    "skills": [
+      "listening",
+      "speaking",
+      "reading",
+      "writing",
+      "grammar",
+      "vocabulary"
+    ],
+    "summary": "A whole school day on a chalkboard timetable: 13 classes from Homeroom to Homework, with drama club, word lockers, a grammar lab, movie club and a one-device class game.",
+    "summaryAr": "يوم دراسي كامل على جدول السبورة: 13 حصة من الصباح حتى الواجب، فيها نادي التمثيل وخزائن الكلمات ومختبر القواعد ونادي الأفلام.",
+    "highlights": [
+      "13 classes",
+      "Present simple & continuous",
+      "School Day Star certificate"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "a1-lesson7-visiting-the-doctor",
+    "path": "a1-lesson7-visiting-the-doctor/",
+    "title": "Alex Visiting the Doctor",
+    "titleAr": "أليكس عند الطبيب",
+    "unit": "A1 · Lesson 7",
+    "levels": [
+      "A1"
+    ],
+    "type": "course",
+    "skills": [
+      "listening",
+      "speaking",
+      "vocabulary",
+      "grammar",
+      "writing"
+    ],
+    "summary": "A clinic map with 12 rooms: reception words, the waiting-room dialogue, will and modal verbs, polite requests, a hearing test with movie clips and a live radio advice show.",
+    "summaryAr": "خريطة عيادة فيها 12 غرفة: كلمات الاستقبال، حوار غرفة الانتظار، will وأفعال الصيغة، الطلبات المهذبة، واختبار سمع بمقاطع أفلام.",
+    "highlights": [
+      "12 rooms",
+      "Solo, pairs & groups",
+      "Dr. You — LIVE radio show"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "a1-lesson7-dialogue-voices",
+    "path": "a1-lesson7-dialogue-voices/",
+    "title": "Visiting the Doctor: Dialogue Voices",
+    "titleAr": "عند الطبيب: أصوات الحوار",
+    "unit": "A1 · Lesson 7 · Listening pack",
+    "levels": [
+      "A1"
+    ],
+    "type": "listening",
+    "skills": [
+      "listening",
+      "speaking",
+      "pronunciation"
+    ],
+    "summary": "The full 66-line dialogue between Alex and Dr. Oliver in US or UK voices. Listen, shadow each line and compare your recording, or role-play either part.",
+    "summaryAr": "الحوار الكامل (66 سطرًا) بين أليكس والدكتور أوليفر بأصوات أمريكية أو بريطانية. استمع، كرّر كل سطر، أو مثّل أحد الدورين.",
+    "highlights": [
+      "Shadowing",
+      "Role-play",
+      "Slow / Mid / Normal"
+    ]
+  },
+  {
+    "slug": "a1-lesson7-picture-words-situations",
+    "path": "a1-lesson7-picture-words-situations/",
+    "title": "Visiting the Doctor: Picture Words & Situations",
+    "titleAr": "عند الطبيب: كلمات بالصور ومواقف",
+    "unit": "A1 · Lesson 7 · Listening pack",
+    "levels": [
+      "A1"
+    ],
+    "type": "listening",
+    "skills": [
+      "listening",
+      "vocabulary",
+      "pronunciation"
+    ],
+    "summary": "Thirty clinic picture words and twenty situations, read slowly in US and UK voices. Listen mode plays everything; Repeat mode records you after each part.",
+    "summaryAr": "ثلاثون كلمة مصوّرة وعشرون موقفًا في العيادة، تُقرأ ببطء بأصوات أمريكية وبريطانية، مع وضع للتكرار والتسجيل.",
+    "highlights": [
+      "Very slow pace",
+      "Repeat & record",
+      "Hide-text mode"
+    ]
+  },
+  {
+    "slug": "a1-review-day-l6-l7",
+    "path": "a1-review-day-l6-l7/",
+    "title": "Review Day: Lesson 6 → Lesson 7",
+    "titleAr": "يوم المراجعة: من الدرس 6 إلى الدرس 7",
+    "unit": "A1 · Review",
+    "levels": [
+      "A1"
+    ],
+    "type": "course",
+    "skills": [
+      "listening",
+      "speaking"
+    ],
+    "summary": "The Friday Call listening task with five levels that unlock, a Discussion Arena for 3–4 groups with eight topic cards, and a Level Up! speaking challenge that previews Lesson 7.",
+    "summaryAr": "مهمة استماع «مكالمة الجمعة» بخمسة مستويات، وساحة نقاش لثلاث أو أربع مجموعات، وتحدي تحدث يمهّد للدرس السابع.",
+    "highlights": [
+      "5 unlocking levels",
+      "Group discussion arena",
+      "Bronze, silver & gold sentences"
+    ]
+  },
+  {
+    "slug": "wh-talk-games",
+    "path": "",
+    "title": "WH Talk: Dice Interview & Dialogue Match",
+    "titleAr": "WH Talk: مقابلة النرد ومطابقة الحوار",
+    "unit": "Starter speaking games",
+    "levels": [
+      "A0",
+      "A1"
+    ],
+    "levelInferred": true,
+    "type": "game",
+    "skills": [
+      "speaking",
+      "listening"
+    ],
+    "summary": "Grow a short answer into a big one with the WH question tools, choose the right reply and act out the chat, and tap to hear everyday phrases in American or British English.",
+    "summaryAr": "حوّل الإجابة القصيرة إلى إجابة كاملة بأدوات أسئلة WH، اختر الرد المناسب ومثّل المحادثة، واستمع لعبارات يومية.",
+    "highlights": [
+      "Dice Interview",
+      "Dialogue Match",
+      "That's About It! phrases"
+    ]
+  },
+  {
+    "slug": "meeting-ducky",
+    "path": "meeting-ducky/",
+    "title": "The Land Before Time: Meeting Ducky",
+    "titleAr": "أرض ما قبل الزمن: لقاء داكي",
+    "unit": "A2 · Lesson 1",
+    "levels": [
+      "A2"
+    ],
+    "type": "movie",
+    "skills": [
+      "listening",
+      "speaking",
+      "reading",
+      "writing",
+      "vocabulary"
+    ],
+    "summary": "A footprint trail to the Great Valley: describe and order film stills, catch falling phrases while the scene plays, hatch word eggs by saying them, dub the characters and write a summary.",
+    "summaryAr": "مسار آثار أقدام نحو الوادي العظيم: صِف صور الفيلم ورتّبها، التقط العبارات أثناء المشهد، وادبلج الشخصيات واكتب ملخصًا.",
+    "highlights": [
+      "8 stops + homework",
+      "Dub the film",
+      "Great Valley Explorer certificate"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "fruits-of-labor",
+    "path": "fruits-of-labor/",
+    "title": "Fruits of Labor",
+    "titleAr": "ثمار العمل",
+    "unit": "A2 · Lesson 2",
+    "levels": [
+      "A2"
+    ],
+    "type": "story",
+    "skills": [
+      "listening",
+      "reading",
+      "speaking",
+      "writing",
+      "vocabulary"
+    ],
+    "summary": "Fishermen, a wise old leader and a hidden treasure. Listen with three narrators, act the scene in your own voice, meet the new words and play the translation game.",
+    "summaryAr": "صيادون وقائد حكيم وكنز مخفي. استمع بثلاثة رواة، مثّل المشهد بصوتك، تعرّف على الكلمات الجديدة والعب لعبة الترجمة.",
+    "highlights": [
+      "3 narrators",
+      "Role-play",
+      "Captain's wheel talking time"
+    ]
+  },
+  {
+    "slug": "lightyear",
+    "path": "lightyear/",
+    "title": "Lightyear: Rookies, Help & Teamwork",
+    "titleAr": "لايت يير: المبتدئون والمساعدة والعمل الجماعي",
+    "unit": "A2 · Lesson 3",
+    "levels": [
+      "A2"
+    ],
+    "type": "movie",
+    "skills": [
+      "listening",
+      "speaking",
+      "writing",
+      "vocabulary"
+    ],
+    "summary": "A Star Command mission map with nine missions: watch the scene, shadow Buzz's lines and dub it, learn space collocations, role-play a dialogue and narrate the silent film live.",
+    "summaryAr": "خريطة مهمات فيها تسع مهمات: شاهد المشهد، قلّد جُمل بَز وادبلجها، تعلّم التعابير، ومثّل حوارًا واروِ الفيلم الصامت.",
+    "highlights": [
+      "9 missions",
+      "Voice actor studio",
+      "One-device class game"
+    ]
+  },
+  {
+    "slug": "james-day",
+    "path": "james-day/",
+    "title": "A Day in James's Life",
+    "titleAr": "يوم في حياة جيمس",
+    "unit": "A2 · Lesson 4",
+    "levels": [
+      "A2"
+    ],
+    "type": "story",
+    "skills": [
+      "reading",
+      "listening",
+      "speaking",
+      "writing",
+      "vocabulary"
+    ],
+    "summary": "James's phone has nine apps, each one a game: karaoke reading, a metro podcast, a day planner, emails, recipes, a translation gym, voice notes and a whole-class clock game.",
+    "summaryAr": "هاتف جيمس فيه تسعة تطبيقات وكل تطبيق لعبة: قراءة بالكاريوكي، بودكاست المترو، مخطط اليوم، رسائل، وترجمة، ولعبة للصف كله.",
+    "highlights": [
+      "9 phone apps",
+      "Daily routines",
+      "Live spelling checks"
+    ]
+  },
+  {
+    "slug": "port-talk-warm-up",
+    "path": "port-talk-warm-up/",
+    "title": "Port Talk: Warm-up",
+    "titleAr": "حديث الميناء: إحماء",
+    "unit": "English for the marine industry",
+    "levels": [
+      "A2"
+    ],
+    "levelInferred": true,
+    "type": "course",
+    "skills": [
+      "listening",
+      "speaking"
+    ],
+    "summary": "Dialogues at the port, true or false with a reason, and talking about your own work. An adjustable warm-up for marine and port staff.",
+    "summaryAr": "حوارات في الميناء، صح أو خطأ مع التعليل، والتحدث عن عملك. إحماء قابل للتعديل لموظفي الموانئ والقطاع البحري.",
+    "highlights": [
+      "Workplace English",
+      "True / False + why",
+      "Talk about your job"
+    ],
+    "course": "esp"
+  },
+  {
+    "slug": "ralph-and-vanellope-meet",
+    "path": "ralph-and-vanellope-meet/",
+    "title": "Ralph & Vanellope Meet",
+    "titleAr": "لقاء رالف وفانيلوبي",
+    "unit": "A2 · Lesson 7",
+    "levels": [
+      "A2"
+    ],
+    "type": "movie",
+    "skills": [
+      "listening",
+      "speaking",
+      "vocabulary"
+    ],
+    "summary": "A Wreck-It Ralph scene: words, listening line by line, gap-fill, a team race, discussion and dubbing, with Mr. Mohammed's own voice guiding the activities.",
+    "summaryAr": "مشهد من فيلم Wreck-It Ralph: كلمات، استماع سطرًا بسطر، ملء الفراغات، سباق فرق، نقاش ودبلجة بصوت الأستاذ محمد.",
+    "highlights": [
+      "Team race",
+      "Dubbing",
+      "Teacher's own voice"
+    ]
+  },
+  {
+    "slug": "my-first-talk",
+    "path": "my-first-talk/",
+    "title": "My First Talk",
+    "titleAr": "حديثي الأول",
+    "unit": "Presentation skills",
+    "levels": [
+      "A2",
+      "B1"
+    ],
+    "type": "course",
+    "skills": [
+      "speaking",
+      "listening"
+    ],
+    "summary": "A voice-first game: help Ali by ear and by voice, give 30-second mini-talks that light up signal-word lamps, train your voice, then build and deliver your own 10-minute talk.",
+    "summaryAr": "لعبة تعتمد على الصوت: ساعد علي بالاستماع والكلام، قدّم حديثًا قصيرًا لثلاثين ثانية، ثم ابنِ حديثك الخاص لعشر دقائق وقدّمه.",
+    "highlights": [
+      "Signal-word lamps",
+      "Voice gym",
+      "Build a 10-minute talk"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "lesson18-super-memory",
+    "path": "lesson18-super-memory/",
+    "title": "Super Memory",
+    "titleAr": "الذاكرة الخارقة",
+    "unit": "A2–B1 · Lesson 18",
+    "levels": [
+      "A2",
+      "B1"
+    ],
+    "type": "talk",
+    "skills": [
+      "listening",
+      "reading",
+      "speaking",
+      "vocabulary"
+    ],
+    "summary": "An article about remarkable memory in four listening-and-reading rounds that get harder, from catching words to working with hidden text, then 14 memory tips and 13 questions to talk about.",
+    "summaryAr": "مقال عن الذاكرة المذهلة في أربع جولات استماع وقراءة تزداد صعوبة، من التقاط الكلمات إلى النص المخفي، ثم 14 نصيحة للذاكرة و13 سؤالًا للنقاش.",
+    "highlights": [
+      "4 rounds that get harder",
+      "14 memory tips",
+      "Shadow recording"
+    ]
+  },
+  {
+    "slug": "wind-and-the-sun",
+    "path": "wind-and-the-sun/",
+    "title": "The Wind and the Sun",
+    "titleAr": "الريح والشمس",
+    "unit": "B1 · Lesson 18",
+    "levels": [
+      "B1"
+    ],
+    "type": "story",
+    "skills": [
+      "listening",
+      "reading",
+      "speaking",
+      "writing",
+      "vocabulary",
+      "grammar"
+    ],
+    "summary": "The story video plays inside the lesson. Tap any word for meaning and Arabic, play Who said it?, describe the pictures, shadow the story and check your past simple and present perfect.",
+    "summaryAr": "فيديو القصة داخل الدرس. اضغط أي كلمة لمعناها بالعربية، العب «من قالها؟»، صِف الصور، وتحقق من الماضي البسيط والمضارع التام.",
+    "highlights": [
+      "Story video inside",
+      "Word cards with Arabic",
+      "Grammar checker"
+    ]
+  },
+  {
+    "slug": "walter-meets-gus",
+    "path": "walter-meets-gus/",
+    "title": "Walter Meets Gus",
+    "titleAr": "والتر يلتقي غَس",
+    "unit": "B1+ · Lesson 8",
+    "levels": [
+      "B1"
+    ],
+    "type": "movie",
+    "skills": [
+      "listening",
+      "speaking",
+      "vocabulary"
+    ],
+    "summary": "A Breaking Bad scene studied in full: word cards, matching, line-by-line listening, gap-fill, Speak Like Walter phrases, a pitch role-play, a translation game and a team showdown.",
+    "summaryAr": "مشهد من Breaking Bad بالكامل: بطاقات كلمات، استماع سطرًا بسطر، عبارات «تكلّم مثل والتر»، تمثيل عرض تقديمي، ومنافسة بين الفرق.",
+    "highlights": [
+      "Pitch role-play",
+      "Translation game",
+      "Team showdown"
+    ]
+  },
+  {
+    "slug": "shipped-to-africa",
+    "path": "shipped-to-africa/",
+    "title": "Shipped to Africa (Madagascar)",
+    "titleAr": "الشحن إلى أفريقيا (مدغشقر)",
+    "unit": "Movie-scene lesson",
+    "levels": [
+      "B2"
+    ],
+    "levelInferred": true,
+    "type": "movie",
+    "skills": [
+      "listening",
+      "speaking"
+    ],
+    "summary": "Listening and speaking games built on the Madagascar scene: character chats, shadowing and a skills report at the end.",
+    "summaryAr": "ألعاب استماع وتحدث مبنية على مشهد من فيلم مدغشقر: محادثات مع الشخصيات، تقليد الجمل، وتقرير مهارات في النهاية.",
+    "highlights": [
+      "Character chats",
+      "Shadowing",
+      "Skill report"
+    ]
+  },
+  {
+    "slug": "friends-and-alike",
+    "path": "friends-and-alike/",
+    "title": "FRIENDS + Alike: Listening, Talking & Film",
+    "titleAr": "فريندز + Alike: استماع وحديث وفيلم",
+    "unit": "Two-film lesson",
+    "levels": [
+      "B2"
+    ],
+    "levelInferred": true,
+    "type": "movie",
+    "skills": [
+      "listening",
+      "speaking",
+      "writing"
+    ],
+    "summary": "Two films in three sections: a four-part FRIENDS listening lab from easy to very hard with speaking questions after each part, the silent short film Alike to narrate live, and the Ross's Couch class game.",
+    "summaryAr": "فيلمان في ثلاثة أقسام: مختبر استماع من أربعة أجزاء من FRIENDS من السهل إلى الصعب جدًا مع أسئلة تحدث، والفيلم الصامت Alike لترويه مباشرة، ولعبة «أريكة روس» للصف.",
+    "highlights": [
+      "Listening lab, 4 levels",
+      "Narrate a silent film",
+      "Ross's Couch class game"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "bridge-riddle",
+    "path": "bridge-riddle/",
+    "title": "The Bridge Riddle",
+    "titleAr": "لغز الجسر",
+    "unit": "B2 · Listening & speaking",
+    "levels": [
+      "B2"
+    ],
+    "type": "talk",
+    "skills": [
+      "listening",
+      "speaking"
+    ],
+    "summary": "Built from the TED-Ed riddle video: shine a lantern on clues, listen in the dark, plan the zombie escape turn by turn, then climb a mountain of 12 riddles from A2 to C2.",
+    "summaryAr": "مبني على فيديو لغز من TED-Ed: سلّط المصباح على الأدلة، استمع في الظلام، خطط للهروب خطوة بخطوة، ثم حلّ 12 لغزًا.",
+    "highlights": [
+      "TED-Ed video",
+      "Escape planning game",
+      "12 riddles A2–C2"
+    ]
+  },
+  {
+    "slug": "joy-gap",
+    "path": "joy-gap/",
+    "title": "The Joy Gap",
+    "titleAr": "فجوة السعادة",
+    "unit": "B2 · News lesson",
+    "levels": [
+      "B2"
+    ],
+    "type": "talk",
+    "skills": [
+      "reading",
+      "listening",
+      "speaking",
+      "writing",
+      "vocabulary"
+    ],
+    "summary": "Why Japan comes last in workplace happiness: read with tap-to-learn words, hunt for evidence, read the news aloud, spell, listen to a break-room chat and debate where you stand.",
+    "summaryAr": "لماذا تأتي اليابان في المرتبة الأخيرة في السعادة بالعمل؟ اقرأ، ابحث عن الدليل، اقرأ الخبر بصوتك، تهجّأ، واستمع وناقش.",
+    "highlights": [
+      "True / False / Not Given",
+      "Spelling Bee",
+      "Speaking coach"
+    ]
+  },
+  {
+    "slug": "jungle-book-kaa",
+    "path": "jungle-book-kaa/",
+    "title": "The Jungle Book: Shere Khan & Kaa",
+    "titleAr": "كتاب الأدغال: شير خان وكا",
+    "unit": "B2 · Film-scene lesson",
+    "levels": [
+      "B2"
+    ],
+    "type": "movie",
+    "skills": [
+      "listening",
+      "speaking",
+      "vocabulary"
+    ],
+    "summary": "The scene plays inside the app: replay any line, learn 16 chunks, fill the gaps from the film, dub the scene and translate Arabic lines into spoken English.",
+    "summaryAr": "المشهد يُعرض داخل التطبيق: أعد أي سطر، تعلّم 16 تعبيرًا، املأ الفراغات، ادبلج المشهد وترجم جُملًا عربية إلى إنجليزية منطوقة.",
+    "highlights": [
+      "Scene player",
+      "16 chunk cards",
+      "Dub the scene"
+    ]
+  },
+  {
+    "slug": "doing-nothing",
+    "path": "doing-nothing/",
+    "title": "The Benefits of Doing Nothing",
+    "titleAr": "فوائد عدم فعل أي شيء",
+    "unit": "B2+ · Lesson 14",
+    "levels": [
+      "B2"
+    ],
+    "type": "talk",
+    "skills": [
+      "listening",
+      "speaking",
+      "vocabulary"
+    ],
+    "summary": "BBC 6 Minute English with Beth and Neil: the video pauses at checkpoints, then word hives, a shadow booth, a dub studio, a whole-class memory chain and a debate.",
+    "summaryAr": "حلقة من BBC 6 Minute English: يتوقف الفيديو عند نقاط تحقق، ثم كلمات، تقليد، دبلجة، لعبة ذاكرة للصف كله، ومناظرة.",
+    "highlights": [
+      "Video checkpoints",
+      "The Ant Line class game",
+      "Debate & findings"
+    ]
+  },
+  {
+    "slug": "twelve-tenses",
+    "path": "twelve-tenses/",
+    "title": "What If…? The 12-Tense Time Machine",
+    "titleAr": "ماذا لو…؟ آلة الأزمنة الاثني عشر",
+    "unit": "B2+ · Lesson 15",
+    "levels": [
+      "B2"
+    ],
+    "type": "grammar",
+    "skills": [
+      "grammar",
+      "speaking"
+    ],
+    "summary": "All 12 tenses from the roots, practised through What-If questions: animated timelines, a tense detective, an error clinic, a story machine and a live 12-tense bingo arena.",
+    "summaryAr": "الأزمنة الاثنا عشر من الأساس عبر أسئلة «ماذا لو»: خطوط زمنية متحركة، محقق الأزمنة، عيادة الأخطاء، وبنغو الأزمنة.",
+    "highlights": [
+      "Live tense detector",
+      "Error clinic",
+      "Tense Arena"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "lesson16-morgan-freeman",
+    "path": "lesson16-morgan-freeman/",
+    "title": "Morgan Freeman: Race… and Courage",
+    "titleAr": "مورغان فريمان: العِرق… والشجاعة",
+    "unit": "B2 · Lesson 16",
+    "levels": [
+      "B2",
+      "C1"
+    ],
+    "levelInferred": true,
+    "type": "talk",
+    "skills": [
+      "listening",
+      "speaking",
+      "writing"
+    ],
+    "summary": "Two video lessons in one: interview clips for class and a home practice set, each with warm-up, listening, speaking and writing, plus shadowing the original speakers.",
+    "summaryAr": "درسان بالفيديو: مقاطع مقابلة للصف ومجموعة تدريب منزلية، لكل منهما إحماء واستماع وتحدث وكتابة، مع تقليد المتحدثين الأصليين.",
+    "highlights": [
+      "Class + home practice",
+      "Shadow the speakers",
+      "Solo / pairs / groups"
+    ]
+  },
+  {
+    "slug": "cool-talk",
+    "path": "cool-talk/",
+    "title": "The Cool Talk: Podcast Studio",
+    "titleAr": "الحديث الرائع: استوديو البودكاست",
+    "unit": "B2–C1 · Episode 10",
+    "levels": [
+      "B2",
+      "C1"
+    ],
+    "type": "talk",
+    "skills": [
+      "listening",
+      "speaking",
+      "vocabulary",
+      "pronunciation"
+    ],
+    "summary": "Six traits cool people share, with Jefferson Fisher: flip-card words, a fact-check buzzer, on-screen pop quizzes, karaoke shadowing, hot-seat debates and your own podcast intro.",
+    "summaryAr": "ست صفات يشترك فيها الأشخاص الرائعون: بطاقات كلمات، جرس التحقق، اختبارات سريعة، تقليد بالكاريوكي، مناظرات، ومقدمة بودكاست خاصة بك.",
+    "highlights": [
+      "Podcast studio",
+      "Projector mode",
+      "Team scoreboard"
+    ]
+  },
+  {
+    "slug": "57-years-apart",
+    "path": "57-years-apart/",
+    "title": "57 Years Apart",
+    "titleAr": "بينهما 57 عامًا",
+    "unit": "B2–C1 · Lesson 11",
+    "levels": [
+      "B2",
+      "C1"
+    ],
+    "type": "talk",
+    "skills": [
+      "listening",
+      "speaking",
+      "vocabulary"
+    ],
+    "summary": "A 7-year-old and a 64-year-old talk about life. Rewind and answer out loud, echo their real voices, upgrade lines with native expressions and answer their questions yourself.",
+    "summaryAr": "طفل في السابعة ورجل في الرابعة والستين يتحدثان عن الحياة. أجب بصوتك، قلّد أصواتهما، طوّر الجمل بتعابير أصلية، وأجب عن أسئلتهما.",
+    "highlights": [
+      "Real voices",
+      "Native expressions",
+      "In the Chair"
+    ]
+  },
+  {
+    "slug": "confident-speaker",
+    "path": "confident-speaker/",
+    "title": "The Confident Speaker",
+    "titleAr": "المتحدث الواثق",
+    "unit": "B2–C1 · Lecture 12",
+    "levels": [
+      "B2",
+      "C1"
+    ],
+    "type": "talk",
+    "skills": [
+      "speaking",
+      "listening",
+      "vocabulary",
+      "pronunciation"
+    ],
+    "summary": "Public speaking, 80% speaking: ten new words, a word lab, a survey carousel with reporting at the board, intonation and pause practice, and Freeze & Answer with a filler counter.",
+    "summaryAr": "فن الإلقاء بنسبة 80٪ تحدث: عشر كلمات جديدة، مختبر الكلمات، استبيان صفّي، تدريب على التنغيم والتوقف، وعدّاد الكلمات الحشوية.",
+    "highlights": [
+      "Voice lab",
+      "Survey carousel",
+      "Filler counter"
+    ]
+  },
+  {
+    "slug": "who-said-it",
+    "path": "who-said-it/",
+    "title": "Who Said It? Great Minds",
+    "titleAr": "من قالها؟ عقول عظيمة",
+    "unit": "B2–C1 · Lecture 13",
+    "levels": [
+      "B2",
+      "C1"
+    ],
+    "type": "talk",
+    "skills": [
+      "listening",
+      "speaking",
+      "reading"
+    ],
+    "summary": "A detective case on Socrates, Einstein, Leonardo da Vinci and Sun Tzu: read the dossiers, match evidence to the right mind, answer the detective in character and close the case.",
+    "summaryAr": "قضية تحقيق عن سقراط وأينشتاين ودافنشي وسون تزو: اقرأ الملفات، طابق الأدلة، أجب المحقق بشخصيتك، وأغلق القضية.",
+    "highlights": [
+      "24 pieces of evidence",
+      "Interrogation room",
+      "Team & projector mode"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "three-journeys",
+    "path": "three-journeys/",
+    "title": "The Green Field · 2036",
+    "titleAr": "الحقل الأخضر · 2036",
+    "unit": "B2 → C1 · Final lecture",
+    "levels": [
+      "B2",
+      "C1"
+    ],
+    "type": "story",
+    "skills": [
+      "listening",
+      "speaking",
+      "reading",
+      "vocabulary"
+    ],
+    "summary": "Three old friends meet again as strangers when the fields run on solar power: a dramatic story with tap-for-pronunciation words, a Genuine or Fake dinner game, C1 phrases and role-play.",
+    "summaryAr": "ثلاثة أصدقاء قدامى يلتقون كغرباء حين تعمل الحقول بالطاقة الشمسية: قصة درامية، لعبة «حقيقي أم مزيف»، تعابير C1 وتمثيل أدوار.",
+    "highlights": [
+      "Energy-industry story",
+      "Genuine or Fake game",
+      "Conversation cards"
+    ],
+    "course": "esp"
+  },
+  {
+    "slug": "murder-case-ravenmoor-manor",
+    "path": "murder-case-ravenmoor-manor/",
+    "title": "Case #001: The Ravenmoor Manor Murder",
+    "titleAr": "القضية 001: جريمة قصر رافنمور",
+    "unit": "Group detective game",
+    "levels": [
+      "C1",
+      "C2"
+    ],
+    "levelInferred": true,
+    "type": "game",
+    "skills": [
+      "speaking",
+      "reading",
+      "listening"
+    ],
+    "summary": "A Victorian gothic murder mystery for groups: investigate in rounds, argue your theory, vote and make the final accusation.",
+    "summaryAr": "لغز جريمة قوطي فيكتوري للمجموعات: حقّق على جولات، دافع عن نظريتك، صوّت ووجّه الاتهام النهائي.",
+    "highlights": [
+      "Rounds & clues",
+      "Class vote",
+      "Final accusation"
+    ]
+  },
+  {
+    "slug": "murder-case-palm-bay",
+    "path": "murder-case-palm-bay/",
+    "title": "Case #002: Death at Palm Bay",
+    "titleAr": "القضية 002: موت في خليج النخيل",
+    "unit": "Group detective game",
+    "levels": [
+      "C1",
+      "C2"
+    ],
+    "levelInferred": true,
+    "type": "game",
+    "skills": [
+      "speaking",
+      "reading",
+      "listening"
+    ],
+    "summary": "A tropical-paradise murder mystery for groups: investigate in rounds, argue your theory, vote and make the final accusation.",
+    "summaryAr": "لغز جريمة في جنة استوائية للمجموعات: حقّق على جولات، دافع عن نظريتك، صوّت ووجّه الاتهام النهائي.",
+    "highlights": [
+      "Rounds & clues",
+      "Class vote",
+      "Final accusation"
+    ]
+  },
+  {
+    "slug": "murder-case-velvet-owl",
+    "path": "murder-case-velvet-owl/",
+    "title": "Case #003: The Velvet Owl Murder",
+    "titleAr": "القضية 003: جريمة البومة المخملية",
+    "unit": "Group detective game · hard",
+    "levels": [
+      "C1",
+      "C2"
+    ],
+    "levelInferred": true,
+    "type": "game",
+    "skills": [
+      "speaking",
+      "reading",
+      "listening"
+    ],
+    "summary": "The hardest case: a 1920s noir murder mystery for groups, with rounds of evidence, debate, a vote and the final accusation.",
+    "summaryAr": "أصعب قضية: لغز جريمة بأجواء العشرينيات للمجموعات، بجولات أدلة ونقاش وتصويت واتهام نهائي.",
+    "highlights": [
+      "Hard mode",
+      "1920s noir",
+      "Final accusation"
+    ]
+  }
+]

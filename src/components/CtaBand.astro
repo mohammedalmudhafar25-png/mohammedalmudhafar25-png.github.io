@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT } from '../config';
+import { useT, href } from '../i18n/ui';
+import type { Lang } from '../data/catalog';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const ar = lang === 'ar';
+---
+<section class="section-sm">
+  <div class="container">
+    <div class="band reveal">
+      <div>
+        <h2>{ar ? 'هل أنت مستعد لتتحدث بثقة؟' : 'Ready to speak with confidence?'}</h2>
+        <p>{ar ? 'انضم إلى صف، أو احجز دروسًا خاصة، أو اطلب برنامجًا لفريق عملك.' : 'Join a class, book private lessons, or ask about a programme for your team.'}</p>
+      </div>
+      <div class="cluster">
+        {CONTACT.whatsapp ? (
+          <a class="btn btn-whatsapp" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" />{t('cta.whatsapp')}</a>
+        ) : (
+          <a class="btn btn-sun" href={href(lang, '/contact/')}><Icon name="chat" />{t('cta.contact')}</a>
+        )}
+        <a class="btn btn-ghost light" href={href(lang, '/lessons/')}>{t('cta.browse')}<Icon name="arrow" class="arrow" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+    padding: clamp(1.8rem, 5vw, 3.2rem); border-radius: var(--radius-lg); color: #fff;
+    background: radial-gradient(60% 120% at 100% 0%, rgb(124 92 255 / .55), transparent 60%), radial-gradient(50% 100% at 0% 100%, rgb(15 181 166 / .45), transparent 60%), #1E2A5A;
+    box-shadow: var(--shadow-lg);
+  }
+  .band h2 { color: #fff; font-size: var(--step-3); margin-block-end: .4rem; }
+  .band p { color: rgb(255 255 255 / .85); font-size: var(--step-1); max-width: 48ch; }
+  .light { color: #fff; --b: rgb(255 255 255 / .35); }
+  .light:hover { --b: #fff; }
+</style>

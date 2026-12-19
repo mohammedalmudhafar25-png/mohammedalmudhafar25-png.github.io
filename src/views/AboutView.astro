@@ -1,0 +1,105 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { lessons, type Lang } from '../data/catalog';
+import { SITE } from '../config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const L = (en: string, a: string) => (ar ? a : en);
+
+const principles = [
+  { icon: 'ear', en: ['Listen first', 'Learners hear natural English before they study it: real voices, real films, real conversations.'], ar: ['الاستماع أولًا', 'يسمع المتعلم الإنجليزية الطبيعية قبل أن يدرسها: أصوات حقيقية وأفلام حقيقية ومحادثات حقيقية.'] },
+  { icon: 'mic', en: ['Speak most of the time', 'Lessons aim for learners to speak about 80% of the time, with tools that listen and give feedback.'], ar: ['التحدث معظم الوقت', 'تهدف الدروس إلى أن يتحدث المتعلم نحو 80٪ من الوقت، مع أدوات تستمع إليه وتقيّمه.'] },
+  { icon: 'film', en: ['Real material', 'Stories, film and TV scenes, news and talks, chosen for each level and turned into games.'], ar: ['مواد حقيقية', 'قصص ومشاهد أفلام ومسلسلات وأخبار ومحاضرات، مختارة لكل مستوى ومحوّلة إلى ألعاب.'] },
+  { icon: 'checkCircle', en: ['Instant, kind feedback', 'Right answers get praise and a model; wrong answers show and say the correct one, then move on.'], ar: ['تقييم فوري ولطيف', 'الإجابة الصحيحة تنال الثناء ونموذجًا مسموعًا، والخاطئة تُعرض معها الإجابة الصحيحة وتُنطق، ثم ننتقل.'] },
+  { icon: 'translate', en: ['Arabic when it helps', 'A short Arabic line explains each task, and learners can switch it off as they grow.'], ar: ['العربية عند الحاجة', 'سطر عربي قصير يشرح كل مهمة، ويمكن للمتعلم إيقافه كلما تقدّم.'] },
+  { icon: 'users', en: ['Built for the classroom', 'Team modes, timers, projector views and one-device class games make every lesson work live.'], ar: ['مصمّم للصف', 'أوضاع الفرق والمؤقتات وعرض الشاشة الكبيرة والألعاب على جهاز واحد تجعل كل درس يعمل مباشرة في الصف.'] },
+];
+const teaches = [
+  L('Conversational English, A0 to C2', 'المحادثة الإنجليزية من A0 إلى C2'),
+  L('Business English and presentations', 'الإنجليزية للأعمال والعروض التقديمية'),
+  L('IELTS preparation', 'التحضير لاختبار IELTS'),
+  L('Accent training for professionals', 'تدريب اللكنة للمهنيين'),
+  L('English for the energy, oil & gas and marine industries', 'الإنجليزية لقطاعات الطاقة والنفط والغاز والقطاع البحري'),
+  L('Technical English for kids', 'الإنجليزية التقنية للأطفال'),
+];
+---
+<PageHead
+  eyebrow={L('About', 'من نحن')}
+  title={L('Hi, I’m Mr. Mohammed', 'مرحبًا، أنا الأستاذ محمد')}
+  tone="violet"
+/>
+
+<section class="section-sm">
+  <div class="container split intro">
+    <div class="stack" style="--gap: 1.1rem">
+      <p class="big">
+        {L(
+          `I’m ${SITE.teacher}, an English language instructor and the founder of MYALM Education.`,
+          `أنا ${SITE.teacherAr}، مدرّس اللغة الإنجليزية ومؤسس MYALM للتعليم.`
+        )}
+      </p>
+      <p class="muted">
+        {L(
+          'I build every lesson myself, from the class book, a film scene or a talk, and turn it into an interactive app that my students use in class and keep practising with at home. The goal is simple: get people listening and speaking with confidence, as early as possible.',
+          'أصمّم كل درس بنفسي، انطلاقًا من كتاب الصف أو مشهد من فيلم أو محاضرة، وأحوّله إلى تطبيق تفاعلي يستخدمه طلابي في الصف ويواصلون التدرّب عليه في البيت. والهدف بسيط: أن يستمع الناس ويتحدثوا بثقة في أقرب وقت ممكن.'
+        )}
+      </p>
+      <h2 class="sub">{L('What I teach', 'ما أدرّسه')}</h2>
+      <ul class="teach">
+        {teaches.map((x) => <li><Icon name="check" size={18} />{x}</li>)}
+      </ul>
+    </div>
+    <div class="portrait reveal" aria-hidden="true">
+      <div class="frame">
+        <img src="/myalm-logo.png" alt="" width="414" height="420" />
+      </div>
+      <div class="badge b1"><strong>{lessons.length}+</strong><span>{L('interactive lessons', 'درسًا تفاعليًا')}</span></div>
+      <div class="badge b2"><strong dir="ltr">A0–C2</strong><span>{L('all levels', 'كل المستويات')}</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">{L('The MYALM method', 'طريقة MYALM')}</p>
+      <h2>{L('Six ideas behind every lesson', 'ست أفكار وراء كل درس')}</h2>
+    </div>
+    <div class="grid" style="--min: 300px">
+      {principles.map((p, i) => (
+        <div class="card card-pad pr reveal" style={`--c:${['var(--teal)', 'var(--coral)', 'var(--violet)', 'var(--gold)', 'var(--teal)', 'var(--coral)'][i]}`}>
+          <span class="ico"><Icon name={p.icon} size={26} /></span>
+          <h3>{ar ? p.ar[0] : p.en[0]}</h3>
+          <p class="muted">{ar ? p.ar[1] : p.en[1]}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<style>
+  .big { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.3; font-weight: 600; }
+  :lang(ar) .big { font-family: var(--font-ar); }
+  .sub { font-family: var(--font-sans); font-size: 1rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-block-start: .5rem; }
+  :lang(ar) .sub { font-family: var(--font-ar); letter-spacing: 0; }
+  .teach { list-style: none; padding: 0; display: grid; gap: .5rem; }
+  .teach li { display: flex; gap: .6rem; align-items: center; font-weight: 600; }
+  .teach :global(svg) { color: var(--teal); flex: none; }
+  .portrait { position: relative; display: grid; place-items: center; padding: 2rem; }
+  .frame { inline-size: min(100%, 380px); aspect-ratio: 1; border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; background: #fff; display: grid; place-items: center; box-shadow: var(--shadow-lg); border: 10px solid color-mix(in srgb, var(--sun) 40%, #fff); }
+  .frame img { inline-size: 62%; }
+  .badge { position: absolute; display: grid; padding: .8rem 1.1rem; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .badge strong { font-family: var(--font-display); font-size: 1.6rem; line-height: 1; color: var(--coral); }
+  .badge span { font-size: .82rem; font-weight: 600; color: var(--ink-2); }
+  .b1 { inset-block-start: 8%; inset-inline-start: 0; }
+  .b2 { inset-block-end: 8%; inset-inline-end: 0; }
+  .b2 strong { color: var(--violet); }
+  .pr .ico { inline-size: 52px; block-size: 52px; border-radius: 16px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); margin-block-end: .9rem; }
+  .pr h3 { margin-block-end: .3rem; }
+</style>

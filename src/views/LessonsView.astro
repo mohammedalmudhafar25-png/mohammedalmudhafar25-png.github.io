@@ -1,0 +1,186 @@
+---
+import PageHead from '../components/PageHead.astro';
+import LessonCard from '../components/LessonCard.astro';
+import Icon from '../components/Icon.astro';
+import { lessons, levels, types, skills, LEVEL_ORDER, type Lang, type TypeId, type SkillId } from '../data/catalog';
+import { useT } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const ar = lang === 'ar';
+
+// Order: by first level, then by original order
+const sorted = [...lessons].sort((a, b) => LEVEL_ORDER.indexOf(a.levels[0]) - LEVEL_ORDER.indexOf(b.levels[0]));
+const usedTypes = (Object.keys(types) as TypeId[]).filter((k) => lessons.some((l) => l.type === k));
+const usedSkills = (Object.keys(skills) as SkillId[]);
+---
+<PageHead
+  eyebrow={ar ? 'مكتبة الدروس' : 'Lesson library'}
+  title={ar ? 'كل الدروس التفاعلية' : 'Every interactive lesson'}
+  lead={ar ? 'صفِّ حسب المستوى أو النوع أو المهارة. افتح أي درس مباشرة، أو احفظه لتعود إليه في «تعلّمي».' : 'Filter by level, type or skill. Open any lesson straight away, or save it to come back to in My learning.'}
+  tone="coral"
+/>
+
+<section class="section-sm lib" data-library>
+  <div class="container">
+    <div class="filters card">
+      <label class="search">
+        <span class="visually-hidden">{t('filter.search')}</span>
+        <Icon name="search" size={20} class="s-ico" />
+        <input class="field" type="search" name="q" placeholder={t('filter.search')} autocomplete="off" data-f="q" />
+      </label>
+
+      <div class="row" role="group" aria-label={t('filter.level')}>
+        <span class="lbl">{t('filter.level')}</span>
+        <div class="chips">
+          <button type="button" class="fchip" data-f="level" data-v="" aria-pressed="true">{t('filter.all')}</button>
+          {LEVEL_ORDER.map((id) => (
+            <button type="button" class="fchip lv" data-f="level" data-v={id} aria-pressed="false" style={`--c:${levels[id].color}`} title={levels[id][lang]}>{id}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="row" role="group" aria-label={t('filter.type')}>
+        <span class="lbl">{t('filter.type')}</span>
+        <div class="chips">
+          <button type="button" class="fchip" data-f="type" data-v="" aria-pressed="true">{t('filter.all')}</button>
+          {usedTypes.map((k) => (
+            <button type="button" class="fchip" data-f="type" data-v={k} aria-pressed="false" style={`--c:${types[k].color}`}>{types[k][lang]}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="row" role="group" aria-label={t('filter.skill')}>
+        <span class="lbl">{t('filter.skill')}</span>
+        <div class="chips">
+          <button type="button" class="fchip" data-f="skill" data-v="" aria-pressed="true">{t('filter.all')}</button>
+          {usedSkills.map((k) => (
+            <button type="button" class="fchip" data-f="skill" data-v={k} aria-pressed="false">{skills[k][lang]}</button>
+          ))}
+          <button type="button" class="fchip saved" data-f="saved" aria-pressed="false"><Icon name="bookmark" size={16} />{t('filter.saved')}</button>
+        </div>
+      </div>
+
+      <div class="status">
+        <p aria-live="polite"><strong data-count>{lessons.length}</strong> {t('filter.count')}</p>
+        <button type="button" class="clear" data-clear hidden>{t('filter.clear')}</button>
+      </div>
+    </div>
+
+    <div class="grid results" style="--min: 290px" data-results>
+      {sorted.map((l) => <LessonCard lesson={l} lang={lang} headingLevel="h2" />)}
+    </div>
+    <p class="none" data-none hidden>{t('filter.none')}</p>
+  </div>
+</section>
+
+<script>
+  import { load } from '../scripts/app';
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('[data-library]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-lesson]')];
+    const input = root.querySelector<HTMLInputElement>('input[data-f="q"]')!;
+    const countEl = root.querySelector<HTMLElement>('[data-count]')!;
+    const none = root.querySelector<HTMLElement>('[data-none]')!;
+    const clear = root.querySelector<HTMLButtonElement>('[data-clear]')!;
+    const state = { q: '', level: '', type: '', skill: '', saved: false };
+
+    const params = new URLSearchParams(location.search);
+    state.q = params.get('q') ?? '';
+    state.level = params.get('level') ?? '';
+    state.type = params.get('type') ?? '';
+    state.skill = params.get('skill') ?? '';
+    state.saved = params.get('saved') === '1';
+    input.value = state.q;
+
+    const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[ً-ٰٟ]/g, '').replace(/[̀-ͯ]/g, '');
+
+    function apply() {
+      const saved = new Set(load().saved);
+      const terms = norm(state.q).split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const c of cards) {
+        const ok =
+          (!state.level || c.dataset.levels!.split(' ').includes(state.level)) &&
+          (!state.type || c.dataset.type === state.type) &&
+          (!state.skill || c.dataset.skills!.split(' ').includes(state.skill)) &&
+          (!state.saved || saved.has(c.dataset.lesson!)) &&
+          terms.every((w) => norm(c.dataset.text!).includes(w));
+        c.hidden = !ok;
+        if (ok) n++;
+      }
+      countEl.textContent = String(n);
+      none.hidden = n > 0;
+      root!.querySelectorAll<HTMLButtonElement>('.fchip[data-f]').forEach((b) => {
+        const f = b.dataset.f as 'level' | 'type' | 'skill' | 'saved';
+        b.setAttribute('aria-pressed', String(f === 'saved' ? state.saved : state[f] === (b.dataset.v ?? '')));
+      });
+      const active = !!(state.q || state.level || state.type || state.skill || state.saved);
+      clear.hidden = !active;
+      const p = new URLSearchParams();
+      if (state.q) p.set('q', state.q);
+      if (state.level) p.set('level', state.level);
+      if (state.type) p.set('type', state.type);
+      if (state.skill) p.set('skill', state.skill);
+      if (state.saved) p.set('saved', '1');
+      const qs = p.toString();
+      history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : ''));
+    }
+
+    const go = () => (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(apply) : apply());
+
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.fchip[data-f]');
+      if (b) {
+        const f = b.dataset.f as 'level' | 'type' | 'skill' | 'saved';
+        if (f === 'saved') state.saved = !state.saved;
+        else state[f] = state[f] === b.dataset.v && b.dataset.v ? '' : (b.dataset.v ?? '');
+        go();
+      }
+      if ((e.target as HTMLElement).closest('[data-clear]')) {
+        Object.assign(state, { q: '', level: '', type: '', skill: '', saved: false });
+        input.value = '';
+        go();
+      }
+    });
+    let timer = 0;
+    input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => { state.q = input.value.trim(); apply(); }, 120); });
+    document.addEventListener('myalm:store', () => { if (root.isConnected && state.saved) apply(); });
+    apply();
+  }
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .lib { padding-block-start: 0; }
+  .filters { padding: clamp(1rem, 2.5vw, 1.5rem); display: grid; gap: .9rem; margin-block-end: 1.8rem; position: relative; z-index: 2; }
+  .search { position: relative; display: block; }
+  .search :global(.s-ico) { position: absolute; inset-inline-start: 1rem; inset-block-start: 50%; translate: 0 -50%; color: var(--ink-3); pointer-events: none; }
+  .row { display: grid; gap: .4rem; }
+  @media (min-width: 760px) { .row { grid-template-columns: 90px 1fr; align-items: start; } .lbl { padding-block-start: .45rem; } }
+  .lbl { font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  :lang(ar) .lbl { letter-spacing: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .fchip {
+    --c: var(--navy);
+    display: inline-flex; align-items: center; gap: .35rem;
+    min-block-size: 38px; padding: .35rem .85rem; border-radius: 999px;
+    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font-weight: 650; font-size: .9rem; transition: all .15s ease;
+  }
+  .fchip:hover { border-color: var(--c); color: var(--ink); }
+  .fchip.lv { font-weight: 800; min-inline-size: 48px; justify-content: center; direction: ltr; }
+  .fchip[aria-pressed='true'] { background: var(--c); border-color: var(--c); color: #fff; }
+  .fchip:not([style])[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .fchip.saved { --c: var(--coral); }
+  .fchip.saved[aria-pressed='true'] { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .status { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-block-start: 1px solid var(--line); padding-block-start: .8rem; color: var(--ink-2); }
+  .clear { color: var(--coral); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .results :global(.lesson-card[hidden]) { display: none; }
+  .results :global(.lesson-card) { view-transition-class: card; }
+  .none { text-align: center; padding: 3rem 1rem; color: var(--ink-2); font-size: var(--step-1); }
+</style>

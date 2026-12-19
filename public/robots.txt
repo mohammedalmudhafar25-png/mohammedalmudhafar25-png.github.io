@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohammedalmudhafar25-png.github.io/sitemap-index.xml

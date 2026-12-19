@@ -1,0 +1,207 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { lessons, levels, types, LEVEL_ORDER, lessonTitle, levelRange, type Lang } from '../data/catalog';
+import { useT, href } from '../i18n/ui';
+import { lessonUrl } from '../config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const ar = lang === 'ar';
+const L = (en: string, a: string) => (ar ? a : en);
+
+// Small data payload for the client-side dashboard
+const data = lessons.map((l) => ({
+  s: l.slug, t: lessonTitle(l, lang), u: l.url, d: href(lang, `/lessons/${l.slug}/`),
+  lv: l.levels, r: levelRange(l), ty: types[l.type][lang], c: types[l.type].color,
+}));
+const strings = {
+  open: t('cta.open'), details: t('cta.details'), remove: L('Remove', 'إزالة'),
+  days: L('day streak', 'أيام متتالية'), done: L('lessons done', 'دروس مكتملة'), saved: L('saved', 'محفوظة'),
+  lessons: L('lessons', 'دروس'),
+};
+---
+<PageHead
+  eyebrow={t('my.title')}
+  title={L('Your English, your path', 'إنجليزيتك ومسارك')}
+  lead={L('Saved lessons, finished lessons and your daily streak, kept privately on this device. No account needed.', 'الدروس المحفوظة والمكتملة وسلسلة أيامك، محفوظة على هذا الجهاز فقط. لا حاجة إلى حساب.')}
+  tone="sun"
+/>
+
+<section class="section-sm my" data-my>
+  <script type="application/json" data-lessons set:html={JSON.stringify({ data, strings })} />
+  <div class="container stack" style="--gap: 1.4rem">
+
+    <div class="stats">
+      <div class="stat card"><Icon name="flame" size={26} /><strong data-stat="streak">0</strong><span>{strings.days}</span></div>
+      <div class="stat card"><Icon name="checkCircle" size={26} /><strong data-stat="done">0</strong><span>{strings.done}</span></div>
+      <div class="stat card"><Icon name="bookmark" size={26} /><strong data-stat="saved">0</strong><span>{strings.saved}</span></div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="row-head">
+        <h2>{L('My level', 'مستواي')}</h2>
+        <a class="link" href={lessonUrl('myalm-level-test/')} target="_blank" rel="noopener">{L('Not sure? Take the test', 'لست متأكدًا؟ خذ الاختبار')}</a>
+      </div>
+      <div class="levels" role="group" aria-label={L('My level', 'مستواي')}>
+        {LEVEL_ORDER.map((id) => (
+          <button type="button" class="lvl" data-set-level={id} aria-pressed="false" style={`--c:${levels[id].color}`}>
+            <b dir="ltr">{id}</b><span>{levels[id][lang]}</span>
+          </button>
+        ))}
+      </div>
+      <p class="planner" data-planner hidden>
+        <Icon name="calendar" size={18} />
+        <span>{L('Your Study Planner says', 'مخطط الدراسة يقول إن مستواك')} <b data-planner-level dir="ltr"></b>.</span>
+        <button type="button" class="link" data-use-planner>{L('Use it', 'استخدمه')}</button>
+      </p>
+      <div class="progress" data-progress hidden>
+        <div class="bar"><span data-bar></span></div>
+        <p class="muted" data-progress-text></p>
+      </div>
+    </div>
+
+    <section class="block" data-block="continue" hidden>
+      <h2>{L('Continue where you left off', 'تابع من حيث توقفت')}</h2>
+      <div class="list" data-list="continue"></div>
+    </section>
+
+    <section class="block" data-block="next" hidden>
+      <h2>{L('Up next at your level', 'التالي في مستواك')}</h2>
+      <div class="list" data-list="next"></div>
+    </section>
+
+    <section class="block" data-block="saved" hidden>
+      <h2>{L('Saved', 'المحفوظة')}</h2>
+      <div class="list" data-list="saved"></div>
+    </section>
+
+    <section class="block" data-block="done" hidden>
+      <h2>{L('Done', 'المكتملة')}</h2>
+      <div class="list" data-list="done"></div>
+    </section>
+
+    <div class="empty card card-pad" data-empty>
+      <Icon name="sparkle" size={34} />
+      <p>{t('my.empty')}</p>
+      <a class="btn btn-coral" href={href(lang, '/lessons/')}>{t('cta.browse')}</a>
+    </div>
+
+    <p class="privacy muted"><Icon name="device" size={16} />{L('Progress is stored in this browser only. Clearing site data or switching phones starts a fresh list.', 'يُحفظ التقدم في هذا المتصفح فقط. مسح بيانات الموقع أو تغيير الهاتف يبدأ قائمة جديدة.')}</p>
+  </div>
+</section>
+
+<script>
+  import { load, streak, plannerLevel } from '../scripts/app';
+
+  type Item = { s: string; t: string; u: string; d: string; lv: string[]; r: string; ty: string; c: string };
+  const ORDER = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  function render() {
+    const root = document.querySelector<HTMLElement>('[data-my]');
+    if (!root) return;
+    const { data, strings } = JSON.parse(root.querySelector('[data-lessons]')!.textContent!) as { data: Item[]; strings: Record<string, string> };
+    const by = new Map(data.map((d) => [d.s, d]));
+    const s = load();
+
+    root.querySelector('[data-stat="streak"]')!.textContent = String(streak(s));
+    root.querySelector('[data-stat="done"]')!.textContent = String(s.done.filter((x) => by.has(x)).length);
+    root.querySelector('[data-stat="saved"]')!.textContent = String(s.saved.filter((x) => by.has(x)).length);
+
+    root.querySelectorAll<HTMLElement>('[data-set-level]').forEach((b) => b.setAttribute('aria-pressed', String(s.level === b.dataset.setLevel)));
+    const pl = plannerLevel();
+    const plBox = root.querySelector<HTMLElement>('[data-planner]')!;
+    plBox.hidden = !pl || pl === s.level;
+    if (pl) {
+      root.querySelector('[data-planner-level]')!.textContent = pl;
+      root.querySelector<HTMLElement>('[data-use-planner]')!.dataset.setLevel = pl;
+    }
+
+    const card = (d: Item, opts: { remove?: 'saved' | 'done' } = {}) => `
+      <article class="row" style="--c:${d.c}">
+        <span class="badge" dir="ltr">${esc(d.r)}</span>
+        <div class="txt"><a class="ttl" href="${d.d}">${esc(d.t)}</a><span class="ty">${esc(d.ty)}</span></div>
+        <a class="btn btn-sm go" href="${d.u}" target="_blank" rel="noopener" data-open="${d.s}">${esc(strings.open)}</a>
+        ${opts.remove ? `<button type="button" class="x" data-${opts.remove === 'saved' ? 'save' : 'done'}="${d.s}" aria-label="${esc(strings.remove)}: ${esc(d.t)}">×</button>` : ''}
+      </article>`;
+
+    const fill = (name: string, items: Item[], opts?: { remove?: 'saved' | 'done' }) => {
+      const block = root.querySelector<HTMLElement>(`[data-block="${name}"]`)!;
+      block.hidden = !items.length;
+      root.querySelector(`[data-list="${name}"]`)!.innerHTML = items.map((d) => card(d, opts)).join('');
+    };
+
+    const recent = Object.entries(s.opened).sort((a, b) => b[1] - a[1]).map(([k]) => by.get(k)).filter((d): d is Item => !!d && !s.done.includes(d.s)).slice(0, 3);
+    fill('continue', recent);
+
+    let next: Item[] = [];
+    const prog = root.querySelector<HTMLElement>('[data-progress]')!;
+    if (s.level) {
+      const atLevel = data.filter((d) => d.lv.includes(s.level!));
+      const doneHere = atLevel.filter((d) => s.done.includes(d.s)).length;
+      next = atLevel.filter((d) => !s.done.includes(d.s) && !recent.some((r) => r.s === d.s)).slice(0, 4);
+      if (!next.length) {
+        const up = ORDER[ORDER.indexOf(s.level) + 1];
+        next = up ? data.filter((d) => d.lv.includes(up) && !s.done.includes(d.s)).slice(0, 3) : [];
+      }
+      prog.hidden = !atLevel.length;
+      const pct = atLevel.length ? Math.round((doneHere / atLevel.length) * 100) : 0;
+      root.querySelector<HTMLElement>('[data-bar]')!.style.inlineSize = pct + '%';
+      root.querySelector('[data-progress-text]')!.textContent = `${s.level}: ${doneHere} / ${atLevel.length} ${strings.lessons} · ${pct}%`;
+    } else prog.hidden = true;
+    fill('next', next);
+    fill('saved', s.saved.map((k) => by.get(k)).filter((d): d is Item => !!d), { remove: 'saved' });
+    fill('done', s.done.map((k) => by.get(k)).filter((d): d is Item => !!d), { remove: 'done' });
+
+    const anything = recent.length || next.length || s.saved.length || s.done.length;
+    root.querySelector<HTMLElement>('[data-empty]')!.hidden = !!anything;
+  }
+
+  document.addEventListener('astro:page-load', render);
+  document.addEventListener('myalm:store', render);
+</script>
+
+<style>
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .stat { display: grid; justify-items: start; gap: .2rem; padding: 1.2rem 1.3rem; }
+  .stat :global(svg) { color: var(--coral); }
+  .stat:nth-child(2) :global(svg) { color: var(--teal); }
+  .stat:nth-child(3) :global(svg) { color: var(--violet); }
+  .stat strong { font-family: var(--font-display); font-size: var(--step-3); line-height: 1; }
+  .stat span { color: var(--ink-2); font-size: .9rem; font-weight: 600; }
+  @media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr 1fr; gap: .5rem; } .stat { padding: .9rem; } .stat span { font-size: .75rem; } }
+  .row-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; margin-block-end: 1rem; }
+  h2 { font-size: var(--step-1); font-family: var(--font-sans); font-weight: 800; }
+  :lang(ar) h2 { font-family: var(--font-ar); }
+  .link { color: var(--coral); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .levels { display: grid; grid-template-columns: repeat(7, 1fr); gap: .5rem; }
+  @media (max-width: 700px) { .levels { grid-template-columns: repeat(4, 1fr); } }
+  .lvl { display: grid; gap: .1rem; padding: .7rem .4rem; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); text-align: center; transition: all .15s; }
+  .lvl b { font-family: var(--font-display); font-size: 1.3rem; color: var(--c); }
+  .lvl span { font-size: .72rem; font-weight: 600; color: var(--ink-3); }
+  .lvl:hover { border-color: var(--c); }
+  .lvl[aria-pressed='true'] { background: var(--c); border-color: var(--c); }
+  .lvl[aria-pressed='true'] b, .lvl[aria-pressed='true'] span { color: #fff; }
+  .planner { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-block-start: 1rem; padding: .7rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--teal) 10%, var(--surface)); }
+  .planner :global(svg) { color: var(--teal); }
+  .progress { margin-block-start: 1.2rem; display: grid; gap: .4rem; }
+  .bar { block-size: 12px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+  .bar span { display: block; block-size: 100%; inline-size: 0; border-radius: inherit; background: linear-gradient(90deg, var(--teal), var(--violet)); transition: inline-size .6s ease; }
+  .block h2 { margin-block-end: .8rem; }
+  .list { display: grid; gap: .6rem; }
+  .list :global(.row) { display: flex; align-items: center; gap: .9rem; padding: .8rem 1rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--c); }
+  .list :global(.badge) { font-weight: 800; font-size: .8rem; padding: .2rem .5rem; border-radius: 8px; background: var(--surface-2); flex: none; }
+  .list :global(.txt) { display: grid; flex: 1; min-inline-size: 0; }
+  .list :global(.ttl) { font-weight: 700; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list :global(.ttl:hover) { color: var(--coral); }
+  .list :global(.ty) { font-size: .82rem; color: var(--ink-3); }
+  .list :global(.go) { flex: none; }
+  .list :global(.x) { flex: none; inline-size: 34px; block-size: 34px; border-radius: 50%; font-size: 1.3rem; line-height: 1; color: var(--ink-3); }
+  .list :global(.x:hover) { background: var(--surface-2); color: var(--coral); }
+  .empty { display: grid; justify-items: center; gap: 1rem; text-align: center; padding-block: 2.5rem; }
+  .empty :global(svg) { color: var(--sun); }
+  .empty[hidden] { display: none; }
+  .privacy { display: flex; gap: .4rem; align-items: center; font-size: .85rem; }
+</style>

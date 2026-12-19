@@ -1,0 +1,23 @@
+---
+interface Props { eyebrow: string; title: string; lead?: string; tone?: 'teal' | 'coral' | 'violet' | 'sun' }
+const { eyebrow, title, lead, tone = 'teal' } = Astro.props;
+const tones = { teal: 'var(--teal)', coral: 'var(--coral)', violet: 'var(--violet)', sun: 'var(--sun)' };
+---
+<section class="page-head" style={`--t:${tones[tone]}`}>
+  <div class="container">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .page-head { position: relative; overflow: hidden; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem); }
+  .page-head::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(45% 80% at 90% 0%, color-mix(in srgb, var(--t) 22%, transparent), transparent 70%),
+                radial-gradient(30% 60% at 0% 100%, color-mix(in srgb, var(--sun) 14%, transparent), transparent 70%);
+  }
+  h1 { font-size: var(--step-4); margin-block: .6rem .8rem; max-width: 20ch; }
+  .lead { font-size: var(--step-1); color: var(--ink-2); max-width: 60ch; line-height: 1.55; }
+</style>

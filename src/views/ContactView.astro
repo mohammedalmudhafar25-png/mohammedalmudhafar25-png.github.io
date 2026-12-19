@@ -1,0 +1,147 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { courses, levels, LEVEL_ORDER, type Lang } from '../data/catalog';
+import { CONTACT } from '../config';
+import { useT } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const ar = lang === 'ar';
+const L = (en: string, a: string) => (ar ? a : en);
+const hasChannel = !!(CONTACT.whatsapp || CONTACT.email);
+---
+<PageHead
+  eyebrow={L('Contact', 'تواصل')}
+  title={L('Let’s talk about your English', 'لنتحدث عن إنجليزيتك')}
+  lead={L('Tell me a little about what you need and I’ll get back to you with the right class or plan.', 'أخبرني قليلًا عمّا تحتاجه وسأعود إليك بالصف أو الخطة المناسبة.')}
+  tone="coral"
+/>
+
+<section class="section-sm">
+  <div class="container split contact">
+    <form class="card card-pad enquiry" data-enquiry data-wa={CONTACT.whatsapp} data-email={CONTACT.email} data-lang={lang}>
+      <h2>{L('Build your message', 'اكتب رسالتك')}</h2>
+      <label>
+        <span>{L('Your name', 'اسمك')}</span>
+        <input class="field plain" name="name" autocomplete="name" required />
+      </label>
+      <label>
+        <span>{L('I’m interested in', 'أنا مهتم بـ')}</span>
+        <select class="field plain" name="course">
+          {courses.map((c) => <option value={c[lang].name}>{c[lang].name}</option>)}
+        </select>
+      </label>
+      <div class="two">
+        <label>
+          <span>{L('My level (if known)', 'مستواي (إن كنت أعرفه)')}</span>
+          <select class="field plain" name="level">
+            <option value="">{L('Not sure yet', 'لست متأكدًا بعد')}</option>
+            {LEVEL_ORDER.map((id) => <option value={id}>{id} · {levels[id][lang]}</option>)}
+          </select>
+        </label>
+        <label>
+          <span>{L('Format', 'الطريقة')}</span>
+          <select class="field plain" name="format">
+            <option>{L('Group class', 'صف جماعي')}</option>
+            <option>{L('Private lessons', 'دروس خاصة')}</option>
+            <option>{L('Company programme', 'برنامج للشركة')}</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>{L('Anything else? (optional)', 'أي شيء آخر؟ (اختياري)')}</span>
+        <textarea class="field plain" name="note" rows="3"></textarea>
+      </label>
+      <div class="cluster">
+        {CONTACT.whatsapp && <button class="btn btn-whatsapp" type="submit" name="via" value="wa"><Icon name="whatsapp" />{t('cta.whatsapp')}</button>}
+        {CONTACT.email && <button class="btn btn-ghost" type="submit" name="via" value="email"><Icon name="mail" />{t('cta.email')}</button>}
+        <button class="btn btn-ghost" type="submit" name="via" value="copy"><Icon name="clipboard" /><span data-copy-label>{L('Copy message', 'انسخ الرسالة')}</span></button>
+      </div>
+      <p class="hint muted">{L('Nothing is sent from this page: it opens your own WhatsApp or email app with the message ready.', 'لا يُرسل شيء من هذه الصفحة: تُفتح رسالة جاهزة في تطبيق واتساب أو البريد لديك.')}</p>
+    </form>
+
+    <aside class="stack side" style="--gap: 1rem">
+      {CONTACT.whatsapp && (
+        <a class="card card-pad ch" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener" style="--c:#1FAF54">
+          <span class="ico"><Icon name="whatsapp" size={26} /></span>
+          <span><strong>WhatsApp</strong><span dir="ltr">+{CONTACT.whatsapp}</span></span>
+        </a>
+      )}
+      {CONTACT.email && (
+        <a class="card card-pad ch" href={`mailto:${CONTACT.email}`} style="--c:var(--violet)">
+          <span class="ico"><Icon name="mail" size={26} /></span>
+          <span><strong>Email</strong><span>{CONTACT.email}</span></span>
+        </a>
+      )}
+      {CONTACT.location && (
+        <div class="card card-pad ch" style="--c:var(--coral)">
+          <span class="ico"><Icon name="location" size={26} /></span>
+          <span><strong>{L('Location', 'الموقع')}</strong><span>{CONTACT.location}</span></span>
+        </div>
+      )}
+      {!hasChannel && (
+        <div class="card card-pad ch" style="--c:var(--gold)">
+          <span class="ico"><Icon name="chat" size={26} /></span>
+          <span><strong>{L('Ask in class', 'اسأل في الصف')}</strong><span>{L('Already a student? Ask Mr. Mohammed in class or in your class group, and paste the message you built here.', 'هل أنت طالب بالفعل؟ اسأل الأستاذ محمد في الصف أو في مجموعة الصف، والصق الرسالة التي كتبتها هنا.')}</span></span>
+        </div>
+      )}
+      <div class="card card-pad ch" style="--c:var(--teal)">
+        <span class="ico"><Icon name="gauge" size={26} /></span>
+        <span><strong>{L('Tip', 'نصيحة')}</strong><span>{L('Take the free level test first and add your result to the message.', 'خذ اختبار المستوى المجاني أولًا وأضف نتيجتك إلى الرسالة.')}</span></span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  function init() {
+    const form = document.querySelector<HTMLFormElement>('[data-enquiry]');
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = '1';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ev = e as SubmitEvent;
+      const via = (ev.submitter as HTMLButtonElement | null)?.value ?? 'copy';
+      const d = new FormData(form);
+      const ar = form.dataset.lang === 'ar';
+      const lines = ar
+        ? [`مرحبًا أستاذ محمد، أنا ${d.get('name')}.`, `أنا مهتم بـ: ${d.get('course')}`, `المستوى: ${d.get('level') || 'لست متأكدًا'}`, `الطريقة: ${d.get('format')}`]
+        : [`Hello Mr. Mohammed, I'm ${d.get('name')}.`, `I'm interested in: ${d.get('course')}`, `Level: ${d.get('level') || 'not sure yet'}`, `Format: ${d.get('format')}`];
+      const note = String(d.get('note') || '').trim();
+      if (note) lines.push(note);
+      const text = lines.join('\n');
+      if (via === 'wa' && form.dataset.wa) window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      else if (via === 'email' && form.dataset.email) location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('MYALM Education')}&body=${encodeURIComponent(text)}`;
+      else {
+        const label = form.querySelector<HTMLElement>('[data-copy-label]')!;
+        const old = label.textContent;
+        try { await navigator.clipboard.writeText(text); label.textContent = ar ? 'تم النسخ ✓' : 'Copied ✓'; }
+        catch { label.textContent = ar ? 'تعذّر النسخ' : 'Could not copy'; }
+        setTimeout(() => (label.textContent = old), 2200);
+      }
+    });
+  }
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .contact { align-items: start; }
+  .enquiry { display: grid; gap: 1rem; }
+  .enquiry h2 { font-size: var(--step-2); }
+  label { display: grid; gap: .35rem; }
+  label > span { font-weight: 700; font-size: .92rem; }
+  .field.plain { padding-inline: 1rem; }
+  :global([dir='rtl']) .field.plain { padding-inline: 1rem; }
+  textarea.field { resize: vertical; min-block-size: 90px; }
+  .two { display: grid; gap: 1rem; }
+  @media (min-width: 560px) { .two { grid-template-columns: 1fr 1fr; } }
+  .hint { font-size: .85rem; }
+  .ch { display: flex; gap: 1rem; align-items: flex-start; text-decoration: none; transition: transform .2s, border-color .2s; }
+  a.ch:hover { transform: translateY(-2px); border-color: var(--c); }
+  .ch .ico { flex: none; inline-size: 52px; block-size: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: var(--c); }
+  .ch > span:last-child { display: grid; gap: .15rem; }
+  .ch strong { font-size: 1.05rem; }
+  .ch > span:last-child > span { color: var(--ink-2); font-size: .95rem; }
+</style>

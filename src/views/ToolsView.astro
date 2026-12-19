@@ -1,0 +1,67 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { tools, type Lang } from '../data/catalog';
+import { lessonUrl } from '../config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const L = (en: string, a: string) => (ar ? a : en);
+const groups = [
+  { id: 'students', title: L('For students', 'للطلاب'), items: tools.student, big: true },
+  { id: 'teachers', title: L('For teachers', 'للمعلمين'), items: tools.teacher, big: false },
+  { id: 'extras', title: L('Extras', 'إضافات'), items: tools.extras, big: false },
+];
+---
+<PageHead
+  eyebrow={L('Tools', 'الأدوات')}
+  title={L('Test, plan and track your English', 'اختبر إنجليزيتك وخطّط لها وتابع تقدمك')}
+  lead={L('Free tools that run in your browser. Your answers and recordings stay on your own device.', 'أدوات مجانية تعمل في متصفحك. إجاباتك وتسجيلاتك تبقى على جهازك.')}
+  tone="sun"
+/>
+
+{groups.map((g) => (
+  <section class="section-sm" id={g.id}>
+    <div class="container">
+      <h2 class="gh">{g.title}</h2>
+      <div class={`grid ${g.big ? 'big' : ''}`} style={`--min:${g.big ? '360px' : '300px'}`}>
+        {g.items.map((tool) => (
+          <article class="tool card reveal" id={tool.id} style={`--c:${tool.color}`}>
+            <span class="ico"><Icon name={tool.icon} size={g.big ? 34 : 28} /></span>
+            <h3>{tool[lang].name}</h3>
+            <p>{tool[lang].text}</p>
+            <a class="btn btn-sm go" href={lessonUrl(tool.path)} target="_blank" rel="noopener" data-open={tool.id}>
+              {L('Open', 'افتح')}<Icon name="external" size={16} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+))}
+
+<section class="section-sm">
+  <div class="container">
+    <div class="card card-pad privacy reveal">
+      <Icon name="device" size={28} />
+      <div>
+        <h3>{L('Install any lesson as an app', 'ثبّت أي درس كتطبيق')}</h3>
+        <p class="muted">{L('Android (Chrome): menu ⋮ → Install app. iPhone (Safari): Share → Add to Home Screen. The lesson then opens from its icon and works without internet.', 'أندرويد (Chrome): القائمة ⋮ ← تثبيت التطبيق. آيفون (Safari): مشاركة ← إضافة إلى الشاشة الرئيسية. بعدها يُفتح الدرس من أيقونته ويعمل دون إنترنت.')}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gh { font-size: var(--step-2); margin-block-end: 1.2rem; }
+  .tool { position: relative; display: flex; flex-direction: column; gap: .6rem; padding: 1.6rem; scroll-margin-top: 100px; border-block-start: 5px solid var(--c); }
+  .big .tool { padding: 2rem; }
+  .ico { inline-size: 60px; block-size: 60px; border-radius: 18px; display: grid; place-items: center; color: #fff; background: var(--c); margin-block-end: .4rem; }
+  .big h3 { font-size: var(--step-2); }
+  .tool p { color: var(--ink-2); flex: 1; }
+  .go { align-self: flex-start; --b: var(--c); margin-block-start: .6rem; }
+  .privacy { display: flex; gap: 1.1rem; align-items: flex-start; }
+  .privacy :global(svg) { color: var(--teal); flex: none; }
+  .privacy h3 { margin-block-end: .3rem; }
+</style>

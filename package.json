@@ -1,0 +1,24 @@
+{
+  "name": "myalm-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/check-catalogue.mjs && astro build",
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs",
+    "covers": "node scripts/capture-covers.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "sharp": "^0.35.6"
+  }
+}

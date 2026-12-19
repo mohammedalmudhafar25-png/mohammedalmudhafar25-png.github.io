@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import LessonView from '../../../views/LessonView.astro';
+import { lessons, type Lesson } from '../../../data/catalog';
+
+export function getStaticPaths() {
+  return lessons.map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+}
+const { lesson } = Astro.props as { lesson: Lesson };
+---
+<Base lang="ar" title={lesson.titleAr} description={lesson.summaryAr} image={lesson.cover?.replace('.webp', '.jpg')}>
+  <LessonView lesson={lesson} lang="ar" />
+</Base>

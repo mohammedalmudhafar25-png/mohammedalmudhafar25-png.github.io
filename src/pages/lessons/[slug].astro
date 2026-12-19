@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import LessonView from '../../views/LessonView.astro';
+import { lessons, type Lesson } from '../../data/catalog';
+import { SITE } from '../../config';
+
+export function getStaticPaths() {
+  return lessons.map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+}
+const { lesson } = Astro.props as { lesson: Lesson };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: lesson.title,
+  description: lesson.summary,
+  url: lesson.url,
+  inLanguage: 'en',
+  educationalLevel: lesson.levels.map((l) => `CEFR ${l}`).join(', '),
+  learningResourceType: 'Interactive lesson',
+  isAccessibleForFree: true,
+  author: { '@type': 'Person', name: SITE.teacher },
+  publisher: { '@type': 'EducationalOrganization', name: SITE.name, url: SITE.url },
+};
+---
+<Base lang="en" title={lesson.title} description={lesson.summary} jsonLd={jsonLd} image={lesson.cover?.replace('.webp', '.jpg')}>
+  <LessonView lesson={lesson} lang="en" />
+</Base>

@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { useT, href } from '../i18n/ui';
+import { CONTACT, SITE } from '../config';
+import type { Lang } from '../data/catalog';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <div class="about">
+      <img src="/myalm-logo.png" alt="MYALM Education" width="96" height="97" loading="lazy" />
+      <p>{t('footer.tagline')}</p>
+      <div class="cluster">
+        {CONTACT.whatsapp && (
+          <a class="btn btn-whatsapp btn-sm" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={18} />WhatsApp
+          </a>
+        )}
+        {CONTACT.email && (
+          <a class="btn btn-ghost btn-sm" href={`mailto:${CONTACT.email}`}><Icon name="mail" size={18} />Email</a>
+        )}
+      </div>
+    </div>
+    <nav aria-label={t('footer.explore')}>
+      <h2>{t('footer.explore')}</h2>
+      <ul>
+        <li><a href={href(lang, '/lessons/')}>{t('nav.lessons')}</a></li>
+        <li><a href={href(lang, '/levels/')}>{t('nav.levels')}</a></li>
+        <li><a href={href(lang, '/courses/')}>{t('nav.courses')}</a></li>
+        <li><a href={href(lang, '/about/')}>{t('nav.about')}</a></li>
+        <li><a href={href(lang, '/contact/')}>{t('nav.contact')}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={t('footer.learn')}>
+      <h2>{t('footer.learn')}</h2>
+      <ul>
+        <li><a href={href(lang, '/tools/') + '#level-test'}>{t('cta.levelTest')}</a></li>
+        <li><a href={href(lang, '/tools/') + '#study-planner'}>{t('cta.planner')}</a></li>
+        <li><a href={href(lang, '/my-learning/')}>{t('nav.my')}</a></li>
+        <li><a href={href(lang, '/tools/')}>{t('nav.tools')}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container bottom">
+    <p class="brand-line" dir="ltr">
+      <span class="g1">Mr. Mohammed Yahya Al-Mudhafar</span><span class="sep">|</span>
+      {SITE.college && <><span class="g2">{SITE.college}</span><span class="sep">|</span></>}
+      <span class="g3">MYALM Education</span>
+    </p>
+    <p class="copy">© {year} {SITE.name}. {t('footer.rights')}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-block-start: auto; background: var(--bg-2); border-block-start: 1px solid var(--line); padding-block: 3.5rem 2rem; }
+  .cols { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .cols { grid-template-columns: 2fr 1fr 1fr; } }
+  .about img { inline-size: 84px; block-size: auto; background: #fff; border-radius: 18px; padding: 8px; box-shadow: var(--shadow-sm); }
+  .about p { color: var(--ink-2); max-width: 42ch; margin-block: 1rem; }
+  h2 { font-family: var(--font-sans); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-block-end: .8rem; }
+  :lang(ar) h2 { letter-spacing: 0; font-family: var(--font-ar); }
+  ul { list-style: none; padding: 0; display: grid; gap: .45rem; }
+  ul a { text-decoration: none; color: var(--ink); font-weight: 600; }
+  ul a:hover { color: var(--coral); }
+  .bottom { margin-block-start: 2.5rem; padding-block-start: 1.5rem; border-block-start: 1px solid var(--line); display: grid; gap: .8rem; justify-items: center; text-align: center; }
+  .copy { color: var(--ink-3); font-size: .85rem; }
+</style>
