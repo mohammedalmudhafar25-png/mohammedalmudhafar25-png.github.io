@@ -29,7 +29,8 @@
         "path": "a1-lesson1-directions/audio.html"
       }
     ],
-    "featured": true
+    "featured": true,
+    "mb": 1
   },
   {
     "slug": "a1-lesson2-lets-go-out",
@@ -53,7 +54,8 @@
       "Animated scenes",
       "Native UK/US voices",
       "Speaking checks"
-    ]
+    ],
+    "mb": 4
   },
   {
     "slug": "a1-lesson3-important-date",
@@ -77,7 +79,8 @@
       "Tap any word for Arabic",
       "Dates & -ed sounds",
       "Write your own story"
-    ]
+    ],
+    "mb": 16
   },
   {
     "slug": "l1-lesson4-losing-and-finding-things",
@@ -109,7 +112,8 @@
         "labelAr": "النسخة الأولى (صوت الصف)",
         "path": "a1-lesson4-lost-and-found/"
       }
-    ]
+    ],
+    "mb": 8
   },
   {
     "slug": "a1-lesson6-school-habits-now",
@@ -136,7 +140,8 @@
       "Present simple & continuous",
       "School Day Star certificate"
     ],
-    "featured": true
+    "featured": true,
+    "mb": 30
   },
   {
     "slug": "a1-lesson7-visiting-the-doctor",
@@ -162,7 +167,8 @@
       "Solo, pairs & groups",
       "Dr. You — LIVE radio show"
     ],
-    "featured": true
+    "featured": true,
+    "mb": 2
   },
   {
     "slug": "a1-lesson7-dialogue-voices",
@@ -208,7 +214,8 @@
       "Very slow pace",
       "Repeat & record",
       "Hide-text mode"
-    ]
+    ],
+    "mb": 1
   },
   {
     "slug": "a1-review-day-l6-l7",
@@ -230,7 +237,8 @@
       "5 unlocking levels",
       "Group discussion arena",
       "Bronze, silver & gold sentences"
-    ]
+    ],
+    "mb": 12
   },
   {
     "slug": "a1-lesson8-tech-talk-with-dad",
@@ -279,7 +287,8 @@
       "Dice Interview",
       "Dialogue Match",
       "That's About It! phrases"
-    ]
+    ],
+    "mb": 6
   },
   {
     "slug": "meeting-ducky",
@@ -305,7 +314,8 @@
       "Dub the film",
       "Great Valley Explorer certificate"
     ],
-    "featured": true
+    "featured": true,
+    "mb": 7
   },
   {
     "slug": "fruits-of-labor",
@@ -330,7 +340,8 @@
       "3 narrators",
       "Role-play",
       "Captain's wheel talking time"
-    ]
+    ],
+    "mb": 7
   },
   {
     "slug": "lightyear",
@@ -354,7 +365,8 @@
       "9 missions",
       "Voice actor studio",
       "One-device class game"
-    ]
+    ],
+    "mb": 9
   },
   {
     "slug": "james-day",
@@ -379,7 +391,8 @@
       "9 phone apps",
       "Daily routines",
       "Live spelling checks"
-    ]
+    ],
+    "mb": 18
   },
   {
     "slug": "port-talk-warm-up",
@@ -403,7 +416,8 @@
       "True / False + why",
       "Talk about your job"
     ],
-    "course": "esp"
+    "course": "esp",
+    "mb": 3
   },
   {
     "slug": "ralph-and-vanellope-meet",
@@ -426,7 +440,8 @@
       "Team race",
       "Dubbing",
       "Teacher's own voice"
-    ]
+    ],
+    "mb": 21
   },
   {
     "slug": "my-first-talk",
@@ -450,7 +465,8 @@
       "Voice gym",
       "Build a 10-minute talk"
     ],
-    "featured": true
+    "featured": true,
+    "mb": 8
   },
   {
     "slug": "lesson18-super-memory",
@@ -501,7 +517,8 @@
       "Story video inside",
       "Word cards with Arabic",
       "Grammar checker"
-    ]
+    ],
+    "mb": 23
   },
   {
     "slug": "walter-meets-gus",
@@ -524,7 +541,8 @@
       "Pitch role-play",
       "Translation game",
       "Team showdown"
-    ]
+    ],
+    "mb": 27
   },
   {
     "slug": "shipped-to-africa",
@@ -547,7 +565,8 @@
       "Character chats",
       "Shadowing",
       "Skill report"
-    ]
+    ],
+    "mb": 3
   },
   {
     "slug": "friends-and-alike",
@@ -572,7 +591,8 @@
       "Narrate a silent film",
       "Ross's Couch class game"
     ],
-    "featured": true
+    "featured": true,
+    "mb": 26
   },
   {
     "slug": "bridge-riddle",
@@ -594,7 +614,8 @@
       "TED-Ed video",
       "Escape planning game",
       "12 riddles A2–C2"
-    ]
+    ],
+    "mb": 13
   },
   {
     "slug": "joy-gap",
@@ -619,7 +640,8 @@
       "True / False / Not Given",
       "Spelling Bee",
       "Speaking coach"
-    ]
+    ],
+    "mb": 15
   },
   {
     "slug": "jungle-book-kaa",
@@ -642,7 +664,8 @@
       "Scene player",
       "16 chunk cards",
       "Dub the scene"
-    ]
+    ],
+    "mb": 6
   },
   {
     "slug": "doing-nothing",
@@ -665,7 +688,8 @@
       "Video checkpoints",
       "The Ant Line class game",
       "Debate & findings"
-    ]
+    ],
+    "mb": 9
   },
   {
     "slug": "twelve-tenses",
@@ -688,7 +712,8 @@
       "Error clinic",
       "Tense Arena"
     ],
-    "featured": true
+    "featured": true,
+    "mb": 13
   },
   {
     "slug": "lesson16-morgan-freeman",
@@ -713,7 +738,8 @@
       "Class + home practice",
       "Shadow the speakers",
       "Solo / pairs / groups"
-    ]
+    ],
+    "mb": 28
   },
   {
     "slug": "cool-talk",
@@ -738,7 +764,8 @@
       "Podcast studio",
       "Projector mode",
       "Team scoreboard"
-    ]
+    ],
+    "mb": 1
   },
   {
     "slug": "57-years-apart",
@@ -762,7 +789,8 @@
       "Real voices",
       "Native expressions",
       "In the Chair"
-    ]
+    ],
+    "mb": 1
   },
   {
     "slug": "confident-speaker",
@@ -787,7 +815,8 @@
       "Voice lab",
       "Survey carousel",
       "Filler counter"
-    ]
+    ],
+    "mb": 4
   },
   {
     "slug": "who-said-it",
@@ -812,7 +841,8 @@
       "Interrogation room",
       "Team & projector mode"
     ],
-    "featured": true
+    "featured": true,
+    "mb": 8
   },
   {
     "slug": "three-journeys",
@@ -838,7 +868,8 @@
       "Genuine or Fake game",
       "Conversation cards"
     ],
-    "course": "esp"
+    "course": "esp",
+    "mb": 20
   },
   {
     "slug": "murder-case-ravenmoor-manor",

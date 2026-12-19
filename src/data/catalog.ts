@@ -22,6 +22,8 @@ export interface Lesson {
   highlights: string[];
   extras?: { label: string; labelAr: string; path: string }[];
   featured?: boolean;
+  /** Download size in MB of the lesson page (shown in the planner). */
+  mb?: number;
   course?: string;
   url: string;
   /** Screenshot of the lesson's first screen, if one has been captured (public/covers/<slug>.webp). */

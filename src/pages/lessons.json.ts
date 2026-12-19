@@ -14,6 +14,8 @@ export function GET() {
     skills: l.skills.map((s) => plannerSkill[s]).filter(Boolean),
     type: 'html',
     url: l.url,
+    // download size, so the planner can warn about big lessons and suggest light ones first
+    ...(l.mb ? { mb: l.mb } : {}),
     // class games need a group, so the planner lists them but does not set them as a daily task
     ...(l.type === 'game' || l.slug.startsWith('a1-review-day') ? { group: true } : {}),
   }));
