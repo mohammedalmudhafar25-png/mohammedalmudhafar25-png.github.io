@@ -126,13 +126,13 @@ const perks = [
   <div class="container">
     <div class="tools-band reveal">
       {tools.student.map((tool) => (
-        <a class="tool" href={lessonUrl(tool.path)} target="_blank" rel="noopener" style={`--c:${tool.color}`} data-open={tool.id}>
+        <a class="tool" {...('page' in tool && tool.page ? { href: href(lang, tool.page as string) } : { href: lessonUrl(tool.path), target: '_blank', rel: 'noopener', 'data-open': tool.id })} style={`--c:${tool.color}`}>
           <span class="ico"><Icon name={tool.icon} size={30} /></span>
           <span class="txt">
             <strong>{tool[lang].name}</strong>
             <span>{tool[lang].text}</span>
           </span>
-          <Icon name="external" size={20} class="go" />
+          <Icon name={'page' in tool && tool.page ? 'arrow' : 'external'} size={20} class={'page' in tool && tool.page ? 'go arrow' : 'go'} />
         </a>
       ))}
     </div>

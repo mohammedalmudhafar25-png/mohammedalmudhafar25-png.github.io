@@ -3,6 +3,7 @@ import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import { tools, type Lang } from '../data/catalog';
 import { lessonUrl } from '../config';
+import { href } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -31,9 +32,13 @@ const groups = [
             <span class="ico"><Icon name={tool.icon} size={g.big ? 34 : 28} /></span>
             <h3>{tool[lang].name}</h3>
             <p>{tool[lang].text}</p>
-            <a class="btn btn-sm go" href={lessonUrl(tool.path)} target="_blank" rel="noopener" data-open={tool.id}>
-              {L('Open', 'افتح')}<Icon name="external" size={16} />
-            </a>
+            {'page' in tool && tool.page ? (
+              <a class="btn btn-sm go" href={href(lang, tool.page as string)}>{L('See the planner', 'شاهد المخطط')}<Icon name="arrow" size={16} class="arrow" /></a>
+            ) : (
+              <a class="btn btn-sm go" href={lessonUrl(tool.path)} target="_blank" rel="noopener" data-open={tool.id}>
+                {L('Open', 'افتح')}<Icon name="external" size={16} />
+              </a>
+            )}
           </article>
         ))}
       </div>

@@ -137,9 +137,9 @@ export const tools = {
       ar: { name: 'اختبار تحديد المستوى (A0–C2)', text: 'اختبار تكيّفي لتحديد المستوى في 15 دقيقة: استماع وقراءة وتهجئة وتحدث، مع شهادة CEFR ومخطط للمهارات ومستوى MYALM المقترح.' },
     },
     {
-      id: 'study-planner', icon: 'calendar', path: 'study-planner/', color: '#0FB5A6',
-      en: { name: 'English Study Planner', text: 'Choose your level and follow a 7-day plan with practice ideas and what to watch and listen to. Bilingual, installable, works offline.' },
-      ar: { name: 'مخطط الدراسة', text: 'اختر مستواك واتبع خطة لسبعة أيام مع أفكار للتدريب وما تشاهده وتستمع إليه. ثنائي اللغة، قابل للتثبيت، ويعمل دون إنترنت.' },
+      id: 'study-planner', icon: 'calendar', path: 'study-planner/', page: '/planner/', color: '#0FB5A6',
+      en: { name: 'English Study Planner', text: 'Find your level and follow a 7-day plan with MYALM lessons, practice ideas and what to watch and listen to. English and Arabic, works offline.' },
+      ar: { name: 'مخطط الدراسة', text: 'اعرف مستواك واتبع خطة لسبعة أيام مع دروس MYALM وأفكار للتدريب وما تشاهده وتستمع إليه. بالعربية والإنجليزية، ويعمل دون إنترنت.' },
     },
   ],
   teacher: [
