@@ -1,7 +1,7 @@
 ---
 import Icon from '../components/Icon.astro';
 import LessonCard from '../components/LessonCard.astro';
-import HeroArt from '../components/HeroArt.astro';
+import PenSheet from '../components/PenSheet.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { lessons, levels, LEVEL_ORDER, byLevel, courses, tools, type Lang } from '../data/catalog';
 import { useT, href } from '../i18n/ui';
@@ -32,16 +32,12 @@ const perks = [
 <section class="hero">
   <div class="container split">
     <div class="hero-copy">
-      <p class="eyebrow">{L('MYALM Education', 'MYALM للتعليم')}</p>
-      <h1 class="display">
-        {ar ? <>تحدّث الإنجليزية <span class="hl">من الدرس الأول</span></> : <>Speak English <span class="hl">from the very first lesson</span></>}
-      </h1>
+      <h1 class="display">{L('Speak English from the very first lesson', 'تحدّث الإنجليزية من الدرس الأول')}</h1>
       {!ar && <p class="ar-line" lang="ar" dir="rtl">تعلّم الإنجليزية بالاستماع والتحدث، خطوة بخطوة</p>}
       <p class="lead">
-        {L(
-          'Interactive lessons built by Mr. Mohammed Yahya Al-Mudhafar: stories, film scenes, talks and class games that get you listening and speaking from minute one, from complete beginner (A0) to mastery (C2).',
-          'دروس تفاعلية أعدّها الأستاذ محمد يحيى المظفر: قصص ومشاهد أفلام ومحاضرات وألعاب صفية تجعلك تستمع وتتحدث من الدقيقة الأولى، من المبتدئ تمامًا (A0) حتى الإتقان (C2).'
-        )}
+        {ar
+          ? <>قصص ومشاهد أفلام وألعاب صفية تفاعلية أعدّها الأستاذ محمد يحيى المظفر، من المبتدئ تمامًا (<bdi dir="ltr">A0</bdi>) حتى الإتقان (<bdi dir="ltr">C2</bdi>).</>
+          : <>Interactive stories, film scenes and class games built by Mr. Mohammed Yahya <span class="nb">Al-Mudhafar</span>, from complete beginner (A0) to mastery (C2).</>}
       </p>
       <div class="cluster cta">
         <a class="btn btn-coral" href={lessonUrl('myalm-level-test/')} target="_blank" rel="noopener" data-open="myalm-level-test">
@@ -49,31 +45,27 @@ const perks = [
         </a>
         <a class="btn btn-ghost" href={href(lang, '/lessons/')}>{t('cta.browse')}<Icon name="arrow" class="arrow" /></a>
       </div>
-      <dl class="stats">
-        <div><dt>{L('Interactive lessons', 'درسًا تفاعليًا')}</dt><dd><bdi dir="ltr">{lessons.length}+</bdi></dd></div>
-        <div><dt>{L('CEFR levels', 'مستويات CEFR')}</dt><dd><bdi dir="ltr">A0–C2</bdi></dd></div>
-        <div><dt>{L('Voices', 'الأصوات')}</dt><dd><bdi dir="ltr">UK · US</bdi></dd></div>
-      </dl>
+      <p class="facts">
+        {ar ? <><bdi>{lessons.length}</bdi> درسًا تفاعليًا بأصوات بريطانية وأمريكية</> : <>{lessons.length} interactive lessons, in British and American voices</>}
+      </p>
     </div>
-    <HeroArt lang={lang} />
+    <PenSheet lang={lang} />
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
 <section class="section">
   <div class="container">
-    <div class="section-head center reveal">
+    <div class="section-head reveal">
       <p class="eyebrow">{L('How a lesson works', 'كيف يعمل الدرس')}</p>
       <h2>{L('Every activity trains your ears and your voice', 'كل نشاط يدرّب أذنك وصوتك')}</h2>
       <p>{L('No long grammar lectures. You hear real English, say it, play with it and write it, with feedback on every answer.', 'بلا محاضرات قواعد طويلة. تسمع الإنجليزية الحقيقية، وتنطقها، وتلعب بها، وتكتبها، مع تقييم لكل إجابة.')}</p>
     </div>
     <ol class="steps">
-      {steps.map((s, i) => (
-        <li class="step card reveal" style={`--c:${s.color}`}>
-          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      {steps.map((s) => (
+        <li class="step reveal" style={`--c:${s.color}`}>
           <span class="ico"><Icon name={s.icon} size={28} /></span>
-          <h3>{ar ? s.ar[0] : s.en[0]}</h3>
-          <p>{ar ? s.ar[1] : s.en[1]}</p>
+          <div><h3>{ar ? s.ar[0] : s.en[0]}</h3><p>{ar ? s.ar[1] : s.en[1]}</p></div>
         </li>
       ))}
     </ol>
@@ -89,10 +81,10 @@ const perks = [
       <p>{L('Pick your level to see the lessons made for it. Not sure where you are? The level test tells you in about 15 minutes.', 'اختر مستواك لترى الدروس المخصصة له. لست متأكدًا؟ اختبار المستوى يخبرك في نحو 15 دقيقة.')}</p>
     </div>
     <ol class="path reveal">
-      {LEVEL_ORDER.map((id) => {
+      {LEVEL_ORDER.map((id, i) => {
         const n = byLevel(id).length;
         return (
-          <li style={`--c:${levels[id].color}`}>
+          <li style={`--c:${levels[id].color};--up:${i}`}>
             <a href={href(lang, '/lessons/') + `?level=${id}`}>
               <span class="code" dir="ltr">{id}</span>
               <span class="name">{levels[id][lang]}</span>
@@ -147,12 +139,11 @@ const perks = [
       <h2>{L('English for every goal', 'إنجليزية لكل هدف')}</h2>
       <p>{L('General conversation, work, exams or industry: the same hands-on method, shaped around what you need.', 'محادثة عامة أو عمل أو اختبارات أو قطاع مهني: الطريقة العملية نفسها، مصمّمة حسب احتياجك.')}</p>
     </div>
-    <div class="grid courses" style="--min: 260px">
+    <div class="courses">
       {courses.map((c) => (
-        <a class="course card reveal" href={href(lang, '/courses/') + `#${c.id}`} style={`--c:${c.color}`}>
+        <a class="course" href={href(lang, '/courses/') + `#${c.id}`} style={`--c:${c.color}`}>
           <span class="ico"><Icon name={c.icon} size={26} /></span>
-          <h3>{c[lang].name}</h3>
-          <span class="lv" dir="ltr">{c.levels}</span>
+          <span class="what"><h3>{c[lang].name}</h3><span class="lv" dir="ltr">{c.levels}</span></span>
         </a>
       ))}
     </div>
@@ -182,85 +173,93 @@ const perks = [
 
 <style>
   /* HERO */
-  .hero { position: relative; overflow: hidden; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); }
-  .hero::before {
-    content: ''; position: absolute; inset: -20% -10% auto; block-size: 120%; z-index: -1;
-    background:
-      radial-gradient(40% 50% at 85% 20%, color-mix(in srgb, var(--sun) 28%, transparent), transparent 70%),
-      radial-gradient(35% 45% at 10% 10%, color-mix(in srgb, var(--teal) 20%, transparent), transparent 70%),
-      radial-gradient(40% 40% at 60% 90%, color-mix(in srgb, var(--violet) 14%, transparent), transparent 70%);
+  .hero { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 5rem); }
+  .hero h1 { font-size: var(--step-4); line-height: 1.06; margin-block-end: .7rem; }
+  :lang(ar) .hero h1 { line-height: 1.35; }
+  .ar-line { font-family: var(--font-ar); font-size: var(--step-1); color: var(--label); font-weight: 600; margin-block-end: .9rem; text-align: left; }
+  .lead { font-size: var(--step-1); color: var(--ink-2); line-height: 1.5; max-width: 48ch; }
+  .nb { white-space: nowrap; }
+  .cta { margin-block: 1.6rem 1.2rem; }
+  .facts { color: var(--ink-2); font-weight: 600; }
+  @media (max-width: 899px) {
+    .hero .split { gap: 1.8rem; }
+    .lead { font-size: 1.06rem; }
+    .cta { margin-block: 1.2rem .9rem; }
+    .cta .btn { flex: 1 1 auto; }
   }
-  .hero h1 { font-size: var(--step-4); margin-block: .8rem .6rem; line-height: 1.04; }
-  .hl { background: linear-gradient(120deg, var(--coral), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .ar-line { font-family: var(--font-ar); font-size: var(--step-1); color: var(--gold); font-weight: 600; margin-block-end: 1rem; text-align: end; }
-  .lead { font-size: var(--step-1); color: var(--ink-2); line-height: 1.55; max-width: 56ch; }
-  .cta { margin-block: 1.8rem 2.2rem; }
-  .stats { display: flex; flex-wrap: wrap; gap: 1.2rem 2.4rem; }
-  .stats div { display: flex; flex-direction: column-reverse; }
-  .stats dd { font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; color: var(--ink); line-height: 1.1; }
-  .stats dt { font-size: var(--step--1); color: var(--ink-3); font-weight: 600; }
 
-  /* STEPS */
-  .steps { list-style: none; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
-  .step { position: relative; padding: 1.6rem; overflow: hidden; }
-  .step .num { position: absolute; inset-block-start: .8rem; inset-inline-end: 1rem; font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; color: color-mix(in srgb, var(--c) 18%, transparent); line-height: 1; }
-  .ico { inline-size: 54px; block-size: 54px; border-radius: 16px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); margin-block-end: 1rem; }
-  .step h3 { margin-block-end: .4rem; }
-  .step p { color: var(--ink-2); font-size: .97rem; }
+  .ico { inline-size: 54px; block-size: 54px; border-radius: 14px; display: grid; place-items: center; flex: none; color: light-dark(var(--c), color-mix(in srgb, var(--c) 40%, #EEF0F8)); background: light-dark(color-mix(in srgb, var(--c) 14%, #fff), color-mix(in srgb, var(--c) 35%, #19213F)); }
 
-  /* PATH */
+  /* STEPS: one line of practice, left to right */
+  .steps { list-style: none; padding: 0; display: grid; gap: 2rem; grid-template-columns: repeat(4, 1fr); }
+  .step { display: grid; align-content: start; gap: 1rem; padding-block-start: 1.4rem; border-block-start: 3px solid var(--c); }
+  .step h3 { margin-block-end: .35rem; }
+  .step p { color: var(--ink-2); }
+  @media (max-width: 899px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { grid-template-columns: auto 1fr; padding-block: 1.2rem; border-block-start: 1px solid var(--line); }
+  }
+  @media (min-width: 600px) and (max-width: 899px) { .steps { grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+
+  /* PATH: each level stands a step higher */
   .path-section { background: var(--bg-2); }
-  .path { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: .7rem; counter-reset: lv; }
+  .path { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: .6rem; align-items: end; }
   .path a {
-    position: relative; display: flex; flex-direction: column; gap: .2rem; block-size: 100%;
-    padding: 1.1rem 1rem 1rem; border-radius: var(--radius); text-decoration: none;
-    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-    transition: transform .2s, box-shadow .2s, border-color .2s;
+    display: flex; flex-direction: column; gap: .15rem; text-decoration: none;
+    min-block-size: calc(9rem + var(--up) * 1.5rem); padding: 1rem;
+    border-radius: 12px 12px 0 0; background: var(--surface); border: 1px solid var(--line); border-block-start: 5px solid light-dark(var(--c), color-mix(in srgb, var(--c) 75%, #EEF0F8)); border-block-end: 0;
+    transition: border-color .2s;
   }
-  .path a::before { content: ''; position: absolute; inset-inline: 1rem; inset-block-start: 0; block-size: 4px; border-radius: 0 0 4px 4px; background: var(--c); }
-  .path a:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--c); }
-  .path .code { font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; color: var(--c); line-height: 1.1; }
-  :global(:root[data-theme='dark']) .path li:last-child .code { color: #9FB0FF; }
+  .path a:hover { border-color: var(--c); }
+  .path-section { padding-block-end: 0; }
+  .path .code { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: light-dark(color-mix(in srgb, var(--c) 78%, #141A33), color-mix(in srgb, var(--c) 45%, #EEF0F8)); line-height: 1.15; }
+  :global([dir='rtl']) .path .code { text-align: end; }
   .path .name { font-weight: 700; font-size: .95rem; }
-  .path .n { font-size: .8rem; color: var(--ink-3); font-weight: 600; }
-  @media (max-width: 900px) { .path { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
+  .path .n { font-size: .88rem; color: var(--ink-2); }
+  @media (max-width: 899px) {
+    .path-section { padding-block-end: clamp(3rem, 7vw, 6rem); }
+    .path { grid-template-columns: 1fr; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .path a { flex-direction: row; align-items: center; gap: .9rem; min-block-size: 56px; padding: .5rem 1rem; border: 0; border-radius: 0; border-inline-start: 5px solid var(--c); }
+    .path li + li a { border-block-start: 1px solid var(--line); }
+    .path .code { font-size: 1.4rem; min-inline-size: 2.6rem; }
+    .path .n { margin-inline-start: auto; }
+  }
 
   /* FEATURED */
   .head-row { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-block-end: clamp(1.5rem, 3vw, 2.5rem); }
   .head-row .section-head { margin: 0; }
 
-  /* TOOLS BAND */
-  .tools-band { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+  /* TOOLS */
+  .tools-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1rem; }
   .tool {
-    position: relative; display: flex; gap: 1.1rem; align-items: flex-start; padding: 1.6rem;
-    border-radius: var(--radius-lg); text-decoration: none; color: #fff; overflow: hidden;
-    background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #1E2A5A));
-    box-shadow: var(--shadow); transition: transform .2s;
+    display: flex; gap: 1.1rem; align-items: flex-start; padding: 1.5rem; text-decoration: none;
+    border-radius: var(--radius); border: 1px solid var(--line); background: color-mix(in srgb, var(--c) 9%, var(--surface)); transition: border-color .2s;
   }
-  .tool:hover { transform: translateY(-3px); }
-  .tool::after { content: ''; position: absolute; inset-inline-end: -40px; inset-block-end: -60px; inline-size: 180px; block-size: 180px; border-radius: 50%; background: rgb(255 255 255 / .12); }
-  .tool .ico { flex: none; background: rgb(255 255 255 / .2); color: #fff; margin: 0; }
-  .tool .txt { display: grid; gap: .35rem; }
-  .tool strong { font-size: 1.25rem; }
-  .tool .txt span { opacity: .92; font-size: .95rem; line-height: 1.5; }
-  .tool :global(.go) { flex: none; opacity: .8; position: relative; z-index: 1; }
+  .tool:hover { border-color: var(--c); }
+  .tool .ico { background: var(--c); color: #fff; }
+  .tool .txt { display: grid; gap: .3rem; flex: 1; }
+  .tool strong { font-size: 1.2rem; }
+  .tool .txt span { color: var(--ink-2); line-height: 1.5; }
+  .tool :global(.go) { flex: none; color: var(--ink-3); }
+  :global([dir='rtl']) .tool :global(.go.arrow) { transform: scaleX(-1); }
 
   /* COURSES */
-  .course { display: flex; flex-direction: column; gap: .3rem; padding: 1.4rem; text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s; }
-  .course:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--c); }
-  .course .ico { margin-block-end: .6rem; }
-  .course h3 { font-size: 1.12rem; }
-  .course .lv { font-size: .85rem; font-weight: 700; color: var(--ink-3); }
+  .courses { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2rem; }
+  .course { display: flex; gap: 1rem; align-items: center; padding-block: 1.1rem; text-decoration: none; border-block-start: 1px solid var(--line); }
+  .course:hover h3 { text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+  .course h3 { font-size: 1.08rem; }
+  .course .lv { display: block; font-size: .9rem; color: var(--ink-2); }
   :global([dir='rtl']) .course .lv { text-align: end; }
+  @media (max-width: 899px) { .courses { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 599px) { .courses { grid-template-columns: 1fr; } }
 
   /* PERKS */
-  .perks-section { background: linear-gradient(180deg, transparent, var(--bg-2)); }
-  .perks { list-style: none; padding: 0; display: grid; gap: 1rem; }
-  .perks li { display: flex; gap: 1rem; padding: 1.2rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-  .perks .ico { --c: var(--teal); flex: none; inline-size: 46px; block-size: 46px; margin: 0; }
-  .perks li:nth-child(2) .ico { --c: var(--violet); }
-  .perks li:nth-child(3) .ico { --c: var(--gold); }
-  .perks li:nth-child(4) .ico { --c: var(--coral); }
-  .perks h3 { font-size: 1.05rem; margin-block-end: .2rem; }
-  .perks p { color: var(--ink-2); font-size: .95rem; }
+  .perks-section { background: var(--bg-2); }
+  .perks-section .split { align-items: start; }
+  .perks { list-style: none; padding: 0; }
+  .perks li { display: flex; gap: 1rem; padding-block: 1.2rem; }
+  .perks li + li { border-block-start: 1px solid var(--line); }
+  .perks .ico { --c: var(--teal); inline-size: 46px; block-size: 46px; }
+  .perks h3 { font-size: 1.08rem; margin-block-end: .2rem; }
+  .perks p { color: var(--ink-2); }
 </style>

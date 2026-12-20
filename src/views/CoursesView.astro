@@ -70,9 +70,8 @@ const formats = [
 <style>
   .list { display: grid; gap: 1.1rem; }
   .course { display: grid; grid-template-columns: auto 1fr; gap: 1.3rem; padding: clamp(1.3rem, 3vw, 2rem); scroll-margin-top: 100px; position: relative; overflow: hidden; }
-  .course::after { content: ''; position: absolute; inset-inline-end: -60px; inset-block-start: -60px; inline-size: 180px; block-size: 180px; border-radius: 50%; background: color-mix(in srgb, var(--c) 10%, transparent); }
-  .ico { inline-size: 64px; block-size: 64px; border-radius: 20px; display: grid; place-items: center; color: #fff; background: var(--c); box-shadow: 0 10px 24px -12px var(--c); }
-  .lv { font-weight: 800; font-size: .85rem; color: var(--c); letter-spacing: .04em; }
+  .ico { inline-size: 64px; block-size: 64px; border-radius: 20px; display: grid; place-items: center; color: #fff; background: var(--c); }
+  .lv { font-weight: 800; font-size: .85rem; color: var(--c); }
   :global([dir='rtl']) .lv { text-align: end; }
   :global(:root[data-theme='dark']) #business .lv { color: #9FB0FF; }
   h2 { font-size: var(--step-2); margin-block: .2rem .5rem; }

@@ -104,7 +104,6 @@ const skillIcon: Record<string, string> = { listening: 'headphones', speaking: '
 
 <style>
   .top { position: relative; overflow: hidden; padding-block: 1.5rem clamp(2rem, 5vw, 3.5rem); }
-  .top::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 80% at 85% 10%, color-mix(in srgb, var(--violet) 16%, transparent), transparent 70%); }
   .back { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--ink-2); text-decoration: none; margin-block-end: 1.5rem; }
   .back :global(.arrow) { transform: scaleX(-1); }
   :global([dir='rtl']) .back :global(.arrow) { transform: none; }

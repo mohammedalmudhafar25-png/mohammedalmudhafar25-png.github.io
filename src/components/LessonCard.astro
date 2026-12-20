@@ -53,14 +53,13 @@ const searchText = [l.title, l.titleAr, l.unit, l.summary, l.summaryAr, ...l.hig
     position: relative; display: flex; flex-direction: column;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
     overflow: hidden; box-shadow: var(--shadow-sm);
-    transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease, border-color .25s;
+    transition: border-color .2s;
     container-type: inline-size;
   }
-  .lesson-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--line) 50%, var(--ink-3)); }
+  .lesson-card:hover { border-color: var(--ink-3); }
   .cover-link { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
   .cover-link { background: var(--surface-2); border-block-end: 1px solid var(--line); }
-  .cover-link :global(.cover), .shot { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .lesson-card:hover .cover-link :global(.cover), .lesson-card:hover .shot { transform: scale(1.05); }
+  .cover-link :global(.cover), .shot { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; }
   .cover-link::after { content: ''; position: absolute; inset: auto 0 0; block-size: 4px; background: var(--tc); }
   .done-flag {
     position: absolute; inset-block-start: .7rem; inset-inline-start: .7rem;

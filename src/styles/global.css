@@ -40,6 +40,7 @@
     --ink-2: light-dark(#4A5072, #B7BCD4);
     --ink-3: light-dark(#767B98, #8990B0);
     --line: light-dark(#E6E3DA, #2B3560);
+    --label: light-dark(#86620A, #E8B93A); /* gold that is readable as small text */
     --brand: light-dark(var(--navy), #9FB0FF);
     --accent: var(--teal);
     --ring: light-dark(#7C5CFF, #A996FF);
@@ -107,18 +108,12 @@
 
 @layer components {
   /* ── Section headings ── */
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: .5rem;
-    font-size: var(--step--1); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--gold);
-  }
-  :lang(ar) .eyebrow { letter-spacing: 0; }
-  .eyebrow::before { content: ''; inline-size: 22px; block-size: 2px; background: currentColor; border-radius: 2px; }
+  .eyebrow { font-size: var(--step-0); font-weight: 700; color: var(--label); }
+  .section-head p.eyebrow { font-size: var(--step-0); color: var(--label); }
   .section-head { max-width: 62ch; margin-block-end: clamp(1.5rem, 3vw, 2.5rem); }
   .section-head h2 { font-size: var(--step-3); margin-block: .4rem .6rem; }
   .section-head p { color: var(--ink-2); font-size: var(--step-1); line-height: 1.5; }
   .section-head.center { margin-inline: auto; text-align: center; }
-  .section-head.center .eyebrow { justify-content: center; }
 
   /* ── Buttons ── */
   .btn {
@@ -127,10 +122,10 @@
     min-block-size: 48px; padding: .7rem 1.35rem;
     border-radius: 999px; border: 2px solid var(--b); background: var(--b); color: var(--f);
     font-weight: 700; text-decoration: none; line-height: 1.2; white-space: nowrap;
-    transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+    transition: filter .15s ease, border-color .15s ease;
   }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--b) 70%, transparent); }
-  .btn:active { transform: translateY(0); }
+  .btn:hover { filter: brightness(.92); }
+  .btn:active { filter: brightness(.86); }
   .btn svg { inline-size: 1.15em; block-size: 1.15em; flex: none; }
   :root[dir='rtl'] .btn .arrow { transform: scaleX(-1); }
   .btn-coral { --b: var(--coral); }
@@ -138,7 +133,7 @@
   .btn-sun { --b: var(--sun); --f: #1E2A5A; }
   .btn-whatsapp { --b: #1FAF54; }
   .btn-ghost { background: transparent; color: var(--ink); --b: var(--line); }
-  .btn-ghost:hover { --b: var(--ink-3); box-shadow: none; }
+  .btn-ghost:hover { --b: var(--ink-3); filter: none; }
   .btn-sm { min-block-size: 38px; padding: .4rem .9rem; font-size: var(--step--1); }
   .btn[aria-pressed='true'] { --b: var(--teal); background: var(--teal); color: #fff; }
 
