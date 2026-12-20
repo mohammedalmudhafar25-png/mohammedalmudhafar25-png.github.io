@@ -132,8 +132,6 @@ const usedSkills = (Object.keys(skills) as SkillId[]);
       history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : ''));
     }
 
-    const go = () => (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(apply) : apply());
-
     const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
     const openMore = (on: boolean) => { more.setAttribute('aria-expanded', String(on)); root.classList.toggle('show-more', on); };
     more.addEventListener('click', () => openMore(more.getAttribute('aria-expanded') !== 'true'));
@@ -145,12 +143,12 @@ const usedSkills = (Object.keys(skills) as SkillId[]);
         const f = b.dataset.f as 'level' | 'type' | 'skill' | 'saved';
         if (f === 'saved') state.saved = !state.saved;
         else state[f] = state[f] === b.dataset.v && b.dataset.v ? '' : (b.dataset.v ?? '');
-        go();
+        apply();
       }
       if ((e.target as HTMLElement).closest('[data-clear]')) {
         Object.assign(state, { q: '', level: '', type: '', skill: '', saved: false });
         input.value = '';
-        go();
+        apply();
       }
     });
     let timer = 0;

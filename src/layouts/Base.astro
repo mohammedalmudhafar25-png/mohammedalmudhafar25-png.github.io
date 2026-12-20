@@ -20,6 +20,7 @@ interface Props {
 }
 const { lang, title, description, image = '/og-image.png', jsonLd } = Astro.props;
 const fullTitle = title === SITE.name ? `${SITE.name} — ${lang === 'ar' ? 'تعلّم الإنجليزية بالاستماع والتحدث' : 'Learn English by listening & speaking'}` : `${title} · ${SITE.name}`;
+const notFound = Astro.url.pathname.startsWith('/404');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const enUrl = new URL(altPath(Astro.url.pathname, 'en'), Astro.site);
 const arUrl = new URL(altPath(Astro.url.pathname, 'ar'), Astro.site);
@@ -45,10 +46,12 @@ const org = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {notFound ? <meta name="robots" content="noindex" /> : <>
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="ar" href={arUrl} />
     <link rel="alternate" hreflang="x-default" href={enUrl} />
+    </>}
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     {fonts.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}

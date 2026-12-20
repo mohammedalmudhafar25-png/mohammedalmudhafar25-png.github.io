@@ -41,6 +41,7 @@
     --ink: light-dark(#1B2A6B, #E6EBFA);
     --red: light-dark(#C8324A, #FF8C9E);
     --gold: light-dark(#C9971C, #E8B93A);
+    --gold-ink: light-dark(#86620A, #E8B93A); /* the gold, dark enough for words and icons */
     --rule: light-dark(#CBD5E6, #34416F);
 
     --ink-2: color-mix(in srgb, var(--ink) 80%, var(--paper));
@@ -171,7 +172,7 @@
   @media (max-width: 640px) { .brand-line { display: grid; } .brand-line .sep { display: none; } }
   .brand-line .g1 { color: light-dark(#5B6072, #AEB4C8); }
   .brand-line .g2 { color: light-dark(#2F5FC4, #8FB0FF); }
-  .brand-line .g3 { color: light-dark(#86620A, #E8B93A); }
+  .brand-line .g3 { color: var(--gold-ink); }
   .brand-line .sep { color: var(--ink-2); letter-spacing: 0; font-weight: 400; }
 }
 

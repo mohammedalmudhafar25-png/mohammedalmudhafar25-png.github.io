@@ -56,6 +56,7 @@ export const href = (lang: Lang, path = '/') => {
 
 /** The same page in the other language. */
 export const altPath = (pathname: string, to: Lang) => {
+  if (/^\/404/.test(pathname)) return to === 'ar' ? '/ar/' : '/'; // one not-found page serves both languages
   const clean = pathname.replace(/^\/ar(\/|$)/, '/');
   return href(to, clean);
 };

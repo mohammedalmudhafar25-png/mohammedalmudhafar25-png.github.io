@@ -66,7 +66,7 @@ const list = l.skills.slice(0, 4).map((s) => skills[s][lang]).join(lang === 'ar'
   .foot { grid-area: foot; display: flex; align-items: center; gap: .5rem; position: relative; z-index: 1; }
   .save { inline-size: 44px; block-size: 44px; border-radius: var(--radius); display: grid; place-items: center; color: var(--ink); }
   .save:hover { background: var(--tint); }
-  .save[aria-pressed='true'] { color: var(--gold); }
+  .save[aria-pressed='true'] { color: var(--gold-ink); }
   .save[aria-pressed='true'] :global(svg) { fill: currentColor; }
   .brief { grid-template: 'lv shot' auto 'txt shot' 1fr / 1fr 7rem; }
 
