@@ -87,7 +87,7 @@
   body::before {
     content: ''; position: absolute; inset-block: 0; z-index: 0; pointer-events: none;
     inset-inline-start: calc(max(var(--pad), (100% - var(--max)) / 2) + var(--margin) - var(--margin-gap));
-    inline-size: 1.5px; background: var(--red); opacity: .55;
+    inline-size: 2px; background: var(--red); opacity: .55;
   }
   main { flex: 1; position: relative; z-index: 1; }
 
