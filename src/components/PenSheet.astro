@@ -1,7 +1,8 @@
 ---
-// The home page's opening picture: a notebook sheet where the golden MYALM pen writes a word from a real
-// lesson (Tech Talk with Dad, A1), and the visitor hears it in both accents.
+// The opening picture: the golden MYALM pen writes a word from a real lesson (Tech Talk with Dad, A1) straight
+// onto the page's own ruled lines, and the visitor hears it in both accents.
 // A still picture shows first. The live 3D pen replaces it only on good connections and without reduced motion.
+// The lines are CSS; their heights match COMPOSITIONS and SCALE in scene/pen.ts.
 import Icon from './Icon.astro';
 import words from '../scene/words.json';
 import type { Lang } from '../data/catalog';
@@ -11,10 +12,11 @@ const ar = lang === 'ar';
 const first = words[0];
 ---
 <div class="pen-sheet" data-pen data-word={first.word}>
+  <div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="paper" role="img" aria-label={ar ? 'قلم ذهبي يكتب كلمة إنجليزية' : 'A golden pen writing an English word'}>
     <canvas aria-hidden="true"></canvas>
   </div>
-  <div class="foot">
+  <div class="container foot">
     <p class="mean" aria-live="polite">
       <span class="en" dir="ltr" lang="en"><b data-w>{first.word}</b> <i data-pos>{first.pos}</i> <span data-en>{first.en}</span></span>
       <span class="arb" dir="rtl" lang="ar" data-ar>{first.ar}</span>
@@ -31,7 +33,8 @@ const first = words[0];
   import words from '../scene/words.json';
   import type { PenScene } from '../scene/pen';
 
-  const phone = matchMedia('(max-width: 899px)');
+  const wide = matchMedia('(min-width: 1240px)');
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const isDark = () => {
     const t = document.documentElement.dataset.theme;
@@ -74,7 +77,7 @@ const first = words[0];
       root.dataset.word = w.word;
       $('[data-w]').textContent = w.word; $('[data-pos]').textContent = w.pos;
       $('[data-en]').textContent = w.en; $('[data-ar]').textContent = w.ar;
-      scene?.write([w.word]);
+      scene?.write(w.word);
     }, on);
 
     const live = async () => {
@@ -82,9 +85,10 @@ const first = words[0];
       try {
         const { createPen } = await import('../scene/pen');
         if (gone) return;
-        scene = createPen(canvas, { dark: isDark(), comp: () => (phone.matches ? 'phone' : 'wide'), lines: [words[at].word] });
+        const rtl = document.documentElement.dir === 'rtl';
+        scene = createPen(canvas, { dark: isDark(), comp: () => (!wide.matches ? 'phone' : rtl ? 'wideAr' : 'wide'), word: words[at].word });
         root.classList.add('live');
-        scene.write([words[at].word]);
+        scene.write(words[at].word);
       } catch { scene = null; root.classList.remove('live'); return; } // no WebGL: the picture stays
       const ro = new ResizeObserver(() => scene?.resize());
       ro.observe(canvas);
@@ -92,6 +96,10 @@ const first = words[0];
       const mo = new MutationObserver(theme);
       mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
       matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme, on);
+      if (mouse.matches) (root.closest('.hero') ?? root).addEventListener('pointermove', (e) => {
+        const p = e as PointerEvent;
+        scene?.look((p.clientX / innerWidth) * 2 - 1, 1 - (p.clientY / innerHeight) * 2);
+      }, on);
       canvas.addEventListener('webglcontextlost', () => { root.classList.remove('live'); scene = null; }, on);
       off.signal.addEventListener('abort', () => { ro.disconnect(); mo.disconnect(); });
     };
@@ -106,45 +114,61 @@ const first = words[0];
 </script>
 
 <style>
-  .pen-sheet {
-    inline-size: 100%; max-inline-size: 580px; justify-self: center;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-    box-shadow: var(--shadow);
-    --shot: var(--l);
-  }
-  .paper { position: relative; aspect-ratio: 5 / 4; background: var(--shot) center / cover no-repeat; }
+  /* Phones and tablets: the sheet follows the text, and the pen runs off the right edge of the screen. */
+  .pen-sheet { position: relative; --h: calc(min(100vw, 640px) * 5 / 7); --base: .7; --u: calc(min(100vw, 640px) / 7.6); --shot: var(--l); }
+  .paper { position: relative; block-size: var(--h); inline-size: min(100%, 640px); margin-left: auto; margin-right: 0; background: var(--shot) left center / auto 100% no-repeat; }
   .paper canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; }
   .live .paper { background: none; }
   .live .paper canvas { opacity: 1; }
 
-  .pen-sheet[data-word='curious'] { --l: url('/pen/curious-wide-light.webp'); --d: url('/pen/curious-wide-dark.webp'); }
-  .pen-sheet[data-word='promise'] { --l: url('/pen/promise-wide-light.webp'); --d: url('/pen/promise-wide-dark.webp'); }
-  .pen-sheet[data-word='education'] { --l: url('/pen/education-wide-light.webp'); --d: url('/pen/education-wide-dark.webp'); }
-  @media (max-width: 899px) {
-    .paper { aspect-ratio: 7 / 5; }
-    .pen-sheet[data-word='curious'] { --l: url('/pen/curious-phone-light.webp'); --d: url('/pen/curious-phone-dark.webp'); }
-    .pen-sheet[data-word='promise'] { --l: url('/pen/promise-phone-light.webp'); --d: url('/pen/promise-phone-dark.webp'); }
-    .pen-sheet[data-word='education'] { --l: url('/pen/education-phone-light.webp'); --d: url('/pen/education-phone-dark.webp'); }
-  }
+  /* The four lines of an English handwriting book, running off both edges of the page */
+  .lines i { position: absolute; inset-inline: 0; block-size: 0; border-block-start: 1.5px solid var(--rule); top: calc(var(--h) * var(--base) - var(--u) * .0018 * var(--y)); --y: 690; }
+  .lines i:nth-child(2) { --y: 345; border-block-start-style: dashed; }
+  .lines i:nth-child(3) { --y: 0; border-block-start-width: 2px; border-color: var(--red); opacity: .6; }
+  .lines i:nth-child(4) { --y: -230; }
+
+  .pen-sheet[data-word='curious'] { --l: url('/pen/curious-phone-light.webp'); --d: url('/pen/curious-phone-dark.webp'); }
+  .pen-sheet[data-word='promise'] { --l: url('/pen/promise-phone-light.webp'); --d: url('/pen/promise-phone-dark.webp'); }
+  .pen-sheet[data-word='education'] { --l: url('/pen/education-phone-light.webp'); --d: url('/pen/education-phone-dark.webp'); }
   :global(:root[data-theme='dark']) .pen-sheet { --shot: var(--d); }
   @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .pen-sheet { --shot: var(--d); } }
 
-  .foot { padding: 1rem 1.2rem 1.2rem; border-block-start: 1px solid var(--line); display: grid; gap: .9rem; }
-  .mean { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; direction: ltr; line-height: 1.45; min-block-size: 2.9em; }
-  .en { color: var(--ink-2); font-family: var(--font-sans); font-size: .97rem; }
+  .foot { display: grid; gap: .75rem; margin-block-start: -1.25rem; position: relative; }
+  .mean { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; direction: ltr; line-height: var(--lh); min-block-size: 3em; }
+  .en { color: var(--ink-2); letter-spacing: 0; }
   .en b { color: var(--ink); }
-  .en i { color: var(--ink-3); font-size: .88em; margin-inline-end: .25rem; }
-  .arb { font-family: var(--font-ar); font-weight: 600; color: var(--ink); font-size: 1.1rem; }
+  .en i { margin-inline-end: .25rem; }
+  .arb { font-weight: 700; }
   .keys { display: flex; gap: .5rem; }
   .keys button {
     display: inline-flex; align-items: center; justify-content: center; gap: .45rem; flex: 1 1 auto;
-    min-block-size: 48px; padding: .5rem .7rem; white-space: nowrap; border-radius: 12px;
-    border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink); font-weight: 700;
-    transition: border-color .15s, background-color .15s;
+    min-block-size: 48px; padding: .4rem .8rem; white-space: nowrap; border-radius: var(--radius);
+    border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font-weight: 700;
+    transition: background-color .15s, color .15s;
   }
-  .keys button:hover { border-color: var(--ink-3); }
-  .keys button.on { background: light-dark(var(--navy), var(--gold-2)); border-color: light-dark(var(--navy), var(--gold-2)); color: light-dark(#fff, #141A33); }
-  .keys .next { background: transparent; }
-  @media (max-width: 480px) { .keys button { padding: .5rem .4rem; font-size: .92rem; gap: .3rem; } }
-  @media (max-width: 350px) { .keys button :global(svg) { display: none; } }
+  .keys button:hover { background: var(--tint); }
+  .keys button.on { background: var(--ink); color: var(--paper); }
+  .keys .next { border-color: transparent; background: none; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: .25em; }
+  @media (max-width: 480px) { .keys button { padding-inline: .5rem; } }
+  @media (max-width: 350px) { .keys button { padding-inline: .3rem; } .keys button :global(svg) { display: none; } }
+
+  /* Computers: the sheet is the whole opening of the page, with the text written above the same lines. */
+  @media (min-width: 1240px) {
+    .pen-sheet { position: absolute; inset: 0; --h: 680px; --base: .78; --u: calc(680px / 7.9); }
+    .paper { position: absolute; top: 0; block-size: var(--h); right: max(0px, calc(50% - 985px)); left: 50%; inline-size: auto; }
+    :global([dir='rtl']) .paper { left: max(2rem, calc(50% - 600px)); right: calc(50% - 90px); }
+    @media (min-width: 1941px) { .paper { mask-image: linear-gradient(to right, #000 calc(100% - 11rem), transparent); } } /* very wide screens: the shadow fades out */
+    .foot { position: absolute; inset-block-end: 0; inset-inline: 0; margin-block: 0; display: block; }
+    .mean, .keys { margin-inline-start: calc(50% - var(--margin) / 2 + 1.6rem); }
+    .mean { flex-wrap: nowrap; justify-content: flex-start; gap: 1.25rem; min-block-size: 0; margin-block-end: .6rem; }
+    .keys button { flex: 0 0 auto; }
+    :global([dir='rtl']) .mean, :global([dir='rtl']) .keys { direction: ltr; margin-inline: 0; margin-left: 1rem; }
+
+    .pen-sheet[data-word='curious'] { --l: url('/pen/curious-wide-light.webp'); --d: url('/pen/curious-wide-dark.webp'); }
+    .pen-sheet[data-word='promise'] { --l: url('/pen/promise-wide-light.webp'); --d: url('/pen/promise-wide-dark.webp'); }
+    .pen-sheet[data-word='education'] { --l: url('/pen/education-wide-light.webp'); --d: url('/pen/education-wide-dark.webp'); }
+    :global([dir='rtl']) .pen-sheet[data-word='curious'] { --l: url('/pen/curious-ar-light.webp'); --d: url('/pen/curious-ar-dark.webp'); }
+    :global([dir='rtl']) .pen-sheet[data-word='promise'] { --l: url('/pen/promise-ar-light.webp'); --d: url('/pen/promise-ar-dark.webp'); }
+    :global([dir='rtl']) .pen-sheet[data-word='education'] { --l: url('/pen/education-ar-light.webp'); --d: url('/pen/education-ar-dark.webp'); }
+  }
 </style>

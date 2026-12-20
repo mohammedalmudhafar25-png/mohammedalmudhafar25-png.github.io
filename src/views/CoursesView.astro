@@ -1,6 +1,5 @@
 ---
 import PageHead from '../components/PageHead.astro';
-import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { courses, lessons, lessonTitle, type Lang } from '../data/catalog';
 import { href } from '../i18n/ui';
@@ -11,76 +10,62 @@ const ar = lang === 'ar';
 const L = (en: string, a: string) => (ar ? a : en);
 
 const formats = [
-  { icon: 'users', en: ['Group classes', 'Level-based classes with games, pair work and team challenges.'], ar: ['صفوف جماعية', 'صفوف حسب المستوى مع ألعاب وعمل ثنائي وتحديات جماعية.'] },
-  { icon: 'user', en: ['Private lessons', 'One-to-one sessions shaped around your goals, pace and schedule.'], ar: ['دروس خاصة', 'جلسات فردية مصمّمة حسب أهدافك وسرعتك وجدولك.'] },
-  { icon: 'briefcase', en: ['Company programmes', 'Training for teams, with placement testing, progress reports and a final evaluation.'], ar: ['برامج للشركات', 'تدريب للفرق مع اختبار تحديد المستوى وتقارير التقدم وتقييم نهائي.'] },
+  { en: ['Group classes', 'Level-based classes with games, pair work and team challenges.'], ar: ['صفوف جماعية', 'صفوف حسب المستوى مع ألعاب وعمل ثنائي وتحديات جماعية.'] },
+  { en: ['Private lessons', 'One-to-one sessions shaped around your goals, pace and schedule.'], ar: ['دروس خاصة', 'جلسات فردية مصمّمة حسب أهدافك وسرعتك وجدولك.'] },
+  { en: ['Company programmes', 'Training for teams, with placement testing, progress reports and a final evaluation.'], ar: ['برامج للشركات', 'تدريب للفرق مع اختبار تحديد المستوى وتقارير التقدم وتقييم نهائي.'] },
 ];
 ---
 <PageHead
-  eyebrow={L('Courses', 'الدورات')}
-  title={L('One method, many goals', 'طريقة واحدة لأهداف كثيرة')}
-  lead={L('Whatever you need English for, the lessons are built the same way: real language first, lots of speaking, and instant feedback.', 'مهما كان هدفك من الإنجليزية، تُبنى الدروس بالطريقة نفسها: لغة حقيقية أولًا، وكثير من التحدث، وتقييم فوري.')}
-  tone="teal"
+  title={L('Courses', 'الدورات')}
+  lead={L('Six courses taught by Mr. Mohammed. In all of them you listen first, speak a lot and get feedback on every answer.', 'ست دورات يدرّسها الأستاذ محمد. في كل منها تستمع أولًا، وتتحدث كثيرًا، وتحصل على تقييم لكل إجابة.')}
 />
 
 <section class="section-sm">
-  <div class="container list">
-    {courses.map((c, i) => {
-      const linked = lessons.filter((l) => (c.id === 'esp' ? l.course === 'esp' : c.id === 'conversational' ? !l.course : false)).slice(0, 4);
-      return (
-        <article class="course card reveal" id={c.id} style={`--c:${c.color}`}>
-          <div class="ico"><Icon name={c.icon} size={32} /></div>
-          <div class="txt">
-            <p class="lv" dir="ltr">{c.levels}</p>
+  <div class="container">
+    <div class="rows">
+      {courses.map((c) => {
+        const linked = lessons.filter((l) => (c.id === 'esp' ? l.course === 'esp' : c.id === 'conversational' ? !l.course : false)).slice(0, 3);
+        return (
+          <article id={c.id}>
+            <span class="lv hang">{c.levels === 'Kids' ? L('Kids', 'أطفال') : c.levels}</span>
             <h2>{c[lang].name}</h2>
-            <p>{c[lang].text}</p>
-            {linked.length > 0 && (
-              <div class="cluster samples">
-                <span>{L('Try:', 'جرّب:')}</span>
-                {linked.map((l) => <a href={href(lang, `/lessons/${l.slug}/`)}>{lessonTitle(l, lang)}</a>)}
-              </div>
-            )}
-          </div>
-        </article>
-      );
-    })}
+            <div>
+              <p>{c[lang].text}</p>
+              {linked.length > 0 && (
+                <p class="samples">{L('Lessons to try:', 'دروس للتجربة:')} {linked.map((l, i) => <>{i > 0 && (ar ? '، ' : ', ')}<a href={href(lang, `/lessons/${l.slug}/`)}>{lessonTitle(l, lang)}</a></>)}</p>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
   </div>
 </section>
 
-<section class="section-sm">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">{L('How you can study', 'طرق الدراسة')}</p>
-      <h2>{L('Choose the format that fits you', 'اختر الطريقة التي تناسبك')}</h2>
-    </div>
-    <div class="grid" style="--min: 260px">
-      {formats.map((f) => (
-        <div class="card card-pad fmt reveal">
-          <Icon name={f.icon} size={28} />
-          <h3>{ar ? f.ar[0] : f.en[0]}</h3>
-          <p class="muted">{ar ? f.ar[1] : f.en[1]}</p>
-        </div>
-      ))}
-    </div>
+<section class="section">
+  <div class="container split">
+    <h2>{L('Ways to study', 'طرق الدراسة')}</h2>
+    <dl class="rows">
+      {formats.map((f) => <div><dt>{f[lang][0]}</dt><dd>{f[lang][1]}</dd></div>)}
+    </dl>
   </div>
 </section>
 
 <CtaBand lang={lang} />
 
 <style>
-  .list { display: grid; gap: 1.1rem; }
-  .course { display: grid; grid-template-columns: auto 1fr; gap: 1.3rem; padding: clamp(1.3rem, 3vw, 2rem); scroll-margin-top: 100px; position: relative; overflow: hidden; }
-  .ico { inline-size: 64px; block-size: 64px; border-radius: 20px; display: grid; place-items: center; color: #fff; background: var(--c); }
-  .lv { font-weight: 800; font-size: .85rem; color: var(--c); }
-  :global([dir='rtl']) .lv { text-align: end; }
-  :global(:root[data-theme='dark']) #business .lv { color: #9FB0FF; }
-  h2 { font-size: var(--step-2); margin-block: .2rem .5rem; }
-  .txt > p:not(.lv) { color: var(--ink-2); max-width: 70ch; }
-  .samples { margin-block-start: 1rem; gap: .4rem; font-size: .88rem; }
-  .samples span { font-weight: 700; color: var(--ink-3); }
-  .samples a { padding: .25rem .7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); text-decoration: none; font-weight: 600; }
-  .samples a:hover { border-color: var(--c); }
-  .fmt :global(svg) { color: var(--violet); margin-block-end: .8rem; }
-  .fmt h3 { margin-block-end: .3rem; }
-  @media (max-width: 560px) { .course { grid-template-columns: 1fr; } }
+  article { display: grid; gap: .3rem 2rem; padding-block: 1.6rem !important; scroll-margin-top: 90px; }
+  article h2 { font-size: var(--step-2); }
+  article p { color: var(--ink-2); max-inline-size: 40rem; }
+  .samples { margin-block-start: .7rem; line-height: 1.9; }
+  .samples a { color: var(--ink); text-decoration-color: var(--red); }
+  @media (min-width: 900px) { article { grid-template-columns: 5rem 1fr 1.5fr; align-items: baseline; } }
+  @media (min-width: 1081px) {
+    article { display: flex; gap: 0; }
+    .lv { flex: none; margin-inline-end: calc(var(--margin-gap) + .75rem); }
+    article h2 { flex: 1; padding-inline-end: 2rem; }
+    article > div { flex: 1.5; }
+  }
+  dt { font-weight: 700; font-size: var(--step-1); }
+  dd { margin: 0; color: var(--ink-2); }
 </style>

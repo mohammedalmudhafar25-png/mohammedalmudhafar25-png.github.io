@@ -1,9 +1,8 @@
 ---
 import Cover from '../components/Cover.astro';
 import Icon from '../components/Icon.astro';
-import LevelBadge from '../components/LevelBadge.astro';
 import LessonCard from '../components/LessonCard.astro';
-import { lessons, levels, types, skills, lessonTitle, lessonSummary, type Lesson, type Lang } from '../data/catalog';
+import { lessons, levels, types, skills, lessonTitle, lessonSummary, levelRange, type Lesson, type Lang } from '../data/catalog';
 import { useT, href } from '../i18n/ui';
 import { lessonUrl } from '../config';
 
@@ -15,77 +14,67 @@ const related = lessons
   .filter((x) => x.slug !== l.slug && x.levels.some((v) => l.levels.includes(v)))
   .sort((a, b) => Number(b.type === l.type) - Number(a.type === l.type))
   .slice(0, 3);
-const skillIcon: Record<string, string> = { listening: 'headphones', speaking: 'mic', reading: 'book', writing: 'pen', vocabulary: 'sparkle', grammar: 'grammar', pronunciation: 'ear' };
 ---
 <article class="lesson">
   <section class="top">
     <div class="container">
-      <a class="back" href={href(lang, '/lessons/')}><Icon name="arrow" size={18} class="arrow" />{t('lesson.back')}</a>
-      <div class="split">
+      <a class="link back" href={href(lang, '/lessons/')}>{t('lesson.back')}</a>
+      <div class="head">
         <div class="info">
-          <div class="meta">
-            <LevelBadge levels={l.levels} size="lg" />
-            <span class="type-tag" style={`--c:${types[l.type].color}`}>{types[l.type][lang]}</span>
-            <span class="unit" dir="ltr">{l.unit}</span>
-          </div>
-          <h1>{lessonTitle(l, lang)}</h1>
-          {!ar && <p class="ar-title" lang="ar" dir="rtl">{l.titleAr}</p>}
-          {ar && <p class="ar-title en" lang="en" dir="ltr">{l.title}</p>}
+          <span class="lv hang">{levelRange(l)}</span>
+          <h1>{lessonTitle(l, lang).split(' ').map((w) => (w.includes('-') ? <><span class="nb">{w}</span>{' '}</> : w + ' '))}</h1>
+          {ar
+            ? <p class="other en" lang="en" dir="ltr">{l.title}</p>
+            : <p class="other" lang="ar" dir="rtl">{l.titleAr}</p>}
           <p class="summary">{lessonSummary(l, lang)}</p>
+          <p class="kind"><span>{types[l.type][lang]}</span> <bdi dir="ltr">{l.unit.replaceAll(' · ', ', ')}</bdi></p>
           <div class="cluster actions">
-            <a class="btn btn-coral" href={l.url} target="_blank" rel="noopener" data-open={l.slug}><Icon name="play" />{t('cta.open')}</a>
-            <button class="btn btn-ghost" type="button" data-save={l.slug} aria-pressed="false">
-              <Icon name="bookmark" /><span class="off">{t('save.add')}</span><span class="on">{t('save.saved')}</span>
+            <a class="btn" href={l.url} target="_blank" rel="noopener" data-open={l.slug}>{t('cta.open')}</a>
+            <button class="btn btn-line" type="button" data-save={l.slug} aria-pressed="false">
+              <Icon name="bookmark" size={20} /><span class="off">{t('save.add')}</span><span class="on">{t('save.saved')}</span>
             </button>
-            <button class="btn btn-ghost" type="button" data-done={l.slug} aria-pressed="false">
-              <Icon name="check" /><span class="off">{t('done.mark')}</span><span class="on">{t('done.done')}</span>
+            <button class="btn btn-line" type="button" data-done={l.slug} aria-pressed="false">
+              <Icon name="check" size={20} /><span class="off">{t('done.mark')}</span><span class="on">{t('done.done')}</span>
             </button>
           </div>
-          <p class="works"><Icon name="device" size={18} />{t('lesson.works')}</p>
+          <p class="works">{t('lesson.works')}</p>
         </div>
-        <div class="visual">
-          <a href={l.url} target="_blank" rel="noopener" data-open={l.slug} aria-label={`${t('cta.open')}: ${lessonTitle(l, lang)}`}>
-            {l.cover
-              ? <img src={l.cover} alt={ar ? `الشاشة الأولى من درس ${l.titleAr}` : `First screen of ${l.title}`} width="800" height="500" />
-              : <Cover type={l.type} slug={l.slug} />}
-            <span class="play"><Icon name="play" size={34} /></span>
-          </a>
-        </div>
+        <a class="shot" href={l.url} target="_blank" rel="noopener" data-open={l.slug} aria-label={`${t('cta.open')}: ${lessonTitle(l, lang)}`}>
+          {l.cover
+            ? <img src={l.cover} alt={ar ? `الشاشة الأولى من درس ${l.titleAr}` : `First screen of ${l.title}`} width="800" height="500" />
+            : <Cover slug={l.slug} title={l.title} />}
+        </a>
       </div>
     </div>
   </section>
 
   <section class="section-sm">
     <div class="container detail">
-      <div class="card card-pad">
+      <div>
         <h2>{t('lesson.highlights')}</h2>
-        <ul class="hl">
-          {l.highlights.map((h) => <li dir="ltr"><Icon name="checkCircle" size={20} />{h}</li>)}
+        <ul class="rows hl">
+          {l.highlights.map((h) => <li><bdi dir="ltr">{h}</bdi></li>)}
         </ul>
         {l.extras && l.extras.length > 0 && (
           <>
             <h2 class="more">{t('lesson.more')}</h2>
             <div class="cluster">
               {l.extras.map((x) => (
-                <a class="btn btn-ghost btn-sm" href={lessonUrl(x.path)} target="_blank" rel="noopener" data-open={l.slug}>
-                  <Icon name="external" size={16} />{ar ? x.labelAr : x.label}
-                </a>
+                <a class="btn btn-line btn-sm" href={lessonUrl(x.path)} target="_blank" rel="noopener" data-open={l.slug}>{ar ? x.labelAr : x.label}</a>
               ))}
             </div>
           </>
         )}
       </div>
-      <div class="card card-pad">
+      <div>
         <h2>{t('lesson.skills')}</h2>
-        <ul class="sk">
-          {l.skills.map((s) => <li><span><Icon name={skillIcon[s]} size={20} /></span>{skills[s][lang]}</li>)}
-        </ul>
-        <div class="lv">
+        <p class="sk">{l.skills.map((s) => skills[s][lang]).join(ar ? '، ' : ', ')}</p>
+        <dl class="rows can">
           {l.levels.map((v) => (
-            <p style={`--c:${levels[v].color}`}><strong dir="ltr">{v} · {levels[v][lang]}</strong>{levels[v].canDo[lang]}</p>
+            <div><dt><span class="lv">{v}</span> {levels[v][lang]}</dt><dd>{levels[v].canDo[lang]}</dd></div>
           ))}
-          {l.levelInferred && <p class="note">{t('lesson.inferred')}</p>}
-        </div>
+        </dl>
+        {l.levelInferred && <p class="muted note">{t('lesson.inferred')}</p>}
       </div>
     </div>
   </section>
@@ -93,8 +82,8 @@ const skillIcon: Record<string, string> = { listening: 'headphones', speaking: '
   {related.length > 0 && (
     <section class="section-sm">
       <div class="container">
-        <h2 class="rel-h">{t('lesson.related')}</h2>
-        <div class="grid" style="--min: 290px">
+        <h2 class="rel">{t('lesson.related')}</h2>
+        <div class="list">
           {related.map((x) => <LessonCard lesson={x} lang={lang} />)}
         </div>
       </div>
@@ -103,42 +92,38 @@ const skillIcon: Record<string, string> = { listening: 'headphones', speaking: '
 </article>
 
 <style>
-  .top { position: relative; overflow: hidden; padding-block: 1.5rem clamp(2rem, 5vw, 3.5rem); }
-  .back { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--ink-2); text-decoration: none; margin-block-end: 1.5rem; }
-  .back :global(.arrow) { transform: scaleX(-1); }
-  :global([dir='rtl']) .back :global(.arrow) { transform: none; }
-  .back:hover { color: var(--coral); }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
-  .unit { font-size: .9rem; font-weight: 600; color: var(--ink-3); }
-  h1 { font-size: var(--step-4); margin-block: .8rem .3rem; }
-  .ar-title { font-family: var(--font-ar); color: var(--gold); font-size: var(--step-1); font-weight: 600; text-align: end; }
-  .ar-title.en { font-family: var(--font-sans); }
-  .summary { font-size: var(--step-1); color: var(--ink-2); margin-block: 1rem 1.5rem; line-height: 1.55; max-width: 60ch; }
+  .top { padding-block: .75rem clamp(1rem, 3vw, 2rem); }
+  .back { margin-block-end: .5rem; }
+  .head { display: grid; gap: 1.75rem clamp(2rem, 4vw, 4rem); align-items: start; }
+  .info { position: relative; }
+  .info .lv { display: block; font-size: var(--step-2); line-height: 1.2; }
+  h1 { font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem); }
+  .nb { white-space: nowrap; }
+  .other { color: var(--red); font-size: var(--step-2); font-weight: 700; line-height: var(--lh); text-align: left; margin-block-start: .25rem; }
+  .other.en { text-align: right; font-size: var(--step-1); }
+  .summary { font-size: var(--step-1); line-height: var(--lh); max-inline-size: 34rem; margin-block: .6rem .8rem; }
+  .kind { color: var(--ink-2); margin-block-end: 1.25rem; }
+  .kind span { color: var(--ink); font-weight: 700; margin-inline-end: .6rem; }
   .actions .on { display: none; }
   .actions [aria-pressed='true'] .on { display: inline; }
   .actions [aria-pressed='true'] .off { display: none; }
-  .works { display: flex; gap: .5rem; align-items: center; margin-block-start: 1.2rem; color: var(--ink-3); font-size: .92rem; }
-  .works :global(svg) { flex: none; }
-  .visual a { position: relative; display: block; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16/10; box-shadow: var(--shadow-lg); transform: rotate(1.5deg); transition: transform .3s; }
-  .visual a:hover { transform: rotate(0) scale(1.02); }
-  .visual img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; }
-  .visual a { border: 1px solid var(--line); background: var(--surface); }
-  .play { position: absolute; inset: 0; margin: auto; opacity: .92; inline-size: 84px; block-size: 84px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .95); color: var(--coral); box-shadow: var(--shadow); }
-  .detail { display: grid; gap: 1.2rem; }
-  @media (min-width: 860px) { .detail { grid-template-columns: 1.2fr 1fr; } }
-  .detail h2 { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 800; margin-block-end: 1rem; }
-  :lang(ar) .detail h2 { font-family: var(--font-ar); }
-  .more { margin-block-start: 1.5rem; }
-  .hl { list-style: none; padding: 0; display: grid; gap: .7rem; }
-  .hl li { display: flex; gap: .6rem; align-items: center; font-weight: 600; }
-  :global([dir='rtl']) .hl li { justify-content: flex-end; flex-direction: row-reverse; }
-  .hl :global(svg) { color: var(--teal); flex: none; }
-  .sk { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-block-end: 1.3rem; }
-  .sk li { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem .35rem .4rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-weight: 650; font-size: .92rem; }
-  .sk span { inline-size: 30px; block-size: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--violet); }
-  .lv { display: grid; gap: .8rem; }
-  .lv p { border-inline-start: 4px solid var(--c); padding-inline-start: .9rem; color: var(--ink-2); font-size: .95rem; }
-  .lv strong { display: block; color: var(--ink); }
-  .note { --c: var(--line); font-size: .85rem !important; font-style: italic; }
-  .rel-h { font-size: var(--step-2); margin-block-end: 1.2rem; }
+  .works { margin-block-start: 1rem; color: var(--ink-2); font-size: var(--step--1); max-inline-size: 34rem; }
+  .shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--tint); }
+  .shot img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; }
+  @media (min-width: 900px) { .head { grid-template-columns: 1fr 1.05fr; } }
+  @media (min-width: 1081px) { .info .lv { position: absolute; inset-inline-start: 0; inset-block-start: .55rem; } }
+  @media (max-width: 559px) { .actions .btn { flex: 1 1 auto; } .actions a.btn { flex-basis: 100%; } }
+
+  .detail { display: grid; gap: 2.25rem clamp(2rem, 6vw, 6rem); }
+  @media (min-width: 860px) { .detail { grid-template-columns: 1fr 1fr; } }
+  .detail h2 { font-size: var(--step-2); margin-block-end: .8rem; }
+  .detail .more { margin-block-start: 2rem; }
+  .hl li { padding-block: .7rem; }
+  .sk { font-size: var(--step-1); margin-block-end: 1rem; }
+  .can dt { font-weight: 700; }
+  .can .lv { margin-inline-end: .35rem; }
+  .can dd { margin: 0; color: var(--ink-2); }
+  .note { margin-block-start: .8rem; font-size: var(--step--1); }
+  .rel { font-size: var(--step-2); margin-block-end: 1rem; }
+  .list { border-block-end: 1px solid var(--rule); }
 </style>

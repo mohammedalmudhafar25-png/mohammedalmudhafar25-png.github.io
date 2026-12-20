@@ -16,15 +16,13 @@ const usedTypes = (Object.keys(types) as TypeId[]).filter((k) => lessons.some((l
 const usedSkills = (Object.keys(skills) as SkillId[]);
 ---
 <PageHead
-  eyebrow={ar ? 'مكتبة الدروس' : 'Lesson library'}
-  title={ar ? 'كل الدروس التفاعلية' : 'Every interactive lesson'}
-  lead={ar ? 'صفِّ حسب المستوى أو النوع أو المهارة. افتح أي درس مباشرة، أو احفظه لتعود إليه في «تعلّمي».' : 'Filter by level, type or skill. Open any lesson straight away, or save it to come back to in My learning.'}
-  tone="coral"
+  title={ar ? 'الدروس' : 'Lessons'}
+  lead={ar ? `${lessons.length} درسًا تفاعليًا. ابدأ باختيار مستواك.` : `${lessons.length} interactive lessons. Start by choosing your level.`}
 />
 
 <section class="section-sm lib" data-library>
   <div class="container">
-    <div class="filters card">
+    <div class="filters">
       <label class="search">
         <span class="visually-hidden">{t('filter.search')}</span>
         <Icon name="search" size={20} class="s-ico" />
@@ -36,39 +34,42 @@ const usedSkills = (Object.keys(skills) as SkillId[]);
         <div class="chips">
           <button type="button" class="fchip" data-f="level" data-v="" aria-pressed="true">{t('filter.all')}</button>
           {LEVEL_ORDER.map((id) => (
-            <button type="button" class="fchip lv" data-f="level" data-v={id} aria-pressed="false" style={`--c:${levels[id].color}`} title={levels[id][lang]}>{id}</button>
+            <button type="button" class="fchip lv" data-f="level" data-v={id} aria-pressed="false" title={levels[id][lang]}>{id}</button>
           ))}
         </div>
       </div>
 
-      <div class="row" role="group" aria-label={t('filter.type')}>
-        <span class="lbl">{t('filter.type')}</span>
-        <div class="chips">
-          <button type="button" class="fchip" data-f="type" data-v="" aria-pressed="true">{t('filter.all')}</button>
-          {usedTypes.map((k) => (
-            <button type="button" class="fchip" data-f="type" data-v={k} aria-pressed="false" style={`--c:${types[k].color}`}>{types[k][lang]}</button>
-          ))}
+      <button type="button" class="link more-btn" aria-expanded="false" aria-controls="more-filters" data-more>{t('filter.more')}</button>
+      <div class="more" id="more-filters">
+        <div class="row" role="group" aria-label={t('filter.type')}>
+          <span class="lbl">{t('filter.type')}</span>
+          <div class="chips">
+            <button type="button" class="fchip" data-f="type" data-v="" aria-pressed="true">{t('filter.all')}</button>
+            {usedTypes.map((k) => (
+              <button type="button" class="fchip" data-f="type" data-v={k} aria-pressed="false">{types[k][lang]}</button>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div class="row" role="group" aria-label={t('filter.skill')}>
-        <span class="lbl">{t('filter.skill')}</span>
-        <div class="chips">
-          <button type="button" class="fchip" data-f="skill" data-v="" aria-pressed="true">{t('filter.all')}</button>
-          {usedSkills.map((k) => (
-            <button type="button" class="fchip" data-f="skill" data-v={k} aria-pressed="false">{skills[k][lang]}</button>
-          ))}
-          <button type="button" class="fchip saved" data-f="saved" aria-pressed="false"><Icon name="bookmark" size={16} />{t('filter.saved')}</button>
+        <div class="row" role="group" aria-label={t('filter.skill')}>
+          <span class="lbl">{t('filter.skill')}</span>
+          <div class="chips">
+            <button type="button" class="fchip" data-f="skill" data-v="" aria-pressed="true">{t('filter.all')}</button>
+            {usedSkills.map((k) => (
+              <button type="button" class="fchip" data-f="skill" data-v={k} aria-pressed="false">{skills[k][lang]}</button>
+            ))}
+            <button type="button" class="fchip saved" data-f="saved" aria-pressed="false"><Icon name="bookmark" size={16} />{t('filter.saved')}</button>
+          </div>
         </div>
       </div>
 
       <div class="status">
         <p aria-live="polite"><strong data-count>{lessons.length}</strong> {t('filter.count')}</p>
-        <button type="button" class="clear" data-clear hidden>{t('filter.clear')}</button>
+        <button type="button" class="link" data-clear hidden>{t('filter.clear')}</button>
       </div>
     </div>
 
-    <div class="grid results" style="--min: 290px" data-results>
+    <div class="results" data-results>
       {sorted.map((l) => <LessonCard lesson={l} lang={lang} headingLevel="h2" />)}
     </div>
     <p class="none" data-none hidden>{t('filter.none')}</p>
@@ -133,6 +134,11 @@ const usedSkills = (Object.keys(skills) as SkillId[]);
 
     const go = () => (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(apply) : apply());
 
+    const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+    const openMore = (on: boolean) => { more.setAttribute('aria-expanded', String(on)); root.classList.toggle('show-more', on); };
+    more.addEventListener('click', () => openMore(more.getAttribute('aria-expanded') !== 'true'));
+    openMore(!!(state.type || state.skill || state.saved));
+
     root.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.fchip[data-f]');
       if (b) {
@@ -157,30 +163,31 @@ const usedSkills = (Object.keys(skills) as SkillId[]);
 
 <style>
   .lib { padding-block-start: 0; }
-  .filters { padding: clamp(1rem, 2.5vw, 1.5rem); display: grid; gap: .9rem; margin-block-end: 1.8rem; position: relative; z-index: 2; }
-  .search { position: relative; display: block; }
-  .search :global(.s-ico) { position: absolute; inset-inline-start: 1rem; inset-block-start: 50%; translate: 0 -50%; color: var(--ink-3); pointer-events: none; }
-  .row { display: grid; gap: .4rem; }
-  @media (min-width: 760px) { .row { grid-template-columns: 90px 1fr; align-items: start; } .lbl { padding-block-start: .45rem; } }
-  .lbl { font-size: .9rem; font-weight: 700; color: var(--ink-2); }
-  :lang(ar) .lbl { letter-spacing: 0; }
-  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .filters { display: grid; gap: .75rem; margin-block-end: 1.5rem; }
+  .search { position: relative; display: block; max-inline-size: 34rem; }
+  .search :global(.s-ico) { position: absolute; inset-inline-start: .9rem; inset-block-start: 50%; translate: 0 -50%; pointer-events: none; }
+  .search .field { padding-inline-start: 2.75rem; }
+  .row { display: grid; gap: .1rem; }
+  .more { display: grid; gap: .75rem; }
+  .lbl { font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
   .fchip {
-    --c: var(--navy);
-    display: inline-flex; align-items: center; gap: .35rem;
-    min-block-size: 38px; padding: .35rem .85rem; border-radius: 999px;
-    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2);
-    font-weight: 650; font-size: .9rem; transition: all .15s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+    min-block-size: 44px; min-inline-size: 44px; padding: .3rem .8rem; border-radius: var(--radius);
+    border: 1.5px solid var(--rule); color: var(--ink);
+    transition: background-color .15s, color .15s;
   }
-  .fchip:hover { border-color: var(--c); color: var(--ink); }
-  .fchip.lv { font-weight: 800; min-inline-size: 48px; justify-content: center; direction: ltr; }
-  .fchip[aria-pressed='true'] { background: var(--c); border-color: var(--c); color: #fff; }
-  .fchip:not([style])[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .fchip.saved { --c: var(--coral); }
-  .fchip.saved[aria-pressed='true'] { background: var(--coral); border-color: var(--coral); color: #fff; }
-  .status { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-block-start: 1px solid var(--line); padding-block-start: .8rem; color: var(--ink-2); }
-  .clear { color: var(--coral); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
-  .results :global(.lesson-card[hidden]) { display: none; }
-  .results :global(.lesson-card) { view-transition-class: card; }
-  .none { text-align: center; padding: 3rem 1rem; color: var(--ink-2); font-size: var(--step-1); }
+  .fchip:hover { background: var(--tint); }
+  .fchip.lv { font-weight: 700; }
+  .fchip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .status { display: flex; align-items: center; gap: 1.25rem; min-block-size: 44px; color: var(--ink-2); }
+  .more-btn { display: none; }
+  @media (min-width: 760px) { .row { grid-template-columns: 5rem 1fr; align-items: baseline; } }
+  @media (max-width: 759px) {
+    .row:not(.more .row) .chips { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .more-btn { display: inline-flex; justify-self: start; }
+    .lib:not(:global(.show-more)) .more { display: none; }
+  }
+  .results { border-block-end: 1px solid var(--rule); }
+  .none { padding-block: 2rem; font-size: var(--step-1); }
 </style>

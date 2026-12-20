@@ -1,5 +1,4 @@
 ---
-import Icon from '../components/Icon.astro';
 import { lessons, type Lang } from '../data/catalog';
 import { lessonUrl } from '../config';
 
@@ -17,18 +16,18 @@ const steps = [
   { en: ['Follow your week', 'Each day tells you what to practise, how to do it and which lesson to open. Tick it off and keep your streak.'], ar: ['اتبع أسبوعك', 'كل يوم يخبرك بما تتدرّب عليه وكيف، وأي درس تفتح. ضع علامة عند الانتهاء وحافظ على تدريبك اليومي.'] },
 ];
 const inside = [
-  { icon: 'book', en: ['MYALM lessons in your plan', `${lessons.length} interactive lessons. From A1 up, your plan picks one for your level and the skill of the day.`], ar: ['دروس MYALM داخل خطتك', `${lessons.length} درسًا تفاعليًا. ابتداءً من A1 تختار لك الخطة درسًا يناسب مستواك ومهارة اليوم.`] },
-  { icon: 'headphones', en: ['What to watch and listen to', 'Films, series, YouTube channels and podcasts for your level, each with a short note.'], ar: ['ماذا تشاهد وتستمع إليه', 'أفلام ومسلسلات وقنوات يوتيوب وبودكاست لمستواك، ومع كل منها ملاحظة قصيرة.'] },
-  { icon: 'mic', en: ['Speak and listen back', 'Record yourself with a speaking topic for your level, then hear how you sound.'], ar: ['تحدّث واستمع إلى نفسك', 'سجّل صوتك في موضوع يناسب مستواك، ثم استمع إلى نفسك.'] },
-  { icon: 'pen', en: ['Your own phrase notebook', 'Save sentences you hear and review them before you forget.'], ar: ['دفتر عباراتك الخاص', 'احفظ الجمل التي تسمعها وراجعها قبل أن تنساها.'] },
-  { icon: 'translate', en: ['English and Arabic together', 'Show both languages, only English or only Arabic. Change it any time.'], ar: ['العربية والإنجليزية معًا', 'اعرض اللغتين أو الإنجليزية فقط أو العربية فقط، وغيّرها متى شئت.'] },
-  { icon: 'wifiOff', en: ['Keeps working offline', 'Your plan opens without internet after the first visit. Lessons and videos need a connection.'], ar: ['يعمل دون إنترنت', 'تُفتح خطتك دون إنترنت بعد الزيارة الأولى. الدروس والفيديوهات تحتاج إلى اتصال.'] },
+  { en: ['MYALM lessons in your plan', `${lessons.length} interactive lessons. From A1 up, your plan picks one for your level and the skill of the day.`], ar: ['دروس MYALM داخل خطتك', `${lessons.length} درسًا تفاعليًا. ابتداءً من A1 تختار لك الخطة درسًا يناسب مستواك ومهارة اليوم.`] },
+  { en: ['What to watch and listen to', 'Films, series, YouTube channels and podcasts for your level, each with a short note.'], ar: ['ماذا تشاهد وتستمع إليه', 'أفلام ومسلسلات وقنوات يوتيوب وبودكاست لمستواك، ومع كل منها ملاحظة قصيرة.'] },
+  { en: ['Speak and listen back', 'Record yourself with a speaking topic for your level, then hear how you sound.'], ar: ['تحدّث واستمع إلى نفسك', 'سجّل صوتك في موضوع يناسب مستواك، ثم استمع إلى نفسك.'] },
+  { en: ['Your own phrase notebook', 'Save sentences you hear and review them before you forget.'], ar: ['دفتر عباراتك الخاص', 'احفظ الجمل التي تسمعها وراجعها قبل أن تنساها.'] },
+  { en: ['English and Arabic together', 'Show both languages, only English or only Arabic. Change it any time.'], ar: ['العربية والإنجليزية معًا', 'اعرض اللغتين أو الإنجليزية فقط أو العربية فقط، وغيّرها متى شئت.'] },
+  { en: ['Keeps working offline', 'Your plan opens without internet after the first visit. Lessons and videos need a connection.'], ar: ['يعمل دون إنترنت', 'تُفتح خطتك دون إنترنت بعد الزيارة الأولى. الدروس والفيديوهات تحتاج إلى اتصال.'] },
 ];
 const faq = [
   { en: ['Is it really free?', 'Yes. The planner and the MYALM lessons inside it are free. A few outside websites it suggests have paid parts, and the planner says so where we know it.'], ar: ['هل هو مجاني فعلًا؟', 'نعم. المخطط ودروس MYALM التي بداخله مجانية. بعض المواقع الخارجية المقترحة فيها أجزاء مدفوعة، والمخطط يذكر ذلك حيث نعلم.'] },
   { en: ['Do I need an account?', 'No. There is no sign-up. Your level, ticks, notebook and recordings stay on your own device.'], ar: ['هل أحتاج إلى حساب؟', 'لا، بدون تسجيل. مستواك وعلاماتك ودفترك وتسجيلاتك تبقى على جهازك.'] },
   { en: ['What if I change my phone?', 'Open Me and tap Save a backup. Send the file to your new phone and restore it there.'], ar: ['ماذا لو غيّرت هاتفي؟', 'افتح «حسابي» واضغط «احفظ نسخة احتياطية». أرسل الملف إلى هاتفك الجديد ثم استعده هناك.'] },
-  { en: ['I already use the planner. Will I lose my progress?', 'No. Version 3.4 keeps everything. If you still see the old version, close the planner and open it again.'], ar: ['أستخدم المخطط من قبل. هل سأفقد تقدّمي؟', 'لا. النسخة 3.4 تحتفظ بكل شيء. إذا ظهرت النسخة القديمة فأغلق المخطط وافتحه مرة أخرى.'] },
+  { en: ['I already use the planner. Will I lose my progress?', 'No. The new version keeps everything. If you still see the old version, close the planner and open it again.'], ar: ['أستخدم المخطط من قبل. هل سأفقد تقدّمي؟', 'لا. النسخة الجديدة تحتفظ بكل شيء. إذا ظهرت النسخة القديمة فأغلق المخطط وافتحه مرة أخرى.'] },
 ];
 const shots = [
   { f: 'start', alt: L('The Today page with the next step and a MYALM lesson', 'صفحة اليوم وفيها الخطوة التالية ودرس من MYALM') },
@@ -37,21 +36,15 @@ const shots = [
 ];
 ---
 <section class="hero">
-  <div class="container split">
+  <div class="container head">
     <div class="copy">
-      <p class="eyebrow">{L('MYALM English Study Planner', 'مخطط MYALM لدراسة الإنجليزية')}</p>
-      <h1 class="display">{L('Your English week, planned for you', 'أسبوعك في الإنجليزية، مخطّط لك')}</h1>
+      <h1>{L('Your English week, planned for you', 'أسبوعك في الإنجليزية، مخطّط لك')}</h1>
       {!ar && <p class="ar-line" lang="ar" dir="rtl">أسبوعك في الإنجليزية، مخطّط لك</p>}
-      <p class="lead">{L('Find your level, then follow a clear 7-day plan for listening, speaking, reading and writing. For every level, from A0 to C2.', 'اعرف مستواك، ثم اتبع خطة واضحة لسبعة أيام في الاستماع والتحدث والقراءة والكتابة. لكل المستويات من A0 إلى C2.')}</p>
+      <p class="lead">{L('The MYALM Study Planner finds your level and gives you seven days of listening, speaking, reading and writing. It is free, in English and Arabic, and needs no account.', 'يحدّد مخطط MYALM مستواك ويعطيك سبعة أيام من الاستماع والتحدث والقراءة والكتابة. مجاني، بالعربية والإنجليزية، ولا يحتاج إلى حساب.')}</p>
       <div class="cluster cta">
-        <a class="btn gold" href={test}><Icon name="gauge" />{L('Find my level (3 min)', 'اعرف مستواي (3 دقائق)')}</a>
-        <a class="btn btn-ghost" href={open}>{L('Open the planner', 'افتح المخطط')}<Icon name="arrow" class="arrow" /></a>
+        <a class="btn" href={test}>{L('Find my level (3 min)', 'اعرف مستواي (3 دقائق)')}</a>
+        <a class="btn btn-line" href={open}>{L('Open the planner', 'افتح المخطط')}</a>
       </div>
-      <ul class="facts">
-        <li><Icon name="check" size={18} />{L('Free', 'مجاني')}</li>
-        <li><Icon name="check" size={18} />{L('No account', 'بدون حساب')}</li>
-        <li><Icon name="check" size={18} />{L('English and Arabic', 'بالعربية والإنجليزية')}</li>
-      </ul>
     </div>
     <div class="phones">
       {shots.slice(0, 2).map((s, i) => (
@@ -63,90 +56,84 @@ const shots = [
 
 <section class="section">
   <div class="container">
-    <div class="section-head reveal"><h2>{L('How it works', 'كيف يعمل')}</h2></div>
-    <ol class="grid steps" style="--min: 300px">
-      {steps.map((s, i) => (
-        <li class="card card-pad reveal"><span class="n">{i + 1}</span><h3>{s[lang][0]}</h3><p>{s[lang][1]}</p></li>
-      ))}
+    <h2>{L('How it works', 'كيف يعمل')}</h2>
+    <ol class="rows steps">
+      {steps.map((s, i) => <li><span class="lv hang">{i + 1}</span><h3>{s[lang][0]}</h3><p>{s[lang][1]}</p></li>)}
     </ol>
   </div>
 </section>
 
-<section class="section inside">
-  <div class="container split rev">
-    <div class="phones one"><div class="phone"><img src={`/planner/library-${lang}.webp`} alt={shots[2].alt} width="600" height="1231" loading="lazy" /></div></div>
+<section class="section">
+  <div class="container inside">
     <div>
-      <div class="section-head reveal"><h2>{L('What is inside', 'ماذا ستجد فيه')}</h2></div>
-      <ul class="feats">
-        {inside.map((f) => (
-          <li class="reveal"><span class="ico"><Icon name={f.icon} size={24} /></span><div><h3>{f[lang][0]}</h3><p>{f[lang][1]}</p></div></li>
-        ))}
-      </ul>
+      <h2>{L('What is inside', 'ماذا ستجد فيه')}</h2>
+      <dl class="rows">
+        {inside.map((f) => <div><dt>{f[lang][0]}</dt><dd>{f[lang][1]}</dd></div>)}
+      </dl>
+    </div>
+    <div class="phone side"><img src={`/planner/library-${lang}.webp`} alt={shots[2].alt} width="600" height="1231" loading="lazy" /></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <h2>{L('Put it on your phone', 'ضعه على هاتفك')}</h2>
+    <div>
+      <dl class="rows">
+        <div><dt>{L('Android, in Chrome', 'أندرويد، في Chrome')}</dt><dd>{L('Open the planner, tap the menu ⋮, then Install app or Add to Home screen.', 'افتح المخطط واضغط القائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».')}</dd></div>
+        <div><dt>{L('iPhone, in Safari', 'آيفون، في Safari')}</dt><dd>{L('Open the planner, tap Share, then Add to Home Screen.', 'افتح المخطط واضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».')}</dd></div>
+      </dl>
+      <p class="tip">{L('Came here from Instagram, Facebook or TikTok? Choose "Open in browser" from the menu first, so your progress is kept.', 'وصلت من إنستغرام أو فيسبوك أو تيك توك؟ اختر «فتح في المتصفح» من القائمة أولًا ليُحفظ تقدّمك.')}</p>
     </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="container narrow">
-    <div class="section-head reveal"><h2>{L('Put it on your phone', 'ضعه على هاتفك')}</h2></div>
-    <div class="grid" style="--min: 340px">
-      <div class="card card-pad reveal"><h3>{L('Android', 'أندرويد')}</h3><p>{L('Open the planner in Chrome. Tap the menu ⋮, then Install app or Add to Home screen.', 'افتح المخطط في Chrome. اضغط القائمة ⋮ ثم تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.')}</p></div>
-      <div class="card card-pad reveal"><h3>{L('iPhone', 'آيفون')}</h3><p>{L('Open the planner in Safari. Tap Share, then Add to Home Screen.', 'افتح المخطط في Safari. اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية.')}</p></div>
-    </div>
-    <p class="tip">{L('Came here from Instagram, Facebook or TikTok? Choose "Open in browser" from the menu first, so your progress is kept.', 'وصلت من إنستغرام أو فيسبوك أو تيك توك؟ اختر «فتح في المتصفح» من القائمة أولًا ليُحفظ تقدّمك.')}</p>
-
-    <div class="section-head qh reveal"><h2>{L('Questions', 'أسئلة شائعة')}</h2></div>
-    <div class="faq">
-      {faq.map((q) => <details class="card"><summary>{q[lang][0]}</summary><p>{q[lang][1]}</p></details>)}
+  <div class="container split">
+    <h2>{L('Questions', 'أسئلة شائعة')}</h2>
+    <div class="rows faq">
+      {faq.map((q) => <details><summary>{q[lang][0]}</summary><p>{q[lang][1]}</p></details>)}
     </div>
   </div>
 </section>
 
-<section class="section-sm">
-  <div class="container">
-    <div class="band reveal">
-      <div><h2>{L('Start your first day now', 'ابدأ يومك الأول الآن')}</h2><p>{L('Made by Mr. Mohammed Yahya Al-Mudhafar, MYALM Education.', 'من إعداد الأستاذ محمد يحيى المظفر، MYALM Education.')}</p></div>
-      <a class="btn gold" href={test}><Icon name="gauge" />{L('Find my level (3 min)', 'اعرف مستواي (3 دقائق)')}</a>
-    </div>
+<section class="section">
+  <div class="container last">
+    <h2>{L('Start your first day now', 'ابدأ يومك الأول الآن')}</h2>
+    <a class="btn" href={test}>{L('Find my level (3 min)', 'اعرف مستواي (3 دقائق)')}</a>
   </div>
 </section>
 
 <style>
-  .hero { position: relative; overflow: hidden; padding-block: clamp(2rem, 5vw, 4.5rem) 0; }
-  .split { display: grid; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
-  .copy { padding-block-end: 1rem; }
-  h1 { font-size: var(--step-4); margin-block: .6rem .6rem; max-width: 13ch; }
-  .ar-line { font-family: var(--font-ar); font-size: var(--step-2); font-weight: 600; color: light-dark(#8A6100, #E8C15A); text-align: left; margin-block-end: .8rem; }
-  .lead { font-size: var(--step-1); color: var(--ink-2); line-height: 1.5; max-width: 46ch; }
-  .cta { margin-block: 1.5rem 1.2rem; }
-  .gold { --b: #E8B93A; --f: #23211D; }
-  .facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; font-weight: 600; }
-  .facts li { display: inline-flex; align-items: center; gap: .4rem; }
-  .facts :global(svg) { color: light-dark(#8A6100, #E8C15A); }
-  .phones { display: flex; justify-content: center; align-items: flex-start; block-size: clamp(360px, 92vw, 560px); overflow: hidden; padding-inline: 1rem; }
-  .phone { inline-size: min(270px, 56vw); flex: none; border: 8px solid #17150f; border-radius: 34px; overflow: hidden; background: #fff; box-shadow: var(--shadow-lg); }
-  .p0 { z-index: 1; margin-block-start: 8px; }
-  .p1 { margin-inline-start: -60px; margin-block-start: 64px; }
-  .one { block-size: auto; padding-block: 1rem 2rem; }
-  .steps { list-style: none; padding: 0; }
-  .n { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; background: #23211D; color: #E8C15A; font: 700 1.2rem var(--font-display); margin-block-end: .9rem; }
-  .steps h3 { margin-block-end: .35rem; }
-  .steps p, .feats p, .card p { color: var(--ink-2); }
-  .inside { background: var(--bg-2); }
-  .feats { list-style: none; padding: 0; display: grid; gap: 1.2rem; }
-  .feats li { display: flex; gap: 1rem; align-items: flex-start; }
-  .feats h3 { margin-block-end: .15rem; }
-  .ico { flex: none; inline-size: 48px; block-size: 48px; border-radius: 14px; display: grid; place-items: center; background: #23211D; color: #E8C15A; }
-  .narrow { max-width: 900px; }
+  .hero { padding-block-start: clamp(1.5rem, 4vw, 3.5rem); border-block-end: 1px solid var(--rule); }
+  .head { display: grid; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+  .ar-line { color: var(--red); font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); font-weight: 700; line-height: var(--lh); text-align: left; margin-block-start: .35rem; }
+  .lead { font-size: var(--step-1); color: var(--ink-2); line-height: var(--lh); max-inline-size: 34rem; margin-block-start: .7rem; }
+  .cta { margin-block-start: 1.4rem; }
+  .phones { display: flex; justify-content: center; align-items: flex-start; block-size: clamp(340px, 88vw, 520px); overflow: hidden; }
+  .phone { inline-size: min(260px, 49vw); flex: none; border: 7px solid light-dark(#1B2A6B, #34416F); border-radius: 30px; overflow: hidden; background: #fff; }
+  .p1 { margin-inline-start: -48px; margin-block-start: 56px; }
+  .p0 { position: relative; z-index: 1; }
+  h2 + .rows { margin-block-start: 1.25rem; }
+  .steps li { display: grid; grid-template: 'n h' auto 'n p' auto / 2rem 1fr; }
+  .steps .lv { grid-area: n; font-size: var(--step-1); line-height: var(--lh-h); }
+  .steps h3 { grid-area: h; }
+  .steps p { grid-area: p; color: var(--ink-2); max-inline-size: 42rem; }
+  .inside { display: grid; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .side { justify-self: center; }
+  dt { font-weight: 700; font-size: var(--step-1); }
+  dd { margin: 0; color: var(--ink-2); }
   .tip { margin-block-start: 1.1rem; color: var(--ink-2); }
-  .qh { margin-block-start: clamp(2.5rem, 6vw, 4rem); }
-  .faq { display: grid; gap: .7rem; }
-  .faq summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 700; }
-  .faq p { padding: 0 1.25rem 1.1rem; }
-  .band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; padding: clamp(1.6rem, 5vw, 3rem); border-radius: var(--radius-lg); background: #23211D; border: 2px solid #C99A1E; color: #FAF7F0; }
-  .band h2 { color: #FAF7F0; font-size: var(--step-3); margin-block-end: .3rem; }
-  @media (min-width: 900px) {
-    .hero .split { grid-template-columns: 1.05fr 1fr; }
-    .rev { grid-template-columns: .7fr 1.2fr; }
+  .faq > details { padding-block: 0; }
+  .faq summary { cursor: pointer; min-block-size: 56px; padding-block: .9rem; font-weight: 700; font-size: var(--step-1); line-height: var(--lh-h); }
+  .faq summary::marker { color: var(--red); }
+  .faq p { padding-block-end: 1.1rem; color: var(--ink-2); max-inline-size: 42rem; }
+  .last { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; }
+  @media (max-width: 559px) { .cta .btn, .last .btn { flex: 1 1 100%; } }
+  @media (min-width: 900px) { .head { grid-template-columns: 1.1fr 1fr; } .inside { grid-template-columns: 1.5fr auto; } }
+  @media (min-width: 1081px) {
+    .steps li { display: flex; align-items: baseline; }
+    .steps .lv { flex: none; margin-inline-end: calc(var(--margin-gap) + .75rem); }
+    .steps h3 { flex: 0 0 15rem; }
   }
 </style>

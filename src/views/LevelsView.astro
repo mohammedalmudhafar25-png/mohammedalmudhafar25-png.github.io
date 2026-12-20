@@ -1,6 +1,5 @@
 ---
 import PageHead from '../components/PageHead.astro';
-import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { levels, LEVEL_ORDER, byLevel, lessonTitle, type Lang } from '../data/catalog';
 import { href } from '../i18n/ui';
@@ -12,39 +11,29 @@ const ar = lang === 'ar';
 const L = (en: string, a: string) => (ar ? a : en);
 ---
 <PageHead
-  eyebrow={L('Levels', 'المستويات')}
-  title={L('Seven steps from A0 to C2', 'سبع خطوات من A0 إلى C2')}
-  lead={L('MYALM levels follow the Common European Framework (CEFR), the international scale used by schools, universities and employers. Each step has its own lessons and speaking goals.', 'تتبع مستويات MYALM الإطار الأوروبي المرجعي (CEFR)، وهو المقياس الدولي الذي تعتمده المدارس والجامعات وأصحاب العمل. لكل خطوة دروسها وأهدافها في التحدث.')}
-  tone="violet"
+  title={L('Seven levels, A0 to C2', 'سبعة مستويات من A0 إلى C2')}
+  lead={L('They follow the Common European Framework (CEFR), the scale most schools, universities and employers use.', 'تتبع الإطار الأوروبي المرجعي (CEFR)، وهو المقياس الذي تعتمده معظم المدارس والجامعات وأصحاب العمل.')}
 >
-  <div class="cluster" style="margin-block-start: 1.6rem">
-    <a class="btn btn-coral" href={lessonUrl('myalm-level-test/')} target="_blank" rel="noopener"><Icon name="gauge" />{L('Take the level test', 'خذ اختبار المستوى')}</a>
-  </div>
+  <a class="btn" style="margin-block-start: 1.4rem" href={lessonUrl('myalm-level-test/')} target="_blank" rel="noopener">{L('Take the level test', 'خذ اختبار المستوى')}</a>
 </PageHead>
 
 <section class="section-sm">
   <div class="container">
-    <ol class="ladder">
-      {LEVEL_ORDER.map((id, i) => {
+    <ol class="rows ladder">
+      {LEVEL_ORDER.map((id) => {
         const list = byLevel(id);
         return (
-          <li class="rung reveal" id={id} style={`--c:${levels[id].color}; --i:${i}`}>
-            <div class="mark" dir="ltr"><span>{id}</span></div>
-            <div class="card body">
-              <div class="head">
-                <h2>{levels[id][lang]}</h2>
-                <a class="count" href={href(lang, '/lessons/') + `?level=${id}`}>{list.length} {L(list.length === 1 ? 'lesson' : 'lessons', 'درس')}<Icon name="arrow" size={16} class="arrow" /></a>
-              </div>
-              <p class="cando"><Icon name="checkCircle" size={20} />{levels[id].canDo[lang]}</p>
-              <p class="focus"><strong>{L('Focus', 'التركيز')}:</strong> {levels[id].focus[lang]}</p>
-              {list.length > 0 && (
-                <ul class="mini">
-                  {list.slice(0, 5).map((l) => <li><a href={href(lang, `/lessons/${l.slug}/`)}>{lessonTitle(l, lang)}</a></li>)}
-                  {list.length > 5 && <li class="more"><a href={href(lang, '/lessons/') + `?level=${id}`}>+{list.length - 5}</a></li>}
-                </ul>
-              )}
-              {list.length === 0 && <p class="soon">{L('Lessons for this level are taught in class and are being added here.', 'تُدرَّس دروس هذا المستوى في الصف وتُضاف هنا تباعًا.')}</p>}
+          <li id={id}>
+            <span class="lv hang">{id}</span>
+            <div class="about">
+              <h2>{levels[id][lang]}</h2>
+              <p>{levels[id].canDo[lang]}</p>
+              <p class="muted">{L('You practise:', 'تتدرّب على:')} {levels[id].focus[lang]}</p>
             </div>
+            <ul>
+              {list.slice(0, 4).map((l) => <li><a href={href(lang, `/lessons/${l.slug}/`)}>{lessonTitle(l, lang)}</a></li>)}
+              {list.length > 4 && <li><a class="all" href={href(lang, '/lessons/') + `?level=${id}`}>{L(`All ${list.length} lessons`, `كل الدروس (${list.length})`)}</a></li>}
+            </ul>
           </li>
         );
       })}
@@ -55,25 +44,22 @@ const L = (en: string, a: string) => (ar ? a : en);
 <CtaBand lang={lang} />
 
 <style>
-  .ladder { list-style: none; padding: 0; display: grid; gap: 1.2rem; position: relative; }
-  .ladder::before { content: ''; position: absolute; inset-block: 2rem; inset-inline-start: 35px; inline-size: 3px; border-radius: 3px; background: linear-gradient(var(--teal), var(--violet), var(--coral), var(--navy)); opacity: .35; }
-  .rung { display: grid; grid-template-columns: 72px 1fr; gap: 1rem; align-items: start; scroll-margin-top: 100px; }
-  .mark { position: relative; z-index: 1; inline-size: 72px; block-size: 72px; border-radius: 22px; display: grid; place-items: center; background: var(--c); color: #fff; font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; box-shadow: 0 10px 24px -10px var(--c); }
-  .body { padding: 1.4rem 1.5rem; border-inline-start: 4px solid var(--c); }
-  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-block-end: .7rem; }
-  .head h2 { font-size: var(--step-2); }
-  .count { display: inline-flex; gap: .3rem; align-items: center; font-weight: 700; color: var(--c); text-decoration: none; }
-  :global(:root[data-theme='dark']) #C2 .count { color: #9FB0FF; }
-  .cando { display: flex; gap: .55rem; font-size: 1.05rem; font-weight: 600; margin-block-end: .5rem; }
-  .cando :global(svg) { color: var(--c); flex: none; margin-block-start: .2rem; }
-  .focus { color: var(--ink-2); font-size: .95rem; }
-  .mini { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; margin-block-start: 1rem; }
-  .mini a { display: inline-block; padding: .3rem .75rem; border-radius: 999px; font-size: .87rem; font-weight: 600; text-decoration: none; background: color-mix(in srgb, var(--c) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 25%, var(--line)); }
-  .mini a:hover { background: var(--c); color: #fff; }
-  .soon { margin-block-start: .8rem; font-size: .92rem; color: var(--ink-3); font-style: italic; }
-  @media (max-width: 560px) {
-    .rung { grid-template-columns: 52px 1fr; gap: .7rem; }
-    .mark { inline-size: 52px; block-size: 52px; border-radius: 16px; font-size: 1.2rem; }
-    .ladder::before { inset-inline-start: 25px; }
+  .ladder > li { display: grid; grid-template: 'lv about' auto 'lv list' auto / 3.25rem 1fr; gap: .25rem 0; padding-block: 1.5rem; scroll-margin-top: 90px; }
+  .lv { grid-area: lv; font-size: var(--step-2); line-height: 1.2; }
+  .about { grid-area: about; }
+  .ladder ul { grid-area: list; }
+  h2 { font-size: var(--step-2); }
+  .about { display: grid; gap: .35rem; align-content: start; max-inline-size: 34rem; }
+  ul { list-style: none; padding: 0; margin-block-start: .4rem; }
+  ul a { display: flex; align-items: center; min-block-size: 44px; text-decoration-color: var(--rule); line-height: var(--lh-h); }
+  ul a:hover { text-decoration-color: var(--red); }
+  .all { font-weight: 700; }
+  @media (min-width: 760px) { .ladder > li { grid-template: 'lv about list' auto / 4rem 1.2fr 1fr; column-gap: 1rem; } ul { margin: 0; } }
+  @media (min-width: 1081px) {
+    ul a { min-block-size: 36px; }
+    .ladder > li { display: flex; gap: 0; }
+    .lv { flex: none; margin-inline-end: calc(var(--margin-gap) + .75rem); font-size: var(--step-2); line-height: 1.2; }
+    .about { flex: 1.2; max-inline-size: none; padding-inline-end: 3rem; }
+    .ladder ul { flex: 1; }
   }
 </style>

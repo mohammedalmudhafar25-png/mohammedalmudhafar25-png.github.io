@@ -2,7 +2,7 @@
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import { courses, levels, LEVEL_ORDER, type Lang } from '../data/catalog';
-import { CONTACT } from '../config';
+import { CONTACT, lessonUrl } from '../config';
 import { useT } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -13,37 +13,36 @@ const L = (en: string, a: string) => (ar ? a : en);
 const hasChannel = !!(CONTACT.whatsapp || CONTACT.email);
 ---
 <PageHead
-  eyebrow={L('Contact', 'تواصل')}
-  title={L('Let’s talk about your English', 'لنتحدث عن إنجليزيتك')}
-  lead={L('Tell me a little about what you need and I’ll get back to you with the right class or plan.', 'أخبرني قليلًا عمّا تحتاجه وسأعود إليك بالصف أو الخطة المناسبة.')}
-  tone="coral"
+  title={L('Contact', 'تواصل')}
+  lead={hasChannel
+    ? L('Tell me what you need and I’ll suggest a class or a plan.', 'أخبرني بما تحتاجه وسأقترح عليك صفًا أو خطة.')
+    : L('Write what you need, copy the message, and send it to me in your class group or give it to me in class.', 'اكتب ما تحتاجه، وانسخ الرسالة، ثم أرسلها إليّ في مجموعة الصف أو سلّمها لي في الصف.')}
 />
 
 <section class="section-sm">
-  <div class="container split contact">
-    <form class="card card-pad enquiry" data-enquiry data-wa={CONTACT.whatsapp} data-email={CONTACT.email} data-lang={lang}>
-      <h2>{L('Build your message', 'اكتب رسالتك')}</h2>
+  <div class="container contact">
+    <form class="enquiry" data-enquiry data-wa={CONTACT.whatsapp} data-email={CONTACT.email} data-lang={lang}>
       <label>
         <span>{L('Your name', 'اسمك')}</span>
-        <input class="field plain" name="name" autocomplete="name" required />
+        <input class="field" name="name" autocomplete="name" required />
       </label>
       <label>
         <span>{L('I’m interested in', 'أنا مهتم بـ')}</span>
-        <select class="field plain" name="course">
+        <select class="field" name="course">
           {courses.map((c) => <option value={c[lang].name}>{c[lang].name}</option>)}
         </select>
       </label>
       <div class="two">
         <label>
           <span>{L('My level (if known)', 'مستواي (إن كنت أعرفه)')}</span>
-          <select class="field plain" name="level">
+          <select class="field" name="level">
             <option value="">{L('Not sure yet', 'لست متأكدًا بعد')}</option>
-            {LEVEL_ORDER.map((id) => <option value={id}>{id} · {levels[id][lang]}</option>)}
+            {LEVEL_ORDER.map((id) => <option value={id}>{id} {levels[id][lang]}</option>)}
           </select>
         </label>
         <label>
           <span>{L('Format', 'الطريقة')}</span>
-          <select class="field plain" name="format">
+          <select class="field" name="format">
             <option>{L('Group class', 'صف جماعي')}</option>
             <option>{L('Private lessons', 'دروس خاصة')}</option>
             <option>{L('Company programme', 'برنامج للشركة')}</option>
@@ -52,45 +51,30 @@ const hasChannel = !!(CONTACT.whatsapp || CONTACT.email);
       </div>
       <label>
         <span>{L('Anything else? (optional)', 'أي شيء آخر؟ (اختياري)')}</span>
-        <textarea class="field plain" name="note" rows="3"></textarea>
+        <textarea class="field" name="note" rows="3"></textarea>
       </label>
       <div class="cluster">
-        {CONTACT.whatsapp && <button class="btn btn-whatsapp" type="submit" name="via" value="wa"><Icon name="whatsapp" />{t('cta.whatsapp')}</button>}
-        {CONTACT.email && <button class="btn btn-ghost" type="submit" name="via" value="email"><Icon name="mail" />{t('cta.email')}</button>}
-        <button class="btn btn-ghost" type="submit" name="via" value="copy"><Icon name="clipboard" /><span data-copy-label>{L('Copy message', 'انسخ الرسالة')}</span></button>
+        {CONTACT.whatsapp && <button class="btn" type="submit" name="via" value="wa"><Icon name="whatsapp" />{t('cta.whatsapp')}</button>}
+        {CONTACT.email && <button class="btn btn-line" type="submit" name="via" value="email">{t('cta.email')}</button>}
+        <button class={`btn ${hasChannel ? 'btn-line' : ''}`} type="submit" name="via" value="copy"><span data-copy-label aria-live="polite">{L('Copy message', 'انسخ الرسالة')}</span></button>
       </div>
-      <p class="hint muted">{L('Nothing is sent from this page: it opens your own WhatsApp or email app with the message ready.', 'لا يُرسل شيء من هذه الصفحة: تُفتح رسالة جاهزة في تطبيق واتساب أو البريد لديك.')}</p>
+      <p class="muted">{hasChannel
+        ? L('This page sends nothing by itself. It opens WhatsApp or your email app with the message ready.', 'لا ترسل هذه الصفحة شيئًا بنفسها، بل تفتح واتساب أو تطبيق البريد والرسالة جاهزة.')
+        : L('This page sends nothing by itself.', 'لا ترسل هذه الصفحة شيئًا بنفسها.')}</p>
     </form>
 
-    <aside class="stack side" style="--gap: 1rem">
-      {CONTACT.whatsapp && (
-        <a class="card card-pad ch" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener" style="--c:#1FAF54">
-          <span class="ico"><Icon name="whatsapp" size={26} /></span>
-          <span><strong>WhatsApp</strong><span dir="ltr">+{CONTACT.whatsapp}</span></span>
-        </a>
+    <aside>
+      {(hasChannel || CONTACT.location || CONTACT.socials.length > 0) && (
+        <dl class="rows">
+          {CONTACT.whatsapp && <div><dt>WhatsApp</dt><dd><a class="link" dir="ltr" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">+{CONTACT.whatsapp}</a></dd></div>}
+          {CONTACT.email && <div><dt>{L('Email', 'البريد الإلكتروني')}</dt><dd><a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>}
+          {CONTACT.location && <div><dt>{L('Where', 'الموقع')}</dt><dd>{CONTACT.location}</dd></div>}
+          {CONTACT.socials.map((x) => <div><dt>{x.label}</dt><dd><a class="link" href={x.url} target="_blank" rel="noopener">{x.label}</a></dd></div>)}
+        </dl>
       )}
-      {CONTACT.email && (
-        <a class="card card-pad ch" href={`mailto:${CONTACT.email}`} style="--c:var(--violet)">
-          <span class="ico"><Icon name="mail" size={26} /></span>
-          <span><strong>Email</strong><span>{CONTACT.email}</span></span>
-        </a>
-      )}
-      {CONTACT.location && (
-        <div class="card card-pad ch" style="--c:var(--coral)">
-          <span class="ico"><Icon name="location" size={26} /></span>
-          <span><strong>{L('Location', 'الموقع')}</strong><span>{CONTACT.location}</span></span>
-        </div>
-      )}
-      {!hasChannel && (
-        <div class="card card-pad ch" style="--c:var(--gold)">
-          <span class="ico"><Icon name="chat" size={26} /></span>
-          <span><strong>{L('Ask in class', 'اسأل في الصف')}</strong><span>{L('Already a student? Ask Mr. Mohammed in class or in your class group, and paste the message you built here.', 'هل أنت طالب بالفعل؟ اسأل الأستاذ محمد في الصف أو في مجموعة الصف، والصق الرسالة التي كتبتها هنا.')}</span></span>
-        </div>
-      )}
-      <div class="card card-pad ch" style="--c:var(--teal)">
-        <span class="ico"><Icon name="gauge" size={26} /></span>
-        <span><strong>{L('Tip', 'نصيحة')}</strong><span>{L('Take the free level test first and add your result to the message.', 'خذ اختبار المستوى المجاني أولًا وأضف نتيجتك إلى الرسالة.')}</span></span>
-      </div>
+      <h2>{L('Do you know your level?', 'هل تعرف مستواك؟')}</h2>
+      <p class="muted">{L('The level test is free and takes about 15 minutes. Add your result to the message.', 'اختبار المستوى مجاني ويستغرق نحو 15 دقيقة. أضف نتيجتك إلى الرسالة.')}</p>
+      <a class="link" href={lessonUrl('myalm-level-test/')} target="_blank" rel="noopener">{L('Take the level test', 'خذ اختبار المستوى')}</a>
     </aside>
   </div>
 </section>
@@ -117,7 +101,7 @@ const hasChannel = !!(CONTACT.whatsapp || CONTACT.email);
       else {
         const label = form.querySelector<HTMLElement>('[data-copy-label]')!;
         const old = label.textContent;
-        try { await navigator.clipboard.writeText(text); label.textContent = ar ? 'تم النسخ ✓' : 'Copied ✓'; }
+        try { await navigator.clipboard.writeText(text); label.textContent = ar ? 'تم النسخ' : 'Copied'; }
         catch { label.textContent = ar ? 'تعذّر النسخ' : 'Could not copy'; }
         setTimeout(() => (label.textContent = old), 2200);
       }
@@ -127,21 +111,18 @@ const hasChannel = !!(CONTACT.whatsapp || CONTACT.email);
 </script>
 
 <style>
-  .contact { align-items: start; }
-  .enquiry { display: grid; gap: 1rem; }
-  .enquiry h2 { font-size: var(--step-2); }
-  label { display: grid; gap: .35rem; }
-  label > span { font-weight: 700; font-size: .92rem; }
-  .field.plain { padding-inline: 1rem; }
-  :global([dir='rtl']) .field.plain { padding-inline: 1rem; }
-  textarea.field { resize: vertical; min-block-size: 90px; }
-  .two { display: grid; gap: 1rem; }
+  .contact { display: grid; gap: 2.5rem clamp(2rem, 6vw, 6rem); }
+  @media (min-width: 900px) { .contact { grid-template-columns: 1.5fr 1fr; } }
+  .enquiry { display: grid; gap: 1.1rem; max-inline-size: 40rem; }
+  label { display: grid; gap: .3rem; }
+  label > span { font-weight: 700; }
+  textarea.field { resize: vertical; min-block-size: 110px; }
+  .two { display: grid; gap: 1.1rem; }
   @media (min-width: 560px) { .two { grid-template-columns: 1fr 1fr; } }
-  .hint { font-size: .85rem; }
-  .ch { display: flex; gap: 1rem; align-items: flex-start; text-decoration: none; transition: transform .2s, border-color .2s; }
-  a.ch:hover { border-color: var(--c); }
-  .ch .ico { flex: none; inline-size: 52px; block-size: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: var(--c); }
-  .ch > span:last-child { display: grid; gap: .15rem; }
-  .ch strong { font-size: 1.05rem; }
-  .ch > span:last-child > span { color: var(--ink-2); font-size: .95rem; }
+  @media (max-width: 559px) { .btn { inline-size: 100%; } }
+  aside { display: grid; gap: .4rem; align-content: start; }
+  aside h2 { font-size: var(--step-2); }
+  dl { margin-block-end: 1.5rem; }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
 </style>

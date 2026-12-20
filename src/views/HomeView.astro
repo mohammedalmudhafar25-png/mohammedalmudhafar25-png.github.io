@@ -1,9 +1,8 @@
 ---
-import Icon from '../components/Icon.astro';
 import LessonCard from '../components/LessonCard.astro';
 import PenSheet from '../components/PenSheet.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { lessons, levels, LEVEL_ORDER, byLevel, courses, tools, type Lang } from '../data/catalog';
+import { lessons, levels, types, LEVEL_ORDER, byLevel, courses, lessonTitle, lessonSummary, levelRange, type Lang } from '../data/catalog';
 import { useT, href } from '../i18n/ui';
 import { lessonUrl } from '../config';
 
@@ -11,84 +10,61 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const ar = lang === 'ar';
-const featured = lessons.filter((l) => l.featured).slice(0, 6);
 const L = (en: string, a: string) => (ar ? a : en);
+const [lead, ...more] = lessons.filter((l) => l.featured).slice(0, 5);
 
 const steps = [
-  { icon: 'headphones', color: 'var(--teal)', en: ['Listen', 'Native British and American voices for every line, at the pace you choose: slow, mid or normal.'], ar: ['استمع', 'أصوات بريطانية وأمريكية أصلية لكل جملة، بالسرعة التي تختارها: بطيئة أو متوسطة أو عادية.'] },
-  { icon: 'mic', color: 'var(--coral)', en: ['Speak', 'Say it out loud and the lesson listens. Shadow real speakers, dub film scenes and record yourself.'], ar: ['تحدّث', 'قلها بصوت عالٍ والدرس يستمع إليك. قلّد المتحدثين الحقيقيين، وادبلج مشاهد الأفلام، وسجّل صوتك.'] },
-  { icon: 'puzzle', color: 'var(--violet)', en: ['Play', 'Games, missions and class challenges with instant feedback, stars and team scoreboards.'], ar: ['العب', 'ألعاب ومهمات وتحديات صفية مع تقييم فوري ونجوم ولوحة نقاط للفرق.'] },
-  { icon: 'pen', color: 'var(--gold)', en: ['Write', 'Type your answer and watch every letter turn green or red as you go, with hints when you need them.'], ar: ['اكتب', 'اكتب إجابتك وشاهد كل حرف يتلون بالأخضر أو الأحمر أثناء الكتابة، مع تلميحات عند الحاجة.'] },
-];
-
-const perks = [
-  { icon: 'device', en: ['Phone, tablet or projector', 'Every lesson adapts to any screen, from a student phone to the classroom projector.'], ar: ['هاتف أو جهاز لوحي أو عارض', 'كل درس يتكيّف مع أي شاشة، من هاتف الطالب إلى عارض الصف.'] },
-  { icon: 'wifiOff', en: ['Works offline', 'Install a lesson from the browser once and keep using it without internet.'], ar: ['يعمل دون إنترنت', 'ثبّت الدرس من المتصفح مرة واحدة واستخدمه دون اتصال.'] },
-  { icon: 'translate', en: ['Arabic support', 'Short Arabic help on every screen that you can switch on or off.'], ar: ['دعم باللغة العربية', 'مساعدة عربية قصيرة في كل شاشة يمكنك تشغيلها أو إيقافها.'] },
-  { icon: 'users', en: ['Solo, pairs or teams', 'Practise alone at home or play as a class with turns, timers and points.'], ar: ['فردي أو ثنائي أو فرق', 'تدرّب وحدك في البيت أو العب مع الصف بالأدوار والمؤقت والنقاط.'] },
+  { en: ['Listen', 'Every line is recorded in British and American English. Choose slow, mid or normal speed.'], ar: ['استمع', 'كل جملة مسجّلة بالإنجليزية البريطانية والأمريكية. اختر السرعة: بطيئة أو متوسطة أو عادية.'] },
+  { en: ['Speak', 'Say the line and the lesson listens. You can dub a film scene or record yourself.'], ar: ['تحدّث', 'قل الجملة والدرس يستمع إليك. يمكنك دبلجة مشهد من فيلم أو تسجيل صوتك.'] },
+  { en: ['Play', 'Use the new words in games, alone or in teams.'], ar: ['العب', 'استخدم الكلمات الجديدة في ألعاب، وحدك أو ضمن فريق.'] },
+  { en: ['Write', 'Type your answer. Each letter turns green or red as you go.'], ar: ['اكتب', 'اكتب إجابتك. كل حرف يصبح أخضر أو أحمر أثناء الكتابة.'] },
 ];
 ---
-<!-- HERO -->
 <section class="hero">
-  <div class="container split">
-    <div class="hero-copy">
-      <h1 class="display">{L('Speak English from the very first lesson', 'تحدّث الإنجليزية من الدرس الأول')}</h1>
-      {!ar && <p class="ar-line" lang="ar" dir="rtl">تعلّم الإنجليزية بالاستماع والتحدث، خطوة بخطوة</p>}
-      <p class="lead">
-        {ar
-          ? <>قصص ومشاهد أفلام وألعاب صفية تفاعلية أعدّها الأستاذ محمد يحيى المظفر، من المبتدئ تمامًا (<bdi dir="ltr">A0</bdi>) حتى الإتقان (<bdi dir="ltr">C2</bdi>).</>
-          : <>Interactive stories, film scenes and class games built by Mr. Mohammed Yahya <span class="nb">Al-Mudhafar</span>, from complete beginner (A0) to mastery (C2).</>}
-      </p>
-      <div class="cluster cta">
-        <a class="btn btn-coral" href={lessonUrl('myalm-level-test/')} target="_blank" rel="noopener" data-open="myalm-level-test">
-          <Icon name="gauge" />{t('cta.levelTest')}
-        </a>
-        <a class="btn btn-ghost" href={href(lang, '/lessons/')}>{t('cta.browse')}<Icon name="arrow" class="arrow" /></a>
-      </div>
-      <p class="facts">
-        {ar ? <><bdi>{lessons.length}</bdi> درسًا تفاعليًا بأصوات بريطانية وأمريكية</> : <>{lessons.length} interactive lessons, in British and American voices</>}
-      </p>
+  <div class="container copy">
+    <h1>{L('Speak English from the very first lesson', 'تحدّث الإنجليزية من الدرس الأول')}</h1>
+    {!ar && <p class="ar-line" lang="ar" dir="rtl">تحدّث الإنجليزية من الدرس الأول</p>}
+    <p class="lead">
+      {ar
+        ? <>قصص ومشاهد أفلام وألعاب صفية من إعداد الأستاذ محمد يحيى المظفر، من <bdi dir="ltr">A0</bdi> إلى <bdi dir="ltr">C2</bdi>.</>
+        : <>Stories, film scenes and class games by <span class="nb">Mr. Mohammed</span> Yahya <span class="nb">Al-Mudhafar</span>, from A0 to C2.</>}
+    </p>
+    <div class="cluster cta">
+      <a class="btn" href={lessonUrl('myalm-level-test/')} target="_blank" rel="noopener" data-open="myalm-level-test">{t('cta.levelTest')}</a>
+      <a class="btn btn-line" href={href(lang, '/lessons/')}>{t('cta.browse')}</a>
     </div>
-    <PenSheet lang={lang} />
   </div>
+  <PenSheet lang={lang} />
 </section>
 
-<!-- HOW IT WORKS -->
 <section class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">{L('How a lesson works', 'كيف يعمل الدرس')}</p>
-      <h2>{L('Every activity trains your ears and your voice', 'كل نشاط يدرّب أذنك وصوتك')}</h2>
-      <p>{L('No long grammar lectures. You hear real English, say it, play with it and write it, with feedback on every answer.', 'بلا محاضرات قواعد طويلة. تسمع الإنجليزية الحقيقية، وتنطقها، وتلعب بها، وتكتبها، مع تقييم لكل إجابة.')}</p>
+  <div class="container split">
+    <div class="section-head">
+      <h2>{L('What you do in a lesson', 'ماذا تفعل في الدرس')}</h2>
+      <p>{L('Lessons open on a phone, a tablet or the classroom projector. Install one and it works without internet. Short Arabic help is there when you want it.', 'تعمل الدروس على الهاتف أو الجهاز اللوحي أو شاشة الصف. ثبّت الدرس وسيعمل دون إنترنت. والمساعدة بالعربية موجودة عندما تريدها.')}</p>
     </div>
-    <ol class="steps">
-      {steps.map((s) => (
-        <li class="step reveal" style={`--c:${s.color}`}>
-          <span class="ico"><Icon name={s.icon} size={28} /></span>
-          <div><h3>{ar ? s.ar[0] : s.en[0]}</h3><p>{ar ? s.ar[1] : s.en[1]}</p></div>
-        </li>
-      ))}
+    <ol class="rows steps">
+      {steps.map((s) => <li><h3>{s[lang][0]}</h3><p>{s[lang][1]}</p></li>)}
     </ol>
   </div>
 </section>
 
-<!-- LEVEL PATH -->
-<section class="section path-section">
+<section class="section">
   <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">{L('Your path', 'مسارك')}</p>
-      <h2>{L('From your first “hello” to fluent debate', 'من أول «مرحبًا» حتى النقاش بطلاقة')}</h2>
-      <p>{L('Pick your level to see the lessons made for it. Not sure where you are? The level test tells you in about 15 minutes.', 'اختر مستواك لترى الدروس المخصصة له. لست متأكدًا؟ اختبار المستوى يخبرك في نحو 15 دقيقة.')}</p>
+    <div class="section-head">
+      <h2>{L('Choose your level', 'اختر مستواك')}</h2>
+      <p>{L('Not sure? ', 'لست متأكدًا؟ ')}<a href={lessonUrl('myalm-level-test/')} target="_blank" rel="noopener" data-open="myalm-level-test">{L('The level test', 'اختبار المستوى')}</a>{L(' takes about 15 minutes.', ' يستغرق نحو 15 دقيقة.')}</p>
     </div>
-    <ol class="path reveal">
-      {LEVEL_ORDER.map((id, i) => {
+    <ol class="rows levels">
+      {LEVEL_ORDER.map((id) => {
         const n = byLevel(id).length;
         return (
-          <li style={`--c:${levels[id].color};--up:${i}`}>
+          <li>
             <a href={href(lang, '/lessons/') + `?level=${id}`}>
-              <span class="code" dir="ltr">{id}</span>
-              <span class="name">{levels[id][lang]}</span>
-              <span class="n">{n} {L(n === 1 ? 'lesson' : 'lessons', 'درس')}</span>
+              <span class="lv hang">{id}</span>
+              <strong>{levels[id][lang]}</strong>
+              <span class="can">{levels[id].canDo[lang]}</span>
+              <span class="n"><bdi>{n}</bdi> {L(n === 1 ? 'lesson' : 'lessons', 'درس')}</span>
             </a>
           </li>
         );
@@ -97,73 +73,47 @@ const perks = [
   </div>
 </section>
 
-<!-- FEATURED -->
 <section class="section">
   <div class="container">
-    <div class="head-row reveal">
-      <div class="section-head">
-        <p class="eyebrow">{L('Student favourites', 'المفضّلة لدى الطلاب')}</p>
-        <h2>{L('Start with one of these', 'ابدأ بأحد هذه الدروس')}</h2>
+    <div class="section-head head-row">
+      <h2>{L('Try a lesson', 'جرّب درسًا')}</h2>
+      <a class="link" href={href(lang, '/lessons/')}>{L(`See all ${lessons.length} lessons`, `شاهد كل الدروس (${lessons.length})`)}</a>
+    </div>
+    <div class="try">
+      <article class="first">
+        <a class="pic" href={lead.url} target="_blank" rel="noopener" data-open={lead.slug} tabindex="-1" aria-hidden="true"><img src={lead.cover} alt="" width="800" height="500" loading="lazy" /></a>
+        <h3><a href={href(lang, `/lessons/${lead.slug}/`)}>{lessonTitle(lead, lang)}</a></h3>
+        <p class="what"><span class="lv">{levelRange(lead)}</span> {types[lead.type][lang]}</p>
+        <p>{lessonSummary(lead, lang)}</p>
+        <a class="btn" href={lead.url} target="_blank" rel="noopener" data-open={lead.slug}>{t('cta.open')}</a>
+      </article>
+      <div class="others">
+        {more.map((l) => <LessonCard lesson={l} lang={lang} brief />)}
       </div>
-      <a class="btn btn-ghost" href={href(lang, '/lessons/')}>{t('cta.all')}<Icon name="arrow" class="arrow" /></a>
-    </div>
-    <div class="grid" style="--min: 300px">
-      {featured.map((l) => <LessonCard lesson={l} lang={lang} />)}
     </div>
   </div>
 </section>
 
-<!-- FIND YOUR LEVEL -->
-<section class="section-sm">
-  <div class="container">
-    <div class="tools-band reveal">
-      {tools.student.map((tool) => (
-        <a class="tool" {...('page' in tool && tool.page ? { href: href(lang, tool.page as string) } : { href: lessonUrl(tool.path), target: '_blank', rel: 'noopener', 'data-open': tool.id })} style={`--c:${tool.color}`}>
-          <span class="ico"><Icon name={tool.icon} size={30} /></span>
-          <span class="txt">
-            <strong>{tool[lang].name}</strong>
-            <span>{tool[lang].text}</span>
-          </span>
-          <Icon name={'page' in tool && tool.page ? 'arrow' : 'external'} size={20} class={'page' in tool && tool.page ? 'go arrow' : 'go'} />
-        </a>
-      ))}
+<section class="section">
+  <div class="container planner">
+    <div>
+      <h2>{L('Plan your week at home', 'خطّط لأسبوعك في البيت')}</h2>
+      <p>{L('The Study Planner gives you seven days of practice for your level: which lesson to open, what to watch and what to say. It is free and needs no account.', 'يعطيك مخطط الدراسة سبعة أيام من التدريب لمستواك: أي درس تفتح، وماذا تشاهد، وماذا تقول. مجاني ولا يحتاج إلى حساب.')}</p>
+      <a class="btn btn-line" href={href(lang, '/planner/')}>{L('See the Study Planner', 'شاهد مخطط الدراسة')}</a>
     </div>
+    <div class="phone"><img src={`/planner/plan-${lang}.webp`} alt={L('The seven-day plan at level A2 on a phone', 'خطة الأيام السبعة بمستوى A2 على الهاتف')} width="600" height="1231" loading="lazy" /></div>
   </div>
 </section>
 
-<!-- COURSES -->
 <section class="section">
   <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">{L('Programmes', 'البرامج')}</p>
-      <h2>{L('English for every goal', 'إنجليزية لكل هدف')}</h2>
-      <p>{L('General conversation, work, exams or industry: the same hands-on method, shaped around what you need.', 'محادثة عامة أو عمل أو اختبارات أو قطاع مهني: الطريقة العملية نفسها، مصمّمة حسب احتياجك.')}</p>
+    <div class="section-head">
+      <h2>{L('Courses', 'الدورات')}</h2>
+      <p>{L('Taught by Mr. Mohammed in groups, one to one, or for companies.', 'يدرّسها الأستاذ محمد في مجموعات أو دروس فردية أو للشركات.')}</p>
     </div>
-    <div class="courses">
+    <ul class="courses">
       {courses.map((c) => (
-        <a class="course" href={href(lang, '/courses/') + `#${c.id}`} style={`--c:${c.color}`}>
-          <span class="ico"><Icon name={c.icon} size={26} /></span>
-          <span class="what"><h3>{c[lang].name}</h3><span class="lv" dir="ltr">{c.levels}</span></span>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
-
-<!-- PERKS -->
-<section class="section perks-section">
-  <div class="container split">
-    <div class="section-head reveal">
-      <p class="eyebrow">{L('Made for real classrooms', 'صُمّم للصفوف الحقيقية')}</p>
-      <h2>{L('Learn anywhere, teach any group', 'تعلّم في أي مكان، ودرّس أي مجموعة')}</h2>
-      <p>{L('Lessons are used live in class and in private sessions, then sent to students to practise at home.', 'تُستخدم الدروس مباشرة في الصف وفي الدروس الخاصة، ثم تُرسل للطلاب للتدرّب في البيت.')}</p>
-    </div>
-    <ul class="perks">
-      {perks.map((p) => (
-        <li class="reveal">
-          <span class="ico"><Icon name={p.icon} size={24} /></span>
-          <div><h3>{ar ? p.ar[0] : p.en[0]}</h3><p>{ar ? p.ar[1] : p.en[1]}</p></div>
-        </li>
+        <li><a href={href(lang, '/courses/') + `#${c.id}`}><strong>{c[lang].name}</strong><span class="lv">{c.levels}</span></a></li>
       ))}
     </ul>
   </div>
@@ -172,94 +122,61 @@ const perks = [
 <CtaBand lang={lang} />
 
 <style>
-  /* HERO */
-  .hero { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 5rem); }
-  .hero h1 { font-size: var(--step-4); line-height: 1.06; margin-block-end: .7rem; }
-  :lang(ar) .hero h1 { line-height: 1.35; }
-  .ar-line { font-family: var(--font-ar); font-size: var(--step-1); color: var(--label); font-weight: 600; margin-block-end: .9rem; text-align: left; }
-  .lead { font-size: var(--step-1); color: var(--ink-2); line-height: 1.5; max-width: 48ch; }
+  .hero { position: relative; padding-block-start: clamp(1.25rem, 4vw, 2rem); }
+  .copy { position: relative; z-index: 2; }
+  .ar-line { font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); font-weight: 700; line-height: var(--lh); text-align: left; margin-block-start: .35rem; color: var(--red); }
+  .lead { font-size: var(--step-1); color: var(--ink-2); line-height: var(--lh); max-inline-size: 33rem; margin-block-start: .6rem; }
   .nb { white-space: nowrap; }
-  .cta { margin-block: 1.6rem 1.2rem; }
-  .facts { color: var(--ink-2); font-weight: 600; }
-  @media (max-width: 899px) {
-    .hero .split { gap: 1.8rem; }
-    .lead { font-size: 1.06rem; }
-    .cta { margin-block: 1.2rem .9rem; }
-    .cta .btn { flex: 1 1 auto; }
+  .cta { margin-block-start: 1.25rem; }
+  @media (max-width: 559px) { .cta .btn { flex: 1 1 auto; padding-inline: 1rem; } }
+  @media (min-width: 1240px) {
+    .hero { block-size: 700px; padding-block-start: 1.9rem; }
+    .copy > * { max-inline-size: 31rem; }
   }
 
-  .ico { inline-size: 54px; block-size: 54px; border-radius: 14px; display: grid; place-items: center; flex: none; color: light-dark(var(--c), color-mix(in srgb, var(--c) 40%, #EEF0F8)); background: light-dark(color-mix(in srgb, var(--c) 14%, #fff), color-mix(in srgb, var(--c) 35%, #19213F)); }
+  .steps li { display: grid; gap: .2rem 1.5rem; }
+  .steps p { color: var(--ink-2); }
+  @media (min-width: 560px) { .steps li { grid-template-columns: 7rem 1fr; align-items: baseline; } }
 
-  /* STEPS: one line of practice, left to right */
-  .steps { list-style: none; padding: 0; display: grid; gap: 2rem; grid-template-columns: repeat(4, 1fr); }
-  .step { display: grid; align-content: start; gap: 1rem; padding-block-start: 1.4rem; border-block-start: 3px solid var(--c); }
-  .step h3 { margin-block-end: .35rem; }
-  .step p { color: var(--ink-2); }
-  @media (max-width: 899px) {
-    .steps { grid-template-columns: 1fr; gap: 0; }
-    .step { grid-template-columns: auto 1fr; padding-block: 1.2rem; border-block-start: 1px solid var(--line); }
-  }
-  @media (min-width: 600px) and (max-width: 899px) { .steps { grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
-
-  /* PATH: each level stands a step higher */
-  .path-section { background: var(--bg-2); }
-  .path { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: .6rem; align-items: end; }
-  .path a {
-    display: flex; flex-direction: column; gap: .15rem; text-decoration: none;
-    min-block-size: calc(9rem + var(--up) * 1.5rem); padding: 1rem;
-    border-radius: 12px 12px 0 0; background: var(--surface); border: 1px solid var(--line); border-block-start: 5px solid light-dark(var(--c), color-mix(in srgb, var(--c) 75%, #EEF0F8)); border-block-end: 0;
-    transition: border-color .2s;
-  }
-  .path a:hover { border-color: var(--c); }
-  .path-section { padding-block-end: 0; }
-  .path .code { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: light-dark(color-mix(in srgb, var(--c) 78%, #141A33), color-mix(in srgb, var(--c) 45%, #EEF0F8)); line-height: 1.15; }
-  :global([dir='rtl']) .path .code { text-align: end; }
-  .path .name { font-weight: 700; font-size: .95rem; }
-  .path .n { font-size: .88rem; color: var(--ink-2); }
-  @media (max-width: 899px) {
-    .path-section { padding-block-end: clamp(3rem, 7vw, 6rem); }
-    .path { grid-template-columns: 1fr; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-    .path a { flex-direction: row; align-items: center; gap: .9rem; min-block-size: 56px; padding: .5rem 1rem; border: 0; border-radius: 0; border-inline-start: 5px solid var(--c); }
-    .path li + li a { border-block-start: 1px solid var(--line); }
-    .path .code { font-size: 1.4rem; min-inline-size: 2.6rem; }
-    .path .n { margin-inline-start: auto; }
+  .levels li { padding: 0; }
+  .levels a { position: relative; display: grid; grid-template: 'lv name n' auto 'lv can can' auto / 2.6rem 1fr auto; column-gap: .75rem; align-items: baseline; padding-block: .8rem; text-decoration: none; min-block-size: 44px; }
+  .levels .lv { grid-area: lv; font-size: var(--step-2); line-height: 1.2; }
+  .levels strong { grid-area: name; font-size: var(--step-1); }
+  .levels .can { grid-area: can; color: var(--ink-2); line-height: var(--lh); }
+  .levels .n { grid-area: n; color: var(--ink-2); white-space: nowrap; }
+  .levels a:hover strong { text-decoration: underline; text-decoration-color: var(--red); }
+  @media (min-width: 1081px) {
+    .levels a { display: flex; gap: 0; }
+    .levels a > .lv { flex: none; margin-inline-end: calc(var(--margin-gap) + .75rem); transition: color .15s; }
+    .levels a:hover .lv { color: var(--red); }
+    .levels strong { flex: 0 0 15rem; }
+    .levels .can { flex: 1; padding-inline-end: 2rem; }
   }
 
-  /* FEATURED */
-  .head-row { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-block-end: clamp(1.5rem, 3vw, 2.5rem); }
-  .head-row .section-head { margin: 0; }
+  .head-row { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; flex-wrap: wrap; max-inline-size: none; }
+  .try { display: grid; gap: 1.5rem clamp(1.5rem, 4vw, 4rem); }
+  .first .pic { display: block; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; margin-block-end: 1rem; }
+  .first h3 { font-size: var(--step-2); }
+  .first h3 a { text-decoration: none; }
+  .first h3 a:hover { text-decoration: underline; text-decoration-color: var(--red); }
+  .first p { color: var(--ink-2); }
+  .first .what { color: var(--ink); margin-block: .1rem .4rem; }
+  .first .what .lv { display: inline-block; margin-inline-end: .6rem; }
+  .first .btn { margin-block-start: 1rem; }
+  .others > :global(:last-child) { border-block-end: 1px solid var(--rule); }
+  @media (min-width: 960px) { .try { grid-template-columns: 1.15fr 1fr; align-items: start; } }
 
-  /* TOOLS */
-  .tools-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1rem; }
-  .tool {
-    display: flex; gap: 1.1rem; align-items: flex-start; padding: 1.5rem; text-decoration: none;
-    border-radius: var(--radius); border: 1px solid var(--line); background: color-mix(in srgb, var(--c) 9%, var(--surface)); transition: border-color .2s;
-  }
-  .tool:hover { border-color: var(--c); }
-  .tool .ico { background: var(--c); color: #fff; }
-  .tool .txt { display: grid; gap: .3rem; flex: 1; }
-  .tool strong { font-size: 1.2rem; }
-  .tool .txt span { color: var(--ink-2); line-height: 1.5; }
-  .tool :global(.go) { flex: none; color: var(--ink-3); }
-  :global([dir='rtl']) .tool :global(.go.arrow) { transform: scaleX(-1); }
+  .planner { display: grid; gap: 1.5rem; }
+  .planner p { color: var(--ink-2); font-size: var(--step-1); line-height: var(--lh); margin-block: .6rem 1.25rem; max-inline-size: 34rem; }
+  .phone { justify-self: center; inline-size: min(17rem, 70vw); block-size: 19rem; overflow: hidden; border: 7px solid light-dark(#1B2A6B, #34416F); border-block-end: 0; border-radius: 28px 28px 0 0; }
+  @media (min-width: 760px) { .planner { grid-template-columns: 1fr auto; align-items: center; gap: 3rem; } .phone { margin-inline-end: clamp(0rem, 8vw, 7rem); } }
+  .planner .phone { margin-block-end: 0; border-block-end: 1px solid var(--rule); }
 
-  /* COURSES */
-  .courses { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2rem; }
-  .course { display: flex; gap: 1rem; align-items: center; padding-block: 1.1rem; text-decoration: none; border-block-start: 1px solid var(--line); }
-  .course:hover h3 { text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: .25em; }
-  .course h3 { font-size: 1.08rem; }
-  .course .lv { display: block; font-size: .9rem; color: var(--ink-2); }
-  :global([dir='rtl']) .course .lv { text-align: end; }
-  @media (max-width: 899px) { .courses { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 599px) { .courses { grid-template-columns: 1fr; } }
-
-  /* PERKS */
-  .perks-section { background: var(--bg-2); }
-  .perks-section .split { align-items: start; }
-  .perks { list-style: none; padding: 0; }
-  .perks li { display: flex; gap: 1rem; padding-block: 1.2rem; }
-  .perks li + li { border-block-start: 1px solid var(--line); }
-  .perks .ico { --c: var(--teal); inline-size: 46px; block-size: 46px; }
-  .perks h3 { font-size: 1.08rem; margin-block-end: .2rem; }
-  .perks p { color: var(--ink-2); }
+  .courses { list-style: none; padding: 0; display: grid; column-gap: clamp(1.5rem, 4vw, 4rem); }
+  .courses li { border-block-start: 1px solid var(--rule); }
+  .courses a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-block-size: 60px; padding-block: .5rem; text-decoration: none; }
+  .courses a:hover strong { text-decoration: underline; text-decoration-color: var(--red); }
+  .courses strong { font-size: var(--step-1); line-height: var(--lh-h); }
+  .courses .lv { font-weight: 400; color: var(--ink-2); }
+  @media (min-width: 760px) { .courses { grid-template-columns: 1fr 1fr; } }
 </style>

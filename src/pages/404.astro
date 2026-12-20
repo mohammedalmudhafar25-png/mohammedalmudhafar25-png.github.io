@@ -1,22 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 ---
 <Base lang="en" title="Page not found" description="This page could not be found.">
-  <section class="section nf">
-    <div class="container center stack" style="--gap:1.2rem">
-      <p class="code" aria-hidden="true">404</p>
-      <h1>Oops! This page took a wrong turn.</h1>
-      <p class="muted" lang="ar" dir="rtl">عذرًا، هذه الصفحة غير موجودة.</p>
-      <div class="cluster" style="justify-content:center">
-        <a class="btn btn-coral" href="/">Go home</a>
-        <a class="btn btn-ghost" href="/lessons/">Browse lessons<Icon name="arrow" class="arrow" /></a>
-        <a class="btn btn-ghost" href="/ar/" lang="ar">الصفحة الرئيسية</a>
+  <section class="section">
+    <div class="container stack" style="--gap: 1rem">
+      <h1>There is no page here</h1>
+      <p>The link may be old or mistyped. All the lessons are on one page.</p>
+      <p lang="ar" dir="rtl" class="ar">لا توجد صفحة هنا. ربما كان الرابط قديمًا أو فيه خطأ.</p>
+      <div class="cluster">
+        <a class="btn" href="/lessons/">Browse lessons</a>
+        <a class="btn btn-line" href="/">Home page</a>
+        <a class="btn btn-line" href="/ar/" lang="ar">الصفحة الرئيسية</a>
       </div>
     </div>
   </section>
 </Base>
-<style>
-  .code { font-family: var(--font-display); font-size: clamp(5rem, 18vw, 10rem); font-weight: 800; line-height: 1; color: var(--gold); }
-  h1 { font-size: var(--step-3); }
-</style>
+<style>.ar { text-align: left; }</style>

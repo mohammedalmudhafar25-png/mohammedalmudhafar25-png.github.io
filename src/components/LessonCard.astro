@@ -1,95 +1,89 @@
 ---
+// One lesson on one ruled line: level in the margin, then the title, a picture of the lesson and the buttons.
 import Cover from './Cover.astro';
 import Icon from './Icon.astro';
-import LevelBadge from './LevelBadge.astro';
-import { types, skills, lessonTitle, lessonSummary, type Lesson, type Lang } from '../data/catalog';
+import { types, skills, lessonTitle, lessonSummary, levelRange, type Lesson, type Lang } from '../data/catalog';
 import { useT, href } from '../i18n/ui';
 
-interface Props { lesson: Lesson; lang: Lang; headingLevel?: 'h2' | 'h3' }
-const { lesson: l, lang, headingLevel = 'h3' } = Astro.props;
+interface Props { lesson: Lesson; lang: Lang; headingLevel?: 'h2' | 'h3'; brief?: boolean }
+const { lesson: l, lang, headingLevel = 'h3', brief = false } = Astro.props;
 const t = useT(lang);
 const H = headingLevel;
 const detail = href(lang, `/lessons/${l.slug}/`);
 const searchText = [l.title, l.titleAr, l.unit, l.summary, l.summaryAr, ...l.highlights, types[l.type].en, types[l.type].ar].join(' ').toLowerCase();
+const list = l.skills.slice(0, 4).map((s) => skills[s][lang]).join(lang === 'ar' ? '، ' : ', ');
 ---
 <article
-  class="lesson-card"
+  class:list={['lesson-card', { brief }]}
   data-lesson={l.slug}
   data-levels={l.levels.join(' ')}
   data-type={l.type}
   data-skills={l.skills.join(' ')}
   data-text={searchText}
 >
-  <a class="cover-link" href={detail} tabindex="-1" aria-hidden="true" style={`--tc:${types[l.type].color}`}>
-    {l.cover
-      ? <img class="shot" src={l.cover} alt="" width="800" height="500" loading="lazy" decoding="async" />
-      : <Cover type={l.type} slug={l.slug} />}
-    <span class="done-flag"><Icon name="check" size={16} />{t('done.done')}</span>
-  </a>
-  <div class="body">
-    <div class="meta">
-      <LevelBadge levels={l.levels} />
-      <span class="type-tag" style={`--c:${types[l.type].color}`}>{types[l.type][lang]}</span>
-    </div>
+  <span class="lv hang" title={`CEFR ${levelRange(l)}`}>{levelRange(l)}</span>
+  <div class="txt">
     <H class="title"><a href={detail}>{lessonTitle(l, lang)}</a></H>
-    <p class="unit" dir="ltr">{l.unit}</p>
-    <p class="summary">{lessonSummary(l, lang)}</p>
-    <ul class="skills" aria-label={t('lesson.skills')}>
-      {l.skills.slice(0, 4).map((s) => <li>{skills[s][lang]}</li>)}
-    </ul>
+    {!brief && <p class="summary">{lessonSummary(l, lang)}</p>}
+    <p class="meta"><span class="ty">{types[l.type][lang]}</span>{!brief && <span class="sk">{list}</span>}<span class="done-flag"><Icon name="check" size={18} />{t('done.done')}</span></p>
   </div>
-  <div class="foot">
-    <a class="btn btn-sm open" href={l.url} target="_blank" rel="noopener" data-open={l.slug}>
-      <Icon name="play" size={18} />{t('cta.open')}
-    </a>
-    <button class="save" type="button" data-save={l.slug} aria-pressed="false" aria-label={`${t('save.add')}: ${lessonTitle(l, lang)}`}>
-      <Icon name="bookmark" size={20} />
-    </button>
+  <div class="shot" aria-hidden="true">
+    {l.cover
+      ? <img src={l.cover} alt="" width="800" height="500" loading="lazy" decoding="async" />
+      : <Cover slug={l.slug} title={l.title} />}
   </div>
+  {!brief && (
+    <div class="foot">
+      <a class="btn btn-line btn-sm open" href={l.url} target="_blank" rel="noopener" data-open={l.slug} aria-label={`${t('cta.open')}: ${lessonTitle(l, lang)}`}>{t('cta.open')}</a>
+      <button class="save" type="button" data-save={l.slug} aria-pressed="false" aria-label={`${t('save.add')}: ${lessonTitle(l, lang)}`}>
+        <Icon name="bookmark" size={22} />
+      </button>
+    </div>
+  )}
 </article>
 
 <style>
   .lesson-card {
-    position: relative; display: flex; flex-direction: column;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    overflow: hidden; box-shadow: var(--shadow-sm);
-    transition: border-color .2s;
-    container-type: inline-size;
+    position: relative; display: grid; column-gap: 1rem; row-gap: .6rem; align-items: start;
+    grid-template: 'lv shot' auto 'txt shot' 1fr 'foot foot' auto / 1fr 7rem;
+    border-block-start: 1px solid var(--rule); padding-block: 1.1rem;
   }
-  .lesson-card:hover { border-color: var(--ink-3); }
-  .cover-link { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
-  .cover-link { background: var(--surface-2); border-block-end: 1px solid var(--line); }
-  .cover-link :global(.cover), .shot { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; }
-  .cover-link::after { content: ''; position: absolute; inset: auto 0 0; block-size: 4px; background: var(--tc); }
-  .done-flag {
-    position: absolute; inset-block-start: .7rem; inset-inline-start: .7rem;
-    display: none; align-items: center; gap: .3rem;
-    padding: .25rem .65rem; border-radius: 999px; background: #fff; color: #138A4B;
-    font-size: .8rem; font-weight: 800; box-shadow: var(--shadow-sm);
-  }
-  .lesson-card:global(.is-done) .done-flag { display: inline-flex; }
-  .body { padding: 1.1rem 1.2rem .4rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
-  .meta { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-  .title { font-size: 1.15rem; line-height: 1.3; }
+  .lesson-card[hidden] { display: none; }
+  .lv { grid-area: lv; justify-self: start; line-height: var(--lh-h); margin-block-end: -.35rem; }
+  .txt { grid-area: txt; min-inline-size: 0; }
+  .title { font-size: var(--step-1); line-height: var(--lh-h); }
   .title a { text-decoration: none; }
-  .title a::after { content: ''; position: absolute; inset: 0; z-index: 0; }
-  .title a:hover { color: var(--coral); }
-  .unit { font-size: .82rem; font-weight: 600; color: var(--ink-3); }
-  :global([dir='rtl']) .unit { text-align: end; }
-  .summary { color: var(--ink-2); font-size: .95rem; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; margin-block-start: auto; padding-block-start: .3rem; }
-  .skills li { font-size: .75rem; font-weight: 650; padding: .15rem .55rem; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
-  .foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .8rem 1.2rem 1.1rem; position: relative; z-index: 1; }
-  .open { --b: var(--navy); }
-  :global(:root[data-theme='dark']) .open { --b: var(--teal); }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .open { --b: var(--teal); } }
-  .save {
-    inline-size: 42px; block-size: 42px; border-radius: 50%; display: grid; place-items: center;
-    color: var(--ink-3); border: 1.5px solid var(--line); background: var(--surface);
-    transition: color .2s, background .2s, transform .15s, border-color .2s;
-  }
-  .save:hover { color: var(--coral); border-color: var(--coral); }
-  .save:active { transform: scale(.92); }
-  .save[aria-pressed='true'] { color: #fff; background: var(--coral); border-color: var(--coral); }
+  .title a::after { content: ''; position: absolute; inset: 0; }
+  .lesson-card:hover .title a { text-decoration: underline; text-decoration-color: var(--red); }
+  .summary { display: none; color: var(--ink-2); line-height: var(--lh); margin-block-start: .3rem; }
+  .meta { color: var(--ink-2); font-size: var(--step--1); margin-block-start: .25rem; display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  .ty { color: var(--ink); }
+  .sk { display: none; }
+  .done-flag { display: none; align-items: center; gap: .25rem; font-weight: 700; color: var(--red); }
+  .lesson-card:global(.is-done) .done-flag { display: inline-flex; }
+  .shot { grid-area: shot; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 3px; border: 1px solid var(--rule); background: var(--tint); }
+  .shot img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top; }
+  .foot { grid-area: foot; display: flex; align-items: center; gap: .5rem; position: relative; z-index: 1; }
+  .save { inline-size: 44px; block-size: 44px; border-radius: var(--radius); display: grid; place-items: center; color: var(--ink); }
+  .save:hover { background: var(--tint); }
+  .save[aria-pressed='true'] { color: var(--gold); }
   .save[aria-pressed='true'] :global(svg) { fill: currentColor; }
+  .brief { grid-template: 'lv shot' auto 'txt shot' 1fr / 1fr 7rem; }
+
+  @media (min-width: 700px) {
+    .lesson-card { grid-template: 'lv txt shot foot' auto / 4.5rem 1fr 11rem auto; column-gap: 1.5rem; padding-block: 1.25rem; }
+    .brief { grid-template: 'lv txt shot' auto / 4rem 1fr 7.5rem; column-gap: 1rem; padding-block: .9rem; }
+    .lv { margin: 0; line-height: var(--lh-h); font-size: var(--step-1); }
+    .summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .sk { display: inline; }
+    .foot { flex-direction: row; align-self: center; }
+  }
+  @media (min-width: 1081px) {
+    .lesson-card:not(.brief) { grid-template-columns: calc(var(--margin) - var(--margin-gap) - .75rem) 1fr 13rem auto; column-gap: 0; margin-inline-start: calc(-1 * var(--margin)); border: 0; }
+    .lesson-card:not(.brief) .lv { margin: 0; inline-size: 100%; text-align: end; }
+    .lesson-card:not(.brief)::before { content: ''; position: absolute; inset-block-start: 0; inset-inline: var(--margin) 0; border-block-start: 1px solid var(--rule); }
+    .lesson-card:not(.brief) .txt { margin-inline-start: calc(var(--margin-gap) + .75rem); padding-inline-end: 2.5rem; }
+    .lesson-card:not(.brief) .foot { margin-inline-start: 1.75rem; }
+    .brief .hang { margin: 0; inline-size: auto; text-align: start; }
+  }
 </style>

@@ -18,11 +18,23 @@ type InkPoint = Pt & { stroke: number; s: number };
 type GlyphTable = Record<string, (number | number[])[]>;
 const glyphs = (hand as unknown as { glyphs: GlyphTable }).glyphs;
 
-/** What each frame shows: world units across the frame, how the pen leans, and how wide the writing may get. */
+/**
+ * What each frame shows, in world units. The ruled lines are drawn by the page itself (components/PenSheet.astro),
+ * so the writing must land on them: `base` is the share of the frame's height above the red base line.
+ * `tall` or `across` fixes the frame's height or width; `left` is the space before the first letter
+ * and `longest` is the widest a word may be.
+ */
 const COMPOSITIONS = {
-  wide: { width: 8.8, lean: new Vector3(0.46, 0.66, 0.6), pen: 1.12, text: 5.9, textX: -0.75, textY: -1.35, fov: 30 },
-  phone: { width: 7.6, lean: new Vector3(0.3, 0.62, 0.72), pen: 1.12, text: 5.5, textX: -0.6, textY: -1.1, fov: 34 },
+  wide: { tall: 7.9, across: 0, left: 0.4, base: 0.78, longest: 5.1, lean: new Vector3(0.31, 0.72, 0.6), pen: 1.12, fov: 30 },
+  // Arabic pages have their text on the right of the pen, so the pen stands up straight.
+  wideAr: { tall: 7.9, across: 0, left: 0.2, base: 0.78, longest: 4.7, lean: new Vector3(0.02, 0.8, 0.6), pen: 1.12, fov: 30 },
+  phone: { tall: 0, across: 7.6, left: 0.62, base: 0.7, longest: 4.95, lean: new Vector3(0.3, 0.62, 0.72), pen: 1.12, fov: 34 },
 } as const;
+/** World units per font unit: one size for every word, so the ruled lines never move. */
+const SCALE = 0.0018;
+/** How wide the ink spreads while a recording plays. */
+const WAVE = 5.6;
+type Frame = { width: number; height: number; left: number; base: number; longest: number };
 export type Composition = keyof typeof COMPOSITIONS;
 
 // ───────────────────────── handwriting ─────────────────────────
@@ -87,32 +99,23 @@ function setLine(text: string): Line {
   return { strokes, x0, x1 };
 }
 
-/** Places one or two lines of handwriting in world units and returns the pen's path with its guide lines. */
-function layout(lines: string[], comp: Composition) {
-  const c = COMPOSITIONS[comp];
-  const set = lines.map(setLine);
-  const widest = Math.max(...set.map((l) => l.x1 - l.x0));
-  const maxScale = (lines.length > 1 ? 2.05 : 2.7) / 665; // cap height in world units
-  const scale = Math.min(c.text / widest, maxScale);
-  const gap = 2.5;
+/** Places a word of handwriting on the base line and returns the pen's path. */
+function layout(word: string, f: Frame) {
+  const set = setLine(word);
+  const xs = set.strokes.flat().map((p) => p.x);
+  // a long word is written a little narrower, so the pen still has room beside it
+  const squeeze = Math.min(1, f.longest / ((Math.max(...xs) - Math.min(...xs)) * SCALE));
   const ink: InkPoint[] = [];
-  const guides: { y: number; scale: number }[] = [];
-  let stroke = 0, s = 0;
-  set.forEach((l, row) => {
-    const y = c.textY + (lines.length > 1 ? (row === 0 ? 0.95 : 0.95 - gap) : 0);
-    const left = c.textX - c.text / 2 + (lines.length > 1 ? 0 : Math.max(0, (c.text - (l.x1 - l.x0) * scale) / 2));
-    guides.push({ y, scale });
-    for (const raw of l.strokes) {
-      const pts = smooth(raw.map((p) => ({ x: left + (p.x - l.x0) * scale, y: y + p.y * scale })), 0.035);
-      pts.forEach((p, i) => {
-        if (i) s += Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y);
-        ink.push({ ...p, stroke, s });
-      });
-      stroke++;
-      s += 0.5; // time in the air between strokes
-    }
+  let s = 0;
+  set.strokes.forEach((raw, stroke) => {
+    const pts = smooth(raw.map((p) => ({ x: f.left + (p.x - set.x0) * SCALE * squeeze, y: f.base + p.y * SCALE })), 0.03);
+    pts.forEach((p, i) => {
+      if (i) s += Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y);
+      ink.push({ ...p, stroke, s });
+    });
+    s += 0.5; // time in the air between strokes
   });
-  return { ink, guides, length: s };
+  return { ink, length: s };
 }
 
 // ───────────────────────── the pen ─────────────────────────
@@ -147,7 +150,7 @@ function buildPen() {
   const gold = new MeshStandardMaterial({ color: '#FFC64A', metalness: 1, roughness: 0.24, side: DoubleSide });
   const pale = new MeshStandardMaterial({ color: '#FFE6A6', metalness: 1, roughness: 0.3, side: DoubleSide });
   const dark = new MeshStandardMaterial({ color: '#15120C', metalness: 0.2, roughness: 0.55, side: DoubleSide });
-  const lacquer = new MeshPhysicalMaterial({ color: '#1B2858', metalness: 0, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const lacquer = new MeshPhysicalMaterial({ color: '#1B2A6B', metalness: 0, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.08 });
 
   const add = (geo: BufferGeometry, mat: MeshStandardMaterial, cast = true) => {
     const m = new Mesh(geo, mat); m.castShadow = cast; pen.add(m); return m;
@@ -195,7 +198,9 @@ const MAX_POINTS = 9000;
 export interface Voice { ms: number; shape: number[] }
 
 export interface PenScene {
-  write(lines: string[]): Promise<void>;
+  write(word: string): Promise<void>;
+  /** Where the reader's pointer is, -1 to 1 on each axis: the resting pen leans a little towards it. */
+  look(x: number, y: number): void;
   /** Bends the ink into the shape of a recording while it plays, then back into the word. */
   speak(voice: Voice): Promise<void>;
   setTheme(dark: boolean): void;
@@ -203,7 +208,7 @@ export interface PenScene {
   destroy(): void;
 }
 
-export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp: () => Composition; lines: string[]; still?: boolean }): PenScene {
+export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp: () => Composition; word: string; still?: boolean }): PenScene {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power', preserveDrawingBuffer: !!opts.still });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
@@ -242,55 +247,26 @@ export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp
   const inkPos = new BufferAttribute(new Float32Array(MAX_POINTS * 6), 3).setUsage(DynamicDrawUsage);
   inkGeo.setAttribute('position', inkPos);
   inkGeo.setIndex(new BufferAttribute(new Uint32Array(MAX_POINTS * 6), 1));
-  const inkMat = new MeshBasicMaterial({ color: '#1E2A5A', transparent: true, toneMapped: false, side: DoubleSide });
+  const inkMat = new MeshBasicMaterial({ color: '#1B2A6B', transparent: true, toneMapped: false, side: DoubleSide });
   const inkMesh = new Mesh(inkGeo, inkMat);
   inkMesh.frustumCulled = false;
   scene.add(inkMesh);
 
-  // the four lines of an English handwriting book
-  const guideMat = new MeshBasicMaterial({ color: '#8FA6C8', transparent: true, opacity: 0.55, toneMapped: false });
-  const baseMat = new MeshBasicMaterial({ color: '#FF5A5F', transparent: true, opacity: 0.6, toneMapped: false });
-  const guideGroup = new Group();
-  scene.add(guideGroup);
-
   let comp = opts.comp();
-  let lines = opts.lines;
-  let path = layout(lines, comp);
+  let word = opts.word;
+  let frame: Frame = { width: 8, height: 8, left: -3.5, base: -2, longest: 9 };
+  let path = layout(word, frame);
   let voice: Voice | null = null;
   let heard = 1; // how far through the recording the pen is
   let shown = path.length, wave = 0, time = 0, lift = 0;
   let rest = 1; // 1 = the pen has stepped aside so the last letter can be read
   const at = new Vector3();
   let dead = false, run = 0;
+  const lean = new Vector3(), want = { x: 0, y: 0 }, now = { x: 0, y: 0 };
+  let looking = false;
 
-  function drawGuides() {
-    guideGroup.children.forEach((m) => (m as Mesh).geometry.dispose());
-    guideGroup.clear();
-    const c = COMPOSITIONS[comp];
-    const w = c.width * 1.2; // the rules run off the sheet, as on real paper
-    for (const g of path.guides) {
-      const rows: [number, boolean, boolean][] = [[690, false, false], [345, true, false], [0, false, true], [-230, false, false]];
-      for (const [fy, dashed, base] of rows) {
-        const y = g.y + fy * g.scale;
-        if (!dashed) {
-          const m = new Mesh(new PlaneGeometry(w, base ? 0.026 : 0.02), base ? baseMat : guideMat);
-          m.position.set(0, y, -0.02);
-          guideGroup.add(m);
-        } else {
-          const n = Math.round(w / 0.34);
-          for (let i = 0; i < n; i++) {
-            const m = new Mesh(new PlaneGeometry(0.17, 0.02), guideMat);
-            m.position.set(-w / 2 + (i + 0.25) * (w / n), y, -0.02);
-            guideGroup.add(m);
-          }
-        }
-      }
-    }
-  }
-
-  const waveY = () => COMPOSITIONS[comp].textY + 0.75;
+  const waveY = () => frame.base + 0.55;
   function waveAt(p: InkPoint): Pt {
-    const c = COMPOSITIONS[comp];
     const u = p.s / path.length;
     const shape = voice?.shape ?? [0];
     const f = u * (shape.length - 1), i = Math.floor(f);
@@ -298,7 +274,7 @@ export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp
     // the part being heard right now moves most
     const near = Math.exp(-Math.pow((u - heard) * 9, 2));
     const y = Math.sin(u * 210 + time * 14 * near) * (0.1 + loud * (1.05 + 0.35 * near));
-    return { x: c.textX + (u - 0.5) * c.text, y: waveY() + y };
+    return { x: frame.left + u * WAVE, y: waveY() + y };
   }
 
   const cur: Pt[] = [];
@@ -341,9 +317,8 @@ export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp
     const t = b.s > a.s ? clamp((shown - a.s) / (b.s - a.s)) : 0;
     const hop = a.stroke !== b.stroke ? Math.sin(Math.PI * t) * 0.35 : 0;
     const k = ease(clamp(wave));
-    const c = COMPOSITIONS[comp];
     at.set(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, 0.02 + hop + lift);
-    if (k > 0) at.lerp(new Vector3(c.textX + (heard - 0.5) * c.text + 0.1, waveY() + 0.2, 0.6), k);
+    if (k > 0) at.lerp(new Vector3(frame.left + heard * WAVE + 0.1, waveY() + 0.2, 0.6), k);
     at.x += 0.62 * rest; at.y += 0.16 * rest; at.z += 0.3 * rest;
     pen.position.copy(at);
   }
@@ -359,29 +334,29 @@ export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp
     if (dead) return;
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
-    const next = opts.comp();
-    if (next !== comp || !guideGroup.children.length) {
-      comp = next;
-      path = layout(lines, comp);
-      if (!run) shown = path.length;
-      drawGuides();
-    }
+    comp = opts.comp();
     const c = COMPOSITIONS[comp];
-    aim(pen, c.lean);
+    const height = c.tall || (c.across * h) / w;
+    const width = (height * w) / h;
+    frame = { width, height, left: -width / 2 + c.left, base: height / 2 - c.base * height, longest: c.longest };
+    path = layout(word, frame);
+    if (!run) shown = path.length;
+    lean.copy(c.lean);
+    // the light comes from the side of the text, or the shadow would fall on it
+    sun.position.x = comp === 'wideAr' ? 5 : -5;
+    aim(pen, lean);
     pen.scale.setScalar(c.pen);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.still ? 2 : 1.75));
     renderer.setSize(w, h, false);
     camera.fov = c.fov;
     camera.aspect = w / h;
-    camera.position.set(0, 0, c.width / camera.aspect / 2 / Math.tan((c.fov * Math.PI) / 360));
+    camera.position.set(0, 0, height / 2 / Math.tan((c.fov * Math.PI) / 360));
     camera.updateProjectionMatrix();
     render();
   }
 
   function setTheme(dark: boolean) {
-    inkMat.color = new Color(dark ? '#F4ECD8' : '#1E2A5A');
-    guideMat.color = new Color(dark ? '#6F82B8' : '#8FA6C8');
-    guideMat.opacity = dark ? 0.5 : 0.55;
+    inkMat.color = new Color(dark ? '#E6EBFA' : '#1B2A6B');
     paperMat.opacity = dark ? 0.55 : 0.2;
     render();
   }
@@ -404,14 +379,13 @@ export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp
 
   const settle = () => { rest = 1; shown = path.length; wave = 0; lift = 0; inkMat.opacity = 1; };
 
-  async function write(next: string[]) {
+  async function write(next: string) {
     const id = ++run;
     // clear the old word and carry the pen to the new start
     const from = pen.position.clone();
     if (!(await step(300, id, (t) => { lift = ease(t) * 0.5; inkMat.opacity = 1 - t; }))) return;
-    lines = next;
-    path = layout(lines, comp);
-    drawGuides();
+    word = next;
+    path = layout(word, frame);
     shown = 0; wave = 0; lift = 0; rest = 0;
     const first = path.ink[0], home = { x: first.x, y: first.y };
     if (!(await step(420, id, (t) => {
@@ -439,11 +413,27 @@ export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp
     settle(); run = 0; render();
   }
 
+  /** The pen follows the pointer late and slightly, and stops drawing frames once it has caught up. */
+  function look(x: number, y: number) {
+    want.x = x; want.y = y;
+    if (looking || dead) return;
+    looking = true;
+    const tick = () => {
+      if (dead) return;
+      now.x += (want.x - now.x) * 0.06;
+      now.y += (want.y - now.y) * 0.06;
+      aim(pen, new Vector3(lean.x + now.x * 0.07, lean.y, lean.z + now.y * 0.07));
+      render();
+      if (Math.abs(want.x - now.x) + Math.abs(want.y - now.y) > 0.004) requestAnimationFrame(tick); else looking = false;
+    };
+    requestAnimationFrame(tick);
+  }
+
   setTheme(opts.dark);
   resize();
 
   return {
-    write, speak, setTheme, resize,
+    write, speak, look, setTheme, resize,
     destroy() {
       dead = true; run++;
       scene.traverse((o) => { const m = o as Mesh; m.geometry?.dispose?.(); });

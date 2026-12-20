@@ -1,6 +1,5 @@
 ---
 import PageHead from '../components/PageHead.astro';
-import Icon from '../components/Icon.astro';
 import { tools, type Lang } from '../data/catalog';
 import { lessonUrl } from '../config';
 import { href } from '../i18n/ui';
@@ -9,64 +8,61 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ar = lang === 'ar';
 const L = (en: string, a: string) => (ar ? a : en);
+const openLabel: Record<string, string> = {
+  'level-test': L('Take the test', 'ابدأ الاختبار'),
+  evaluation: L('Open the studio', 'افتح الاستوديو'),
+  temple: L('Open the model', 'افتح النموذج'),
+};
 const groups = [
-  { id: 'students', title: L('For students', 'للطلاب'), items: tools.student, big: true },
-  { id: 'teachers', title: L('For teachers', 'للمعلمين'), items: tools.teacher, big: false },
-  { id: 'extras', title: L('Extras', 'إضافات'), items: tools.extras, big: false },
+  { id: 'students', title: L('For students', 'للطلاب'), items: tools.student },
+  { id: 'teachers', title: L('For teachers', 'للمعلمين'), items: tools.teacher },
+  { id: 'extras', title: L('Also here', 'أيضًا'), items: tools.extras },
 ];
 ---
 <PageHead
-  eyebrow={L('Tools', 'الأدوات')}
-  title={L('Test, plan and track your English', 'اختبر إنجليزيتك وخطّط لها وتابع تقدمك')}
-  lead={L('Free tools that run in your browser. Your answers and recordings stay on your own device.', 'أدوات مجانية تعمل في متصفحك. إجاباتك وتسجيلاتك تبقى على جهازك.')}
-  tone="sun"
+  title={L('Free tools', 'أدوات مجانية')}
+  lead={L('They run in your browser. Your answers and recordings stay on your own device.', 'تعمل في متصفحك. إجاباتك وتسجيلاتك تبقى على جهازك.')}
 />
-
-{groups.map((g) => (
-  <section class="section-sm" id={g.id}>
-    <div class="container">
-      <h2 class="gh">{g.title}</h2>
-      <div class={`grid ${g.big ? 'big' : ''}`} style={`--min:${g.big ? '360px' : '300px'}`}>
-        {g.items.map((tool) => (
-          <article class="tool card reveal" id={tool.id} style={`--c:${tool.color}`}>
-            <span class="ico"><Icon name={tool.icon} size={g.big ? 34 : 28} /></span>
-            <h3>{tool[lang].name}</h3>
-            <p>{tool[lang].text}</p>
-            {'page' in tool && tool.page ? (
-              <a class="btn btn-sm go" href={href(lang, tool.page as string)}>{L('See the planner', 'شاهد المخطط')}<Icon name="arrow" size={16} class="arrow" /></a>
-            ) : (
-              <a class="btn btn-sm go" href={lessonUrl(tool.path)} target="_blank" rel="noopener" data-open={tool.id}>
-                {L('Open', 'افتح')}<Icon name="external" size={16} />
-              </a>
-            )}
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-))}
 
 <section class="section-sm">
   <div class="container">
-    <div class="card card-pad privacy reveal">
-      <Icon name="device" size={28} />
-      <div>
-        <h3>{L('Install any lesson as an app', 'ثبّت أي درس كتطبيق')}</h3>
-        <p class="muted">{L('Android (Chrome): menu ⋮ → Install app. iPhone (Safari): Share → Add to Home Screen. The lesson then opens from its icon and works without internet.', 'أندرويد (Chrome): القائمة ⋮ ← تثبيت التطبيق. آيفون (Safari): مشاركة ← إضافة إلى الشاشة الرئيسية. بعدها يُفتح الدرس من أيقونته ويعمل دون إنترنت.')}</p>
+    {groups.map((g) => (
+      <div class="group" id={g.id}>
+        <h2>{g.title}</h2>
+        <ul class="rows">
+          {g.items.map((tool) => (
+            <li id={tool.id}>
+              <div><h3>{tool[lang].name}</h3><p>{tool[lang].text}</p></div>
+              {'page' in tool && tool.page ? (
+                <a class="btn btn-line" href={href(lang, tool.page as string)}>{L('See the planner', 'شاهد المخطط')}</a>
+              ) : (
+                <a class={`btn ${tool.id === 'level-test' ? '' : 'btn-line'}`} href={lessonUrl(tool.path)} target="_blank" rel="noopener" data-open={tool.id}>
+                  {openLabel[tool.id]}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
+    ))}
+    <div class="group">
+      <h2>{L('Install a lesson as an app', 'ثبّت الدرس كتطبيق')}</h2>
+      <p class="how">{L('It then opens from its own icon and works without internet.', 'بعدها يُفتح من أيقونته ويعمل دون إنترنت.')}</p>
+      <ul class="rows">
+        <li><div><h3>{L('Android, in Chrome', 'أندرويد، في Chrome')}</h3><p>{L('Open the menu ⋮ and tap Install app.', 'افتح القائمة ⋮ واضغط «تثبيت التطبيق».')}</p></div></li>
+        <li><div><h3>{L('iPhone, in Safari', 'آيفون، في Safari')}</h3><p>{L('Tap Share, then Add to Home Screen.', 'اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».')}</p></div></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <style>
-  .gh { font-size: var(--step-2); margin-block-end: 1.2rem; }
-  .tool { position: relative; display: flex; flex-direction: column; gap: .6rem; padding: 1.6rem; scroll-margin-top: 100px; border-block-start: 5px solid var(--c); }
-  .big .tool { padding: 2rem; }
-  .ico { inline-size: 60px; block-size: 60px; border-radius: 18px; display: grid; place-items: center; color: #fff; background: var(--c); margin-block-end: .4rem; }
-  .big h3 { font-size: var(--step-2); }
-  .tool p { color: var(--ink-2); flex: 1; }
-  .go { align-self: flex-start; --b: var(--c); margin-block-start: .6rem; }
-  .privacy { display: flex; gap: 1.1rem; align-items: flex-start; }
-  .privacy :global(svg) { color: var(--teal); flex: none; }
-  .privacy h3 { margin-block-end: .3rem; }
+  .group { scroll-margin-top: 90px; }
+  .group + .group { margin-block-start: clamp(2.25rem, 5vw, 4rem); }
+  h2 { font-size: var(--step-2); margin-block-end: .9rem; }
+  .how { color: var(--ink-2); margin-block: -.5rem .9rem; }
+  .rows li { display: grid; gap: 1rem 3rem; padding-block: 1.4rem; scroll-margin-top: 90px; }
+  .rows p { color: var(--ink-2); margin-block-start: .25rem; max-inline-size: 42rem; }
+  @media (min-width: 760px) { .rows li { grid-template-columns: 1fr auto; align-items: center; } }
+  @media (max-width: 559px) { .btn { inline-size: 100%; } }
 </style>

@@ -116,21 +116,9 @@ if (!('popover' in HTMLElement.prototype)) {
 // Another tab changed progress
 window.addEventListener('storage', (e) => { if (e.key === KEY) document.dispatchEvent(new CustomEvent('myalm:store')); });
 
-/* ───────── Reveal-on-scroll fallback (browsers without scroll-driven animations) ───────── */
-let io: IntersectionObserver | null = null;
-function reveal() {
-  if (CSS.supports('animation-timeline: view()')) return;
-  io?.disconnect();
-  io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io!.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal:not(.in)').forEach((el) => io!.observe(el));
-}
-
 /* ───────── Page init (runs after every client-side navigation) ───────── */
 document.addEventListener('astro:page-load', () => {
   syncButtons();
-  reveal();
   const pop = document.getElementById('mobile-nav') as (HTMLElement & { hidePopover?: () => void }) | null;
   try { pop?.hidePopover?.(); } catch {}
 });

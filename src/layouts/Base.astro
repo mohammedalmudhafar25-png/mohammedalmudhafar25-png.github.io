@@ -6,6 +6,10 @@ import { SITE } from '../config';
 import { altPath } from '../i18n/ui';
 import type { Lang } from '../data/catalog';
 import '../styles/global.css';
+import andika from '@fontsource/andika/files/andika-latin-400-normal.woff2?url';
+import andikaBold from '@fontsource/andika/files/andika-latin-700-normal.woff2?url';
+import naskh from '@fontsource/scheherazade-new/files/scheherazade-new-arabic-400-normal.woff2?url';
+import naskhBold from '@fontsource/scheherazade-new/files/scheherazade-new-arabic-700-normal.woff2?url';
 
 interface Props {
   lang: Lang;
@@ -21,6 +25,9 @@ const enUrl = new URL(altPath(Astro.url.pathname, 'en'), Astro.site);
 const arUrl = new URL(altPath(Astro.url.pathname, 'ar'), Astro.site);
 const ogImage = new URL(image, Astro.site);
 const wide = image === '/og-image.png' || image === '/planner-og.png';
+
+// The letters seen first are fetched with the page, so the text does not jump when they arrive.
+const fonts = lang === 'ar' ? [andikaBold, naskh, naskhBold] : [andika, andikaBold];
 
 const org = {
   '@context': 'https://schema.org',
@@ -44,11 +51,12 @@ const org = {
     <link rel="alternate" hreflang="x-default" href={enUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
+    {fonts.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0E1328" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111937" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MYALM" />
@@ -80,7 +88,6 @@ const org = {
         document.addEventListener('astro:after-swap', apply);
       })();
     </script>
-    <noscript><style>.reveal{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
     <ClientRouter />
   </head>
   <body>
@@ -99,7 +106,7 @@ const org = {
 <style is:global>
   .skip {
     position: absolute; inset-inline-start: 1rem; inset-block-start: -100px; z-index: 100;
-    background: var(--navy); color: #fff; padding: .6rem 1rem; border-radius: 10px; font-weight: 700;
+    background: var(--ink); color: var(--paper); padding: .6rem 1rem; border-radius: var(--radius); font-weight: 700;
   }
   .skip:focus { inset-block-start: 1rem; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }

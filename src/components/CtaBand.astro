@@ -1,4 +1,5 @@
 ---
+// The last lines of a page: how to study with Mr. Mohammed.
 import Icon from './Icon.astro';
 import { CONTACT } from '../config';
 import { useT, href } from '../i18n/ui';
@@ -8,33 +9,24 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const ar = lang === 'ar';
 ---
-<section class="section-sm">
+<section class="section">
   <div class="container">
-    <div class="band reveal">
+    <div class="close">
       <div>
-        <h2>{ar ? 'هل أنت مستعد لتتحدث بثقة؟' : 'Ready to speak with confidence?'}</h2>
+        <h2>{ar ? 'ادرس مع الأستاذ محمد' : 'Study with Mr. Mohammed'}</h2>
         <p>{ar ? 'انضم إلى صف، أو احجز دروسًا خاصة، أو اطلب برنامجًا لفريق عملك.' : 'Join a class, book private lessons, or ask about a programme for your team.'}</p>
       </div>
-      <div class="cluster">
-        {CONTACT.whatsapp ? (
-          <a class="btn btn-whatsapp" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" />{t('cta.whatsapp')}</a>
-        ) : (
-          <a class="btn btn-sun" href={href(lang, '/contact/')}><Icon name="chat" />{t('cta.contact')}</a>
-        )}
-        <a class="btn btn-ghost light" href={href(lang, '/lessons/')}>{t('cta.browse')}<Icon name="arrow" class="arrow" /></a>
-      </div>
+      {CONTACT.whatsapp ? (
+        <a class="btn" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" />{t('cta.whatsapp')}</a>
+      ) : (
+        <a class="btn" href={href(lang, '/contact/')}>{t('cta.contact')}</a>
+      )}
     </div>
   </div>
 </section>
 
 <style>
-  .band {
-    position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
-    padding: clamp(1.8rem, 5vw, 3.2rem); border-radius: var(--radius-lg); color: #fff;
-    background: #1E2A5A;
-  }
-  .band h2 { color: #fff; font-size: var(--step-3); margin-block-end: .4rem; }
-  .band p { color: rgb(255 255 255 / .85); font-size: var(--step-1); max-width: 48ch; }
-  .light { color: #fff; --b: rgb(255 255 255 / .35); }
-  .light:hover { --b: #fff; }
+  .close { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 2rem; border-block-start: 1px solid var(--rule); padding-block-start: clamp(1.75rem, 4vw, 3rem); }
+  p { color: var(--ink-2); font-size: var(--step-1); margin-block-start: .4rem; max-inline-size: 32rem; }
+  @media (max-width: 559px) { .btn { inline-size: 100%; } }
 </style>
