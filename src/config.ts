@@ -20,8 +20,8 @@ export const SITE = {
  *  email:    e.g. 'hello@example.com'
  */
 export const CONTACT = {
-  whatsapp: '',
-  email: '',
+  whatsapp: '9647814164712',
+  email: 'mohammedalmudhafar25@gmail.com',
   location: '', // e.g. 'Basra, Iraq' — shown on the Contact page when set
   socials: [] as { label: string; url: string }[],
 };

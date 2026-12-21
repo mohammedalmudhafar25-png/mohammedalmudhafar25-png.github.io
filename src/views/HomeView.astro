@@ -14,7 +14,7 @@ const L = (en: string, a: string) => (ar ? a : en);
 const [lead, ...more] = lessons.filter((l) => l.featured).slice(0, 5);
 
 const steps = [
-  { en: ['Listen', 'Every line is recorded in British and American English. Choose slow, mid or normal speed.'], ar: ['استمع', 'كل جملة مسجّلة بالإنجليزية البريطانية والأمريكية. اختر السرعة: بطيئة أو متوسطة أو عادية.'] },
+  { en: ['Listen', 'Real British and American voices read every line. Choose slow, mid or normal speed.'], ar: ['استمع', 'أصوات بريطانية وأمريكية حقيقية تقرأ كل جملة. اختر السرعة: بطيئة أو متوسطة أو عادية.'] },
   { en: ['Speak', 'Say the line and the lesson listens. You can dub a film scene or record yourself.'], ar: ['تحدّث', 'قل الجملة والدرس يستمع إليك. يمكنك دبلجة مشهد من فيلم أو تسجيل صوتك.'] },
   { en: ['Play', 'Use the new words in games, alone or in teams.'], ar: ['العب', 'استخدم الكلمات الجديدة في ألعاب، وحدك أو ضمن فريق.'] },
   { en: ['Write', 'Type your answer. Each letter turns green or red as you go.'], ar: ['اكتب', 'اكتب إجابتك. كل حرف يصبح أخضر أو أحمر أثناء الكتابة.'] },
@@ -76,7 +76,7 @@ const steps = [
 <section class="section">
   <div class="container">
     <div class="section-head head-row">
-      <h2>{L('Try a lesson', 'جرّب درسًا')}</h2>
+      <h2>{L('Student favourites', 'المفضّلة لدى الطلاب')}</h2>
       <a class="link" href={href(lang, '/lessons/')}>{L(`See all ${lessons.length} lessons`, `شاهد كل الدروس (${lessons.length})`)}</a>
     </div>
     <div class="try">
