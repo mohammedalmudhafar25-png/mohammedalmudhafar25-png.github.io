@@ -31,17 +31,18 @@ function save(s: Store) {
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode */ }
   document.dispatchEvent(new CustomEvent('myalm:store'));
 }
-const today = () => new Date().toISOString().slice(0, 10);
+// The learner's own calendar day. (toISOString gives the day in London, which starts three hours late in Iraq.)
+const dayOf = (d: Date) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 function touchDay(s: Store) {
-  const d = today();
+  const d = dayOf(new Date());
   if (!s.days.includes(d)) s.days = [...s.days, d].slice(-400);
 }
 export function streak(s: Store) {
   const set = new Set(s.days);
   let n = 0;
   const d = new Date();
-  if (!set.has(d.toISOString().slice(0, 10))) d.setDate(d.getDate() - 1); // today not yet counted
-  while (set.has(d.toISOString().slice(0, 10))) { n++; d.setDate(d.getDate() - 1); }
+  if (!set.has(dayOf(d))) d.setDate(d.getDate() - 1); // today not yet counted
+  while (set.has(dayOf(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
 
