@@ -266,6 +266,55 @@
     ]
   },
   {
+    "slug": "a1-lesson9-a-lesson-in-trust",
+    "path": "a1-lesson9-a-lesson-in-trust/",
+    "title": "A Lesson in Trust",
+    "titleAr": "درس في الثقة",
+    "unit": "A1–A2 · Lesson 9",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "type": "movie",
+    "skills": [
+      "listening",
+      "speaking",
+      "reading"
+    ],
+    "summary": "A movie scene and a short story about trust and advice. Catch the words, remember the scene and dub it, then read fast, prove what is true and answer six questions about you.",
+    "summaryAr": "مشهد من فيلم وقصة قصيرة عن الثقة والنصيحة. التقط الكلمات وتذكّر المشهد وادبلجه، ثم اقرأ بسرعة وأثبت الصحيح وأجب عن ستة أسئلة عنك.",
+    "highlights": [
+      "Watch once, then remember",
+      "True, False or Not Given",
+      "Solo, pairs or groups"
+    ]
+  },
+  {
+    "slug": "lesson10-english-for-your-9-5",
+    "path": "lesson10-english-for-your-9-5/",
+    "title": "English For Your 9-5",
+    "titleAr": "الإنجليزية لدوامك من 9 إلى 5",
+    "unit": "A1–A2 · Lesson 10",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "type": "course",
+    "skills": [
+      "listening",
+      "speaking",
+      "writing",
+      "vocabulary"
+    ],
+    "summary": "Office English for beginners. Learn 39 words from your desk, live one day at the office in 16 short talks, then answer 19 questions about work. The YouTube videos need internet.",
+    "summaryAr": "إنجليزية المكتب للمبتدئين. تعلّم 39 كلمة من مكتبك، وعِش يوم عمل كاملًا في 16 محادثة قصيرة، ثم أجب عن 19 سؤالًا عن العمل. تحتاج مقاطع YouTube إلى الإنترنت.",
+    "highlights": [
+      "39 office words",
+      "16 short talks, 9 to 5",
+      "Office Shuffle role-play game"
+    ]
+  },
+  {
     "slug": "wh-talk-games",
     "path": "",
     "title": "WH Talk: Dice Interview & Dialogue Match",
@@ -442,6 +491,81 @@
       "Teacher's own voice"
     ],
     "mb": 21
+  },
+  {
+    "slug": "lesson2-everyone-hates-emily",
+    "path": "lesson2-everyone-hates-emily/",
+    "title": "Everyone Hates Emily",
+    "titleAr": "الجميع يكره إيميلي",
+    "unit": "A2–B1 · Lesson 2",
+    "levels": [
+      "A2",
+      "B1"
+    ],
+    "type": "movie",
+    "skills": [
+      "listening",
+      "speaking"
+    ],
+    "summary": "A TV scene from Friends and the silent film Alike. Listen in four parts from easy to very hard, dub the scene, give the silent characters words, then talk about yourself.",
+    "summaryAr": "مشهد من مسلسل Friends والفيلم الصامت Alike. استمع في أربعة أجزاء من السهل إلى الصعب جدًا، وادبلج المشهد، وامنح الشخصيات الصامتة كلماتها، ثم تحدّث عن نفسك.",
+    "highlights": [
+      "Listening lab, 4 levels",
+      "Narrate a silent film",
+      "Whole-class game"
+    ]
+  },
+  {
+    "slug": "mary-poppins-new-nanny",
+    "path": "mary-poppins-new-nanny/",
+    "title": "Mary Poppins: The New Nanny",
+    "titleAr": "ماري بوبينز: المربية الجديدة",
+    "unit": "A2–B1 · Lesson 3",
+    "levels": [
+      "A2",
+      "B1"
+    ],
+    "type": "movie",
+    "skills": [
+      "listening",
+      "speaking",
+      "vocabulary"
+    ],
+    "summary": "Three class games from the interview scene: find the hidden words, decide if a character really said the line, then take the hot seat and speak.",
+    "summaryAr": "ثلاث ألعاب صفية من مشهد المقابلة: اعثر على الكلمات المخفية، وقرّر هل قالت الشخصية الجملة حقًا، ثم اجلس على الكرسي الساخن وتحدّث.",
+    "highlights": [
+      "Hidden Words",
+      "Genuine or Fake?",
+      "The Hot Seat"
+    ],
+    "mb": 6
+  },
+  {
+    "slug": "polite-requests",
+    "path": "polite-requests/",
+    "title": "Polite Requests & Could Have",
+    "titleAr": "الطلبات المهذبة وصيغة Could Have",
+    "unit": "Mixed levels · Speaking practice",
+    "levels": [
+      "A2",
+      "B1"
+    ],
+    "levelInferred": true,
+    "type": "grammar",
+    "skills": [
+      "speaking",
+      "listening",
+      "grammar",
+      "pronunciation"
+    ],
+    "summary": "Six short speaking parts: ask politely, choose direct or indirect, reply warmly, talk about money, and say what you could have done. Each part can be easier or harder.",
+    "summaryAr": "ستة أجزاء قصيرة للتحدث: اطلب بأدب، واختر المباشر أو غير المباشر، وردّ بلطف، وتحدّث عن المال، وقُل ما كان بإمكانك فعله. ويمكنك اختيار مستوى أسهل أو أصعب.",
+    "highlights": [
+      "Five ways to ask",
+      "Easier or harder",
+      "Sound Lab with UK and US voices"
+    ],
+    "mb": 12
   },
   {
     "slug": "my-first-talk",
@@ -714,6 +838,30 @@
     ],
     "featured": true,
     "mb": 13
+  },
+  {
+    "slug": "lesson18-sheldons-election-speech",
+    "path": "lesson18-sheldons-election-speech/",
+    "title": "Sheldon’s Election Speech",
+    "titleAr": "خطاب شيلدون الانتخابي",
+    "unit": "B2+ · Lesson 18",
+    "levels": [
+      "B2"
+    ],
+    "type": "movie",
+    "skills": [
+      "listening",
+      "speaking",
+      "vocabulary",
+      "pronunciation"
+    ],
+    "summary": "Catch the words of a TV speech and say its lines, then run a real class election: nominate, campaign, vote and count. Finish with nine questions. The YouTube videos need internet.",
+    "summaryAr": "التقط كلمات خطاب من مسلسل وردّد جمله، ثم أجروا انتخابات حقيقية في الصف: ترشيح وحملة وتصويت وفرز. واختم بتسعة أسئلة. تحتاج مقاطع YouTube إلى الإنترنت.",
+    "highlights": [
+      "45 election words",
+      "A real class election",
+      "A silent film to retell"
+    ]
   },
   {
     "slug": "lesson16-morgan-freeman",
