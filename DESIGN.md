@@ -47,6 +47,13 @@ Mixed: `--ink-2` (second-level text), `--tint` (hover). The header is always lig
 
 Everything you can tap is at least 44 px high, except the short lesson links on the Levels page from 1081 px (36 px).
 
+## Photos of Mr. Mohammed
+`Portrait.astro` holds five photos in `public/mohammed/`, one per page so none repeats: About `navy`, Home `grey`,
+Contact `coat`, Courses `hall-blue`, Levels `hall-wood`.
+- The three without a background stand on a ruled line. Nothing behind them: no circle, blob or shadow.
+- The two hall photos are square prints with a `--rule` border.
+- Never mirror a photo, put words on it, or change the face. The words beside a hall photo must not claim an event.
+
 ## Movement
 - The pen writes; the ruled lines draw in from the margin. Nothing else moves on its own.
 - Hover changes colour or underline only. No bounce, no fade-in on scroll.

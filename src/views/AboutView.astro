@@ -1,6 +1,7 @@
 ---
 import PageHead from '../components/PageHead.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Portrait from '../components/Portrait.astro';
 import { lessons, type Lang } from '../data/catalog';
 import { SITE } from '../config';
 
@@ -46,7 +47,7 @@ const teaches = [
         )}
       </p>
     </div>
-    <img class="logo" src="/myalm-logo.webp" alt="MYALM Education" width="180" height="183" />
+    <div class="me"><Portrait name="navy" first sizes="(min-width: 1081px) 400px, (min-width: 760px) 300px, 80vw" alt={L('Mr. Mohammed in a blue suit, arms folded', 'الأستاذ محمد ببدلة زرقاء مكتوف الذراعين')} /></div>
   </div>
 </section>
 
@@ -72,11 +73,15 @@ const teaches = [
 
 <style>
   .intro { display: grid; gap: 2rem; }
-  .words { display: grid; gap: 1rem; max-inline-size: 42rem; }
+  .words { display: grid; gap: 1rem; align-content: start; max-inline-size: 42rem; }
   .words p { font-size: var(--step-1); color: var(--ink-2); }
   .words .big { font-size: var(--step-2); line-height: var(--lh); color: var(--ink); }
-  .logo { inline-size: 150px; color-scheme: light; background: #fff; border-radius: var(--radius); padding: 10px; }
-  @media (min-width: 760px) { .intro { grid-template-columns: 1fr auto; } .logo { inline-size: 200px; } }
+  /* He stands on the ruled line at the end of the section. */
+  .intro { position: relative; }
+  .intro::after { content: ''; position: absolute; inset-block-end: 0; inset-inline: var(--margin) 0; border-block-end: 1px solid var(--rule); }
+  .me { inline-size: min(100%, 19rem); justify-self: center; align-self: end; }
+  @media (min-width: 760px) { .intro { grid-template-columns: 1fr 300px; } .words { padding-block-end: 2.5rem; } }
+  @media (min-width: 1081px) { .intro { grid-template-columns: 1fr 400px; gap: 3rem; } .me { inline-size: 400px; margin-block-start: -9rem; } }
   .teach li { font-size: var(--step-1); font-weight: 700; padding-block: .8rem; }
   dt { font-weight: 700; font-size: var(--step-1); }
   dd { margin: 0; color: var(--ink-2); }

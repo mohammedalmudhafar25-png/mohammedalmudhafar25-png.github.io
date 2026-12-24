@@ -1,0 +1,25 @@
+---
+// Photos of Mr. Mohammed (public/mohammed/<name>-<width>.webp).
+// grey, navy and coat have no background and stand on a ruled line; the hall photos are square prints.
+const PHOTOS = {
+  grey: { w: [420, 840], h: [648, 1295] },
+  navy: { w: [420, 840], h: [571, 1142] },
+  coat: { w: [420, 840], h: [560, 1120] },
+  'hall-blue': { w: [480, 900], h: [480, 900] },
+  'hall-wood': { w: [480, 900], h: [480, 900] },
+} as const;
+interface Props { name: keyof typeof PHOTOS; alt: string; sizes: string; first?: boolean; class?: string }
+const { name, alt, sizes, first = false, class: cls } = Astro.props;
+const { w, h } = PHOTOS[name];
+const src = (n: number) => `/mohammed/${name}-${n}.webp`;
+---
+<img
+  class:list={['portrait', name.startsWith('hall') && 'print', cls]}
+  src={src(w[0])} srcset={`${src(w[0])} ${w[0]}w, ${src(w[1])} ${w[1]}w`} sizes={sizes}
+  width={w[1]} height={h[1]} alt={alt}
+  loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} decoding="async"
+/>
+<style>
+  .portrait { inline-size: 100%; block-size: auto; }
+  .print { border: 1px solid var(--rule); border-radius: var(--radius); }
+</style>

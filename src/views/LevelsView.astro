@@ -1,6 +1,7 @@
 ---
 import PageHead from '../components/PageHead.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Portrait from '../components/Portrait.astro';
 import { levels, LEVEL_ORDER, byLevel, lessonTitle, type Lang } from '../data/catalog';
 import { href } from '../i18n/ui';
 import { lessonUrl } from '../config';
@@ -41,6 +42,17 @@ const L = (en: string, a: string) => (ar ? a : en);
   </div>
 </section>
 
+<section class="section-sm">
+  <div class="container unsure">
+    <div class="me"><Portrait name="hall-wood" sizes="(min-width: 760px) 300px, 90vw" alt={L('Mr. Mohammed with raised eyebrows, as if asking a question', 'الأستاذ محمد رافعًا حاجبيه كأنه يسأل سؤالًا')} /></div>
+    <div>
+      <h2>{L('Not sure which level is yours?', 'لست متأكدًا من مستواك؟')}</h2>
+      <p>{L('The test is free and takes about 15 minutes. You listen, read, spell and speak, and it tells you where to start.', 'الاختبار مجاني ويستغرق نحو 15 دقيقة. تستمع وتقرأ وتتهجّى وتتحدث، ثم يخبرك من أين تبدأ.')}</p>
+      <a class="btn btn-line" href={lessonUrl('myalm-level-test/')} target="_blank" rel="noopener">{L('Take the level test', 'خذ اختبار المستوى')}</a>
+    </div>
+  </div>
+</section>
+
 <CtaBand lang={lang} />
 
 <style>
@@ -48,6 +60,10 @@ const L = (en: string, a: string) => (ar ? a : en);
   .lv { grid-area: lv; font-size: var(--step-2); line-height: 1.2; }
   .about { grid-area: about; }
   .ladder ul { grid-area: list; }
+  .unsure { display: grid; gap: 1.5rem clamp(1.5rem, 5vw, 4rem); align-items: center; }
+  .unsure .me { max-inline-size: 360px; }
+  .unsure p { color: var(--ink-2); font-size: var(--step-1); margin-block: .5rem 1.25rem; max-inline-size: 34rem; }
+  @media (min-width: 760px) { .unsure { grid-template-columns: 300px 1fr; } }
   h2 { font-size: var(--step-2); }
   .about { display: grid; gap: .35rem; align-content: start; max-inline-size: 34rem; }
   ul { list-style: none; padding: 0; margin-block-start: .4rem; }

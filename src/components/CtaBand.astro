@@ -1,17 +1,19 @@
 ---
 // The last lines of a page: how to study with Mr. Mohammed.
 import Icon from './Icon.astro';
+import Portrait from './Portrait.astro';
 import { CONTACT } from '../config';
 import { useT, href } from '../i18n/ui';
 import type { Lang } from '../data/catalog';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; photo?: boolean }
+const { lang, photo = false } = Astro.props;
 const t = useT(lang);
 const ar = lang === 'ar';
 ---
 <section class="section">
   <div class="container">
-    <div class="close">
+    <div class:list={['close', photo && 'with-photo']}>
+      {photo && <div class="me"><Portrait name="grey" sizes="(min-width: 760px) 260px, 60vw" alt={ar ? 'الأستاذ محمد ببدلة رمادية' : 'Mr. Mohammed in a grey suit'} /></div>}
       <div>
         <h2>{ar ? 'ادرس مع الأستاذ محمد' : 'Study with Mr. Mohammed'}</h2>
         <p>{ar ? 'انضم إلى صف، أو احجز دروسًا خاصة، أو اطلب برنامجًا لفريق عملك.' : 'Join a class, book private lessons, or ask about a programme for your team.'}</p>
@@ -28,5 +30,18 @@ const ar = lang === 'ar';
 <style>
   .close { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 2rem; border-block-start: 1px solid var(--rule); padding-block-start: clamp(1.75rem, 4vw, 3rem); }
   p { color: var(--ink-2); font-size: var(--step-1); margin-block-start: .4rem; max-inline-size: 32rem; }
-  @media (max-width: 559px) { .btn { inline-size: 100%; } }
+  .with-photo { display: grid; gap: 1.25rem; border-block-start: 0; border-block-end: 1px solid var(--rule); padding-block-start: 0; }
+  .with-photo > .btn { justify-self: start; }
+  .with-photo > .me { inline-size: min(60vw, 14rem); justify-self: center; margin-block-start: .75rem; order: 1; }
+  @media (min-width: 760px) {
+    .with-photo { grid-template: '. .' 1fr 'me words' auto 'me btn' auto '. .' 1fr / 260px 1fr; gap: 0 3.5rem; }
+    .with-photo > .me { grid-area: 1 / 1 / -1 / 2; inline-size: 260px; margin: 0; align-self: end; }
+    .with-photo > .btn { grid-area: btn; margin-block-start: 1.25rem; }
+    .with-photo > :not(.me, .btn) { grid-area: words; }
+  }
+  @media (min-width: 1081px) {
+    .with-photo { grid-template: 'me words btn' auto / 260px 1fr auto; align-items: center; }
+    .with-photo > .btn { margin: 0; }
+  }
+  @media (max-width: 559px) { .btn, .with-photo > .btn { inline-size: 100%; } }
 </style>
