@@ -117,6 +117,11 @@ if (!('popover' in HTMLElement.prototype)) {
     else if (nav && (e.target as HTMLElement).closest('#mobile-nav a')) nav.classList.remove('open');
   });
 }
+// While the phone menu is open, Tab stays inside it. Freed before closing, so focus can go back to the button.
+const behind = (off: boolean) => document.querySelectorAll<HTMLElement>('.skip, .site-header .bar, main, footer').forEach((el) => { el.inert = off; });
+const isMenu = (e: Event) => (e.target as HTMLElement).id === 'mobile-nav';
+document.addEventListener('beforetoggle', (e) => { if (isMenu(e) && (e as ToggleEvent).newState === 'closed') behind(false); }, true);
+document.addEventListener('toggle', (e) => { if (isMenu(e)) behind((e as ToggleEvent).newState === 'open'); }, true);
 // Another tab changed progress
 window.addEventListener('storage', (e) => { if (e.key === KEY) document.dispatchEvent(new CustomEvent('myalm:store')); });
 

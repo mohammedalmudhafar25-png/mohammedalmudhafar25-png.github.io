@@ -30,6 +30,8 @@ Built with [Astro](https://astro.build) (static output), modern CSS (cascade lay
 properties for RTL, scroll-driven animations), native view transitions and the popover API. No CSS framework, no
 tracking, no cookies.
 
+The look has its own guide: [`DESIGN.md`](DESIGN.md). Read it before changing a page.
+
 ## Everyday tasks
 
 ### Add or update a lesson

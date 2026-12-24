@@ -93,6 +93,10 @@ const strings = {
     if (!root) return;
     const { data, strings } = JSON.parse(root.querySelector('[data-lessons]')!.textContent!) as { data: Item[]; strings: Record<string, string> };
     const by = new Map(data.map((d) => [d.s, d]));
+    // The lists are drawn again below; remember which × was pressed, so the keyboard keeps its place.
+    const pressed = document.activeElement?.closest<HTMLElement>('.x');
+    const from = pressed?.closest<HTMLElement>('[data-list]');
+    const place = from ? [...from.querySelectorAll('.x')].indexOf(pressed!) : -1;
     const s = load();
 
     root.querySelector('[data-stat="streak"]')!.textContent = String(streak(s));
@@ -146,6 +150,13 @@ const strings = {
 
     const anything = recent.length || next.length || s.saved.length || s.done.length;
     root.querySelector<HTMLElement>('[data-empty]')!.hidden = !!anything;
+
+    if (from) {
+      const left = from.querySelectorAll<HTMLElement>('.x');
+      const to = left[Math.min(place, left.length - 1)] ?? [...root.querySelectorAll<HTMLElement>('h2')].filter((h) => h.checkVisibility()).pop();
+      if (to?.tagName === 'H2') to.tabIndex = -1;
+      to?.focus();
+    }
   }
 
   document.addEventListener('astro:page-load', render);
