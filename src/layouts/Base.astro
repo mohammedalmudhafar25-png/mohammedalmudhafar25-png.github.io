@@ -18,7 +18,15 @@ interface Props {
   image?: string;
   jsonLd?: Record<string, unknown>;
 }
-const { lang, title, description, image = '/og-image.png', jsonLd } = Astro.props;
+const { lang, title, image = '/og-image.png', jsonLd } = Astro.props;
+// Search results cut a description at about 160 characters, so a long one ends at a full sentence or a whole word.
+const short = (s: string, max = 158) => {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const stop = cut.lastIndexOf('. ');
+  return stop > 80 ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,،:;(]+$/, '') + '…';
+};
+const description = short(Astro.props.description);
 const fullTitle = title === SITE.name ? `${SITE.name} — ${lang === 'ar' ? 'تعلّم الإنجليزية بالاستماع والتحدث' : 'Learn English by listening & speaking'}` : `${title} · ${SITE.name}`;
 const notFound = Astro.url.pathname.startsWith('/404');
 const canonical = new URL(Astro.url.pathname, Astro.site);

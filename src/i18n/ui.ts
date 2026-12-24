@@ -19,7 +19,7 @@ export const ui = {
     'lesson.works': 'Works on phones, tablets and computers. Install it from your browser to use it offline.',
     'lesson.back': 'All lessons',
     'footer.tagline': 'Interactive English lessons for listening and speaking, A0 to C2.',
-    'footer.explore': 'Explore', 'footer.learn': 'Learn', 'footer.rights': 'All rights reserved.',
+    'footer.explore': 'Explore', 'footer.learn': 'Learn', 'footer.rights': 'All rights reserved.', 'footer.privacy': 'Privacy',
     'my.title': 'My learning', 'my.empty': 'Nothing here yet. Lessons you open or save will appear on this page.',
   },
   ar: {
@@ -40,7 +40,7 @@ export const ui = {
     'lesson.works': 'يعمل على الهاتف والجهاز اللوحي والحاسوب. ثبّته من المتصفح لاستخدامه دون إنترنت.',
     'lesson.back': 'كل الدروس',
     'footer.tagline': 'دروس إنجليزية تفاعلية للاستماع والتحدث، من A0 إلى C2.',
-    'footer.explore': 'استكشف', 'footer.learn': 'تعلّم', 'footer.rights': 'جميع الحقوق محفوظة.',
+    'footer.explore': 'استكشف', 'footer.learn': 'تعلّم', 'footer.rights': 'جميع الحقوق محفوظة.', 'footer.privacy': 'الخصوصية',
     'my.title': 'تعلّمي', 'my.empty': 'لا شيء هنا بعد. الدروس التي تفتحها أو تحفظها ستظهر في هذه الصفحة.',
   },
 } as const;

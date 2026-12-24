@@ -34,7 +34,7 @@ const links = [
       {SITE.college && <><span class="g2">{SITE.college}</span><span class="sep">|</span></>}
       <span class="g3">MYALM Education</span>
     </p>
-    <p class="copy">© {year} {SITE.name}. {t('footer.rights')}</p>
+    <p class="copy"><span>© {year} {SITE.name}. {t('footer.rights')}</span> <a class="link" href={href(lang, '/privacy/')}>{t('footer.privacy')}</a></p>
   </div>
 </footer>
 
@@ -49,5 +49,5 @@ const links = [
   @media (min-width: 760px) { .inner { grid-template-columns: 1.1fr 1.4fr auto; gap: 3rem; } .mark { margin-block-start: .25rem; } }
   .bottom { margin-block-start: 2rem; display: grid; gap: .5rem; }
   :global([dir='rtl']) .brand-line { justify-content: flex-end; }
-  .copy { color: var(--ink-2); font-size: var(--step--1); }
+  .copy { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; color: var(--ink-2); font-size: var(--step--1); }
 </style>

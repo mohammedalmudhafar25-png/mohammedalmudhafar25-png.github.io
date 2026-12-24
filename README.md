@@ -19,6 +19,7 @@ lesson together in one place, with levels, courses, tools and a private "My lear
 | Tools (level test, study planner, teacher studio) | `/tools/` | `/ar/tools/` |
 | About | `/about/` | `/ar/about/` |
 | Contact (message builder → WhatsApp / email / copy) | `/contact/` | `/ar/contact/` |
+| Privacy (what is kept on the device; recheck it when a lesson uses a new outside service) | `/privacy/` | `/ar/privacy/` |
 | My learning (saved, done, streak, level, up next) | `/my-learning/` | `/ar/my-learning/` |
 
 Platform features run in the browser with no accounts and no server: saved lessons, "mark as done",

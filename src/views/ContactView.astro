@@ -3,7 +3,7 @@ import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import { courses, levels, LEVEL_ORDER, type Lang } from '../data/catalog';
 import { CONTACT, lessonUrl } from '../config';
-import { useT } from '../i18n/ui';
+import { useT, href } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -62,7 +62,7 @@ const waShown = CONTACT.whatsapp.replace(/^(964)(\d{3})(\d{3})(\d{4})$/, '+$1 $2
       </div>
       <p class="muted">{hasChannel
         ? L('This page sends nothing by itself. It opens WhatsApp or your email app with the message ready.', 'لا ترسل هذه الصفحة شيئًا بنفسها، بل تفتح واتساب أو تطبيق البريد والرسالة جاهزة.')
-        : L('This page sends nothing by itself.', 'لا ترسل هذه الصفحة شيئًا بنفسها.')}</p>
+        : L('This page sends nothing by itself.', 'لا ترسل هذه الصفحة شيئًا بنفسها.')} <a href={href(lang, '/privacy/')}>{t('footer.privacy')}</a></p>
     </form>
 
     <aside>

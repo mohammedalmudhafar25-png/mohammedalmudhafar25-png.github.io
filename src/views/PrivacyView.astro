@@ -1,0 +1,103 @@
+---
+import PageHead from '../components/PageHead.astro';
+import { href } from '../i18n/ui';
+import { type Lang } from '../data/catalog';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const L = (en: string, a: string) => (ar ? a : en);
+
+// Every line here was checked against the site and the lessons (December 2026). Check again before changing it,
+// and when a lesson starts to use a new outside service.
+const parts = [
+  {
+    h: L('Your progress', 'تقدّمك'),
+    p: [
+      L('Saved lessons, finished lessons, your level, scores and any names typed into a game are kept in this browser, on this device. I can’t see them.',
+        'الدروس المحفوظة والمكتملة ومستواك ودرجاتك وأي أسماء تُكتب في الألعاب تبقى في هذا المتصفح على هذا الجهاز. لا أستطيع رؤيتها.'),
+    ],
+  },
+  {
+    h: L('Your voice recordings', 'تسجيلات صوتك'),
+    p: [
+      L('Many lessons let you record yourself. The browser asks before it uses the microphone, and you can say no.',
+        'تتيح لك دروس كثيرة تسجيل صوتك. يطلب المتصفح إذنك قبل استخدام الميكروفون، ويمكنك الرفض.'),
+      L('Recordings stay on your device and are not sent to me. Many lessons keep them after you close the page, so other people who use the same browser can play them. They leave your device only if you share or download them.',
+        'تبقى التسجيلات على جهازك ولا تُرسل إليّ. تحتفظ بها دروس كثيرة بعد إغلاق الصفحة، لذلك يستطيع من يستخدم المتصفح نفسه سماعها. ولا تخرج من جهازك إلا إذا شاركتها أو نزّلتها.'),
+    ],
+  },
+  {
+    h: L('When a lesson checks your speaking', 'عندما يقيّم الدرس نطقك'),
+    p: [
+      L('Checking uses the speech tool built into your browser. Some browsers send the sound to their own online service, such as Google’s or Apple’s, to turn it into text. Their privacy rules apply to that sound.',
+        'يستخدم التقييم أداة التعرّف على الكلام الموجودة في متصفحك. ترسل بعض المتصفحات الصوت إلى خدمتها على الإنترنت، مثل خدمة Google أو Apple، لتحويله إلى نص. وتسري على هذا الصوت قواعد الخصوصية الخاصة بها.'),
+    ],
+  },
+  {
+    h: L('Messages you send me', 'الرسائل التي ترسلها إليّ'),
+    p: [
+      L('The contact form sends nothing by itself. It opens WhatsApp or your email app with the message ready, and I get it only if you press send there.',
+        'نموذج التواصل لا يرسل شيئًا بنفسه، بل يفتح واتساب أو تطبيق البريد والرسالة جاهزة، ولا تصلني إلا إذا ضغطت إرسال هناك.'),
+    ],
+  },
+  {
+    h: L('Other companies', 'شركات أخرى'),
+    p: [
+      L('GitHub hosts this website and the lessons. Like other web hosts, it records visitors’ IP addresses for security.',
+        'تستضيف شركة GitHub هذا الموقع والدروس. ومثل غيرها من شركات الاستضافة، تسجّل عناوين IP للزوار لأغراض أمنية.'),
+      L('A few lessons play a video from YouTube. In those lessons, YouTube can see your visit and may use cookies. Links to other websites follow the rules of those websites.',
+        'تعرض بضعة دروس فيديو من YouTube. في هذه الدروس يستطيع YouTube معرفة زيارتك وقد يستخدم ملفات تعريف الارتباط (الكوكيز). أما الروابط إلى مواقع أخرى فتخضع لقواعد تلك المواقع.'),
+    ],
+  },
+  {
+    h: L('For parents', 'للآباء والأمهات'),
+    p: [
+      L('Children can use the lessons without an account. If a game asks for a name, a first name or nickname is enough. On a shared phone or computer, delete their recordings when they finish.',
+        'يستطيع الأطفال استخدام الدروس دون حساب. إذا طلبت لعبة اسمًا، فيكفي الاسم الأول أو اسم مستعار. وعلى هاتف أو حاسوب مشترك، احذفوا تسجيلاتهم عند الانتهاء.'),
+    ],
+  },
+  {
+    h: L('How to delete everything', 'كيف تحذف كل شيء'),
+    p: [
+      L('In your browser’s settings, find the saved data for this website and delete it:', 'في إعدادات المتصفح، ابحث عن البيانات المحفوظة لهذا الموقع واحذفها:'),
+    ],
+    site: true,
+    after: L('This removes your progress and recordings in all the lessons on that browser, and it can’t be undone.', 'يحذف هذا تقدّمك وتسجيلاتك في كل الدروس على ذلك المتصفح، ولا يمكن التراجع عنه.'),
+  },
+];
+---
+<PageHead
+  title={L('Privacy', 'الخصوصية')}
+  lead={L('This website has no accounts, no ads and no visitor tracking, and it sets no cookies.', 'هذا الموقع بلا حسابات ولا إعلانات ولا تتبّع للزوار، ولا يستخدم ملفات تعريف الارتباط (الكوكيز).')}
+/>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="rows">
+      {parts.map((x) => (
+        <div class="part">
+          <h2>{x.h}</h2>
+          <div class="stack">
+            {x.p.map((p) => <p>{p}</p>)}
+            {x.site && <p><bdi class="host" dir="ltr">{Astro.site!.host}</bdi></p>}
+            {x.after && <p>{x.after}</p>}
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="ask">
+      {L('Questions about privacy?', 'لديك سؤال عن الخصوصية؟')} <a class="link" href={href(lang, '/contact/')}>{L('Contact me', 'تواصل معي')}</a>
+    </p>
+    <p class="muted">{L('Last updated: 24 December 2026', 'آخر تحديث: 24 كانون الأول 2026')}</p>
+  </div>
+</section>
+
+<style>
+  .part { display: grid; gap: .5rem 3rem; padding-block: 1.5rem; }
+  @media (min-width: 900px) { .part { grid-template-columns: 1fr 2fr; } }
+  h2 { font-size: var(--step-2); line-height: var(--lh-h); }
+  .stack { --gap: .75rem; max-inline-size: 40rem; }
+  .host { font-weight: 700; overflow-wrap: anywhere; }
+  .ask { margin-block-start: 2rem; }
+</style>

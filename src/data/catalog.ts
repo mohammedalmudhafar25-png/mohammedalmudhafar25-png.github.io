@@ -1,6 +1,6 @@
 import raw from './lessons.json';
 import { existsSync } from 'node:fs';
-import { lessonUrl } from '../config';
+import { lessonUrl, SITE } from '../config';
 
 export type Lang = 'en' | 'ar';
 export type LevelId = 'A0' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
@@ -162,5 +162,19 @@ export const tools = {
 
 export const byLevel = (lv: LevelId) => lessons.filter((l) => l.levels.includes(lv));
 export const lessonTitle = (l: Lesson, lang: Lang) => (lang === 'ar' ? l.titleAr : l.title);
+/** What search engines read about a lesson */
+export const lessonJsonLd = (l: Lesson, lang: Lang) => ({
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: lang === 'ar' ? l.titleAr : l.title,
+  description: lang === 'ar' ? l.summaryAr : l.summary,
+  url: l.url,
+  inLanguage: lang,
+  educationalLevel: l.levels.map((x) => `CEFR ${x}`).join(', '),
+  learningResourceType: 'Interactive lesson',
+  isAccessibleForFree: true,
+  author: { '@type': 'Person', name: lang === 'ar' ? SITE.teacherAr : SITE.teacher },
+  publisher: { '@type': 'EducationalOrganization', name: SITE.name, url: SITE.url },
+});
 export const lessonSummary = (l: Lesson, lang: Lang) => (lang === 'ar' ? l.summaryAr : l.summary);
 export const levelRange = (l: Lesson) => (l.levels.length > 1 ? `${l.levels[0]}–${l.levels[l.levels.length - 1]}` : l.levels[0]);
