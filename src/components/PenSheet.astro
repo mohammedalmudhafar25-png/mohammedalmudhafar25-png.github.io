@@ -41,6 +41,8 @@ const first = words[0];
     return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   };
   /** The 3D pen costs about 140 KB, so slow or data-saving phones keep the still picture. */
+  /** Phones with 2 GB of memory or less keep the still picture. (iPhones do not say, and are fast enough.) */
+  const weak = () => ((navigator as unknown as { deviceMemory?: number }).deviceMemory ?? 8) <= 2;
   const goodLine = () => {
     const c = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string; downlink?: number } }).connection;
     return !c || (!c.saveData && !/2g/.test(c.effectiveType ?? '') && (c.downlink ?? 10) >= 1);
@@ -81,12 +83,15 @@ const first = words[0];
     }, on);
 
     const live = async () => {
-      if (gone || still.matches || !goodLine()) return;
+      if (gone || still.matches || weak() || !goodLine()) return;
       try {
         const { createPen } = await import('../scene/pen');
         if (gone) return;
         const rtl = document.documentElement.dir === 'rtl';
-        scene = createPen(canvas, { dark: isDark(), comp: () => (!wide.matches ? 'phone' : rtl ? 'wideAr' : 'wide'), word: words[at].word });
+        const pen = createPen(canvas, { dark: isDark(), comp: () => (!wide.matches ? 'phone' : rtl ? 'wideAr' : 'wide'), word: words[at].word });
+        await pen.ready;
+        if (gone) { pen.destroy(); return; }
+        scene = pen;
         root.classList.add('live');
         scene.write(words[at].word);
       } catch { scene = null; root.classList.remove('live'); return; } // no WebGL: the picture stays

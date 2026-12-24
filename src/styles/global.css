@@ -157,6 +157,7 @@
 
   .link { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0; font-weight: 700; text-decoration: underline; text-decoration-color: var(--red); }
   .link:hover { color: var(--red); }
+  .mail { min-inline-size: 0; overflow-wrap: anywhere; } /* a long address goes on to a second line */
 
   .field {
     inline-size: 100%; min-block-size: 50px; padding: .65rem .9rem; border-radius: var(--radius);

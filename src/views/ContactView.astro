@@ -69,7 +69,7 @@ const waShown = CONTACT.whatsapp.replace(/^(964)(\d{3})(\d{3})(\d{4})$/, '+$1 $2
       {(hasChannel || CONTACT.location || CONTACT.socials.length > 0) && (
         <dl class="rows">
           {CONTACT.whatsapp && <div><dt>WhatsApp</dt><dd><a class="link" dir="ltr" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">{waShown}</a></dd></div>}
-          {CONTACT.email && <div><dt>{L('Email', 'البريد الإلكتروني')}</dt><dd><a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>}
+          {CONTACT.email && <div><dt>{L('Email', 'البريد الإلكتروني')}</dt><dd><a class="link mail" dir="ltr" href={`mailto:${CONTACT.email}`}><span>{CONTACT.email.split('@')[0]}<wbr />@{CONTACT.email.split('@')[1]}</span></a></dd></div>}
           {CONTACT.location && <div><dt>{L('Where', 'الموقع')}</dt><dd>{CONTACT.location}</dd></div>}
           {CONTACT.socials.map((x) => <div><dt>{x.label}</dt><dd><a class="link" href={x.url} target="_blank" rel="noopener">{x.label}</a></dd></div>)}
         </dl>

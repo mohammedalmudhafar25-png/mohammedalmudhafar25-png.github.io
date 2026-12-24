@@ -19,7 +19,7 @@ const links = [
       {(CONTACT.whatsapp || CONTACT.email) && (
         <p class="cluster">
           {CONTACT.whatsapp && <a class="link" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
-          {CONTACT.email && <a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>}
+          {CONTACT.email && <a class="link mail" dir="ltr" href={`mailto:${CONTACT.email}`}><span>{CONTACT.email.split('@')[0]}<wbr />@{CONTACT.email.split('@')[1]}</span></a>}
         </p>
       )}
     </div>

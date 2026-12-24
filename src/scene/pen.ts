@@ -206,11 +206,14 @@ export interface PenScene {
   setTheme(dark: boolean): void;
   resize(): void;
   destroy(): void;
+  /** The graphics chip has prepared the materials, so drawing no longer holds up the page. */
+  ready: Promise<unknown>;
 }
 
 export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp: () => Composition; word: string; still?: boolean }): PenScene {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power', preserveDrawingBuffer: !!opts.still });
   renderer.outputColorSpace = SRGBColorSpace;
+  renderer.debug.checkShaderErrors = !!opts.still; // the check makes the page wait for the chip
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
@@ -261,7 +264,7 @@ export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp
   let shown = path.length, wave = 0, time = 0, lift = 0;
   let rest = 1; // 1 = the pen has stepped aside so the last letter can be read
   const at = new Vector3();
-  let dead = false, run = 0;
+  let dead = false, run = 0, warm = !!opts.still;
   const lean = new Vector3(), want = { x: 0, y: 0 }, now = { x: 0, y: 0 };
   let looking = false;
 
@@ -324,7 +327,7 @@ export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp
   }
 
   function render() {
-    if (dead) return;
+    if (dead || !warm) return;
     drawInk();
     placePen();
     renderer.render(scene, camera);
@@ -431,9 +434,10 @@ export function createPen(canvas: HTMLCanvasElement, opts: { dark: boolean; comp
 
   setTheme(opts.dark);
   resize();
+  const ready = warm ? Promise.resolve() : renderer.compileAsync(scene, camera).then(() => { warm = true; render(); });
 
   return {
-    write, speak, look, setTheme, resize,
+    ready, write, speak, look, setTheme, resize,
     destroy() {
       dead = true; run++;
       scene.traverse((o) => { const m = o as Mesh; m.geometry?.dispose?.(); });

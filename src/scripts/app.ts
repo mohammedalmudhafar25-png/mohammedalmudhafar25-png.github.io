@@ -18,7 +18,11 @@ const empty = (): Store => ({ saved: [], done: [], opened: {}, days: [], level: 
 export function load(): Store {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    return s && typeof s === 'object' ? { ...empty(), ...s } : empty();
+    if (!s || typeof s !== 'object') return empty();
+    // Other pages on this address share the storage: keep only what has the right shape.
+    const list = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+    const opened = s.opened && typeof s.opened === 'object' && !Array.isArray(s.opened) ? s.opened : {};
+    return { saved: list(s.saved), done: list(s.done), days: list(s.days), opened, level: typeof s.level === 'string' ? s.level : null };
   } catch {
     return empty();
   }

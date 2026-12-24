@@ -41,7 +41,7 @@ const here = (p: string) => (isActive(p) ? 'page' : undefined);
       <a class="tool my-link" href={href(lang, '/my-learning/')} aria-current={here('/my-learning/')}>
         {t('nav.my')}<span class="count" data-my-count hidden></span>
       </a>
-      <a class="tool lang" href={altPath(path, other)} hreflang={other} lang={other} aria-label={t('lang.switchLabel')}>{t('lang.switch')}</a>
+      <a class="tool lang" href={altPath(path, other)} hreflang={other} lang={other}>{t('lang.switch')}</a>
       <button class="tool theme" type="button" data-theme-toggle aria-label={t('theme.toggle')} title={t('theme.toggle')}>
         <Icon name="sun" size={20} class="i-sun" /><Icon name="moon" size={20} class="i-moon" />
       </button>
