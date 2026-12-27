@@ -444,6 +444,37 @@
     "mb": 18
   },
   {
+    "slug": "review-a1-a2-mixed-up-copybook",
+    "path": "review-a1-a2-mixed-up-copybook/",
+    "title": "The Mixed-Up Copybook: Review, Part One",
+    "titleAr": "الدفتر المبعثر: مراجعة، الجزء الأول",
+    "unit": "A1–A2 · Review",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "type": "course",
+    "skills": [
+      "listening",
+      "speaking"
+    ],
+    "summary": "The wind mixed up seven lessons and their ink faded. Eight short listening and speaking games bring the ink back, page by page. Teachers get nine class games for the projector.",
+    "summaryAr": "الهواء خلط سبعة دروس وبهت حبرها. ثماني ألعاب قصيرة في الاستماع والتحدث ترجع الحبر صفحة بعد صفحة، ومعها تسع ألعاب صفية للمعلم على شاشة العرض.",
+    "highlights": [
+      "8 short games",
+      "Student and Teacher modes",
+      "A result card to share"
+    ],
+    "extras": [
+      {
+        "label": "Class guide (PDF)",
+        "labelAr": "دليل الحصة (PDF)",
+        "path": "review-a1-a2-mixed-up-copybook/class-guide.pdf"
+      }
+    ],
+    "mb": 14
+  },
+  {
     "slug": "port-talk-warm-up",
     "path": "port-talk-warm-up/",
     "title": "Port Talk: Warm-up",
