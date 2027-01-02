@@ -151,13 +151,6 @@ export const tools = {
       ar: { name: 'استوديو التقييم النهائي', text: 'قيّم العروض التقديمية وفق 15 معيارًا، واكتب الملاحظات، واطبع تقارير من 3 صفحات، وصدّر لوحة بيانات الصف.' },
     },
   ],
-  extras: [
-    {
-      id: 'temple', icon: 'cube', path: 'white-temple-uruk/',
-      en: { name: 'Ancient Temple Complex (3D)', text: 'An interactive 3D model of a temple on its terrace: rotate, zoom and download for 3D printing.' },
-      ar: { name: 'مجمّع المعبد القديم (ثلاثي الأبعاد)', text: 'نموذج تفاعلي ثلاثي الأبعاد لمعبد على مصطبته: دوّره وكبّره ونزّله للطباعة ثلاثية الأبعاد.' },
-    },
-  ],
 };
 
 export const byLevel = (lv: LevelId) => lessons.filter((l) => l.levels.includes(lv));

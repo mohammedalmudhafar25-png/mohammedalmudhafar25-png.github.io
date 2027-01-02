@@ -11,12 +11,10 @@ const L = (en: string, a: string) => (ar ? a : en);
 const openLabel: Record<string, string> = {
   'level-test': L('Take the test', 'ابدأ الاختبار'),
   evaluation: L('Open the studio', 'افتح الاستوديو'),
-  temple: L('Open the model', 'افتح النموذج'),
 };
 const groups = [
   { id: 'students', title: L('For students', 'للطلاب'), items: tools.student },
   { id: 'teachers', title: L('For teachers', 'للمعلمين'), items: tools.teacher },
-  { id: 'extras', title: L('Also here', 'أيضًا'), items: tools.extras },
 ];
 ---
 <PageHead
