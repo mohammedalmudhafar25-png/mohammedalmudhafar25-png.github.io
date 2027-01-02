@@ -315,6 +315,39 @@
     ]
   },
   {
+    "slug": "lesson11-a-sandwich-in-space",
+    "path": "lesson11-a-sandwich-in-space/",
+    "title": "A Sandwich in Space",
+    "titleAr": "سندويچ في الفضاء",
+    "unit": "A1–A2 · Lesson 11",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "type": "course",
+    "skills": [
+      "listening",
+      "speaking",
+      "reading",
+      "pronunciation"
+    ],
+    "summary": "An astronaut makes a sandwich, and everything floats away. Watch a real 33-second NASA video, read a short story, explain things in order and mend torn messages. Teachers get eight class games.",
+    "summaryAr": "رائد فضاء يعمل سندويچ وكل شيء يطفو من حوله. شاهد فيديو حقيقيًا من ناسا مدته 33 ثانية، واقرأ قصة قصيرة، واشرح الخطوات بالترتيب، وأصلح الرسائل الممزقة. ومعها ثماني ألعاب صفية للمعلم.",
+    "highlights": [
+      "Student and Teacher modes",
+      "Sound and speed controls",
+      "A handout to print"
+    ],
+    "extras": [
+      {
+        "label": "Student handout (PDF)",
+        "labelAr": "أوراق الطالب (PDF)",
+        "path": "lesson11-a-sandwich-in-space/handout.pdf"
+      }
+    ],
+    "mb": 15
+  },
+  {
     "slug": "wh-talk-games",
     "path": "",
     "title": "WH Talk: Dice Interview & Dialogue Match",
